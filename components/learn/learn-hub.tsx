@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { Check, ChevronRight, Circle, Clock } from "lucide-react";
 import { ProgressBar } from "@/components/ui/progress";
 import { ModuleIcon } from "@/components/module-icon";
@@ -22,6 +23,7 @@ export function LearnHub({
 }: {
   modules: { module: CourseModule; lessons: HubLesson[] }[];
 }) {
+  const t = useTranslations("Learn");
   const hydrated = useHydrated();
   const lessons = useProgress((s) => s.lessons);
 
@@ -49,11 +51,11 @@ export function LearnHub({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="num text-[10px] uppercase tracking-widest text-faint">
-                    Módulo {moduleIndex + 1}
+                    {t("moduleLabel", { number: moduleIndex + 1 })}
                   </span>
                   {done === moduleLessons.length && moduleLessons.length > 0 && (
                     <span className="rounded-full bg-up/10 px-1.5 py-0.5 text-[10px] font-medium text-up">
-                      completado
+                      {t("completed")}
                     </span>
                   )}
                 </div>
@@ -76,7 +78,7 @@ export function LearnHub({
                   </div>
                 ) : (
                   <p className="mt-2 text-[10px] uppercase tracking-wider text-faint">
-                    En preparación
+                    {t("comingSoon")}
                   </p>
                 )}
               </div>
@@ -85,7 +87,7 @@ export function LearnHub({
             <div className="overflow-hidden rounded-2xl border border-line bg-surface">
               {moduleLessons.length === 0 && (
                 <p className="px-4 py-3 text-[12px] text-faint">
-                  Lecciones en preparación.
+                  {t("lessonsSoon")}
                 </p>
               )}
               {moduleLessons.map((lesson, i) => {
@@ -122,7 +124,7 @@ export function LearnHub({
                     </div>
                     <span className="hidden shrink-0 items-center gap-1 text-[10px] text-faint sm:flex">
                       <Clock className="h-3 w-3" />
-                      {lesson.minutes} min
+                      {t("minutes", { minutes: lesson.minutes })}
                     </span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-faint" />
                   </Link>

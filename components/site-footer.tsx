@@ -1,19 +1,24 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Disclaimer } from "./disclaimer";
 
 const LINKS = [
-  { href: "/sobre", label: "Sobre" },
-  { href: "/privacidad", label: "Privacidad" },
-  { href: "/terminos", label: "Términos" },
-  { href: "/accesibilidad", label: "Accesibilidad" },
-  { href: "/fuentes", label: "Fuentes" },
-];
+  { href: "/sobre", key: "sobre" },
+  { href: "/privacidad", key: "privacidad" },
+  { href: "/terminos", key: "terminos" },
+  { href: "/accesibilidad", key: "accesibilidad" },
+  { href: "/fuentes", key: "fuentes" },
+] as const;
 
 export function SiteFooter() {
+  const t = useTranslations("Footer");
+  const tc = useTranslations("Common");
   return (
     <footer className="site-footer mt-10 border-t border-line pt-4">
       <nav
-        aria-label="Información legal"
+        aria-label={t("legalLabel")}
         className="flex flex-wrap gap-x-4 gap-y-2 text-[10.5px] text-faint"
       >
         {LINKS.map((link) => (
@@ -22,7 +27,7 @@ export function SiteFooter() {
             href={link.href}
             className="transition-colors hover:text-fg"
           >
-            {link.label}
+            {t(link.key)}
           </Link>
         ))}
         <a
@@ -31,8 +36,17 @@ export function SiteFooter() {
           rel="noopener noreferrer"
           className="transition-colors hover:text-fg"
         >
-          GitHub
-          <span className="sr-only"> (abre en una pestaña nueva)</span>
+          {t("github")}
+          <span className="sr-only"> {tc("newTab")}</span>
+        </a>
+        <a
+          href="https://github.com/jaervic"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-fg"
+        >
+          {t("madeBy")}
+          <span className="sr-only"> {tc("newTab")}</span>
         </a>
       </nav>
       <Disclaimer className="mt-2" />

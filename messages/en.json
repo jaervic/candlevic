@@ -1,0 +1,382 @@
+{
+  "Metadata": {
+    "title": "Candlevic — Learn trading by reading candlesticks",
+    "description": "Learn stock and crypto trading with short lessons, interactive charts, quizzes and a practice lab. Free, in English and with no sign-up.",
+    "keywords": "learn trading, free trading course, technical analysis, cryptocurrency, candlesticks, financial education",
+    "ogTitle": "Candlevic — Learn trading by reading candlesticks",
+    "ogDescription": "Short lessons, interactive charts and real practice. Free and no sign-up.",
+    "ogLocale": "en_US"
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "retry": "Retry",
+    "loading": "Loading",
+    "search": "Search",
+    "settings": "Reading settings",
+    "newTab": "(opens in a new tab)",
+    "commaSeparator": ", "
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English",
+    "shortEs": "ES",
+    "shortEn": "EN",
+    "switchToEn": "Switch to English",
+    "switchToEs": "Cambiar a español"
+  },
+  "Nav": {
+    "mainLabel": "Main",
+    "aprender": "Learn",
+    "radar": "Radar",
+    "lab": "Lab",
+    "demo": "Demo",
+    "progreso": "Progress"
+  },
+  "Header": {
+    "search": "Search",
+    "searchTitle": "Search",
+    "streakTitle": "Day streak",
+    "xpTitle": "Experience points",
+    "settings": "Reading settings",
+    "settingsTitle": "Reading settings"
+  },
+  "Footer": {
+    "legalLabel": "Legal information",
+    "sobre": "About",
+    "privacidad": "Privacy",
+    "terminos": "Terms",
+    "accesibilidad": "Accessibility",
+    "fuentes": "Sources",
+    "github": "GitHub",
+    "madeBy": "Made by Jaervic"
+  },
+  "Disclaimer": {
+    "text": "Candlevic is educational content and does not constitute financial advice, an investment recommendation or a trading signal. Data may be delayed or contain errors. Trade at your own risk and never invest money you cannot afford to lose.",
+    "link": "Start here"
+  },
+  "Offline": {
+    "message": "You are offline. Content you have already visited is still available."
+  },
+  "RouteAnnouncer": {
+    "pageLoaded": "Page loaded: {title}"
+  },
+  "Pwa": {
+    "newVersion": "A new version of Candlevic is available.",
+    "update": "Update",
+    "installTitle": "Install Candlevic",
+    "installBody": "Quick access and offline reading.",
+    "install": "Install",
+    "dismiss": "Not now"
+  },
+  "Onboarding": {
+    "dialogLabel": "Welcome to Candlevic",
+    "stepLabel": "Step {current} of {total}",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "start": "Start the path",
+    "skip": "Skip for now",
+    "createCode": "Create my save code",
+    "steps": {
+      "0": {
+        "title": "Learn trading for real",
+        "body": "Short concepts, real charts and exercises. No hype, no signals and no promised returns.",
+        "points": [
+          "3–5 minute lessons, designed for mobile",
+          "Every idea is shown on an interactive chart",
+          "Practice with quizzes and calculators"
+        ]
+      },
+      "1": {
+        "title": "From concept to practice",
+        "body": "You do not memorise definitions: you read the market, size risk and check whether you understood it in the lab.",
+        "points": [
+          "Indicators and drawings in the Lab",
+          "Candlestick replay to practise without money",
+          "Real case studies: LUNA, COVID, FTX…"
+        ]
+      },
+      "2": {
+        "title": "Your progress is yours",
+        "body": "It is stored on your device, with no sign-up. If you want, create a code to recover it on another phone.",
+        "points": [
+          "No email or password",
+          "Backup with a save code or a file",
+          "Export as a file whenever you want"
+        ]
+      }
+    },
+    "disclaimer": "Candlevic is educational content. It is not financial advice or an investment recommendation. Never invest money you cannot afford to lose."
+  },
+  "Settings": {
+    "title": "Reading settings",
+    "saved": "Saved on this device.",
+    "close": "Close settings",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "noche": "Night",
+      "grafito": "Graphite",
+      "papel": "Paper",
+      "sepia": "Sepia"
+    },
+    "text": "Text",
+    "size": "Size",
+    "decrease": "Decrease font size",
+    "increase": "Increase font size",
+    "auto": "Auto",
+    "leading": "Line height",
+    "leadingCompact": "Compact",
+    "leadingNormal": "Normal",
+    "leadingWide": "Wide",
+    "width": "Width",
+    "widthNarrow": "Narrow",
+    "widthNormal": "Normal",
+    "widthWide": "Wide",
+    "preview": "Price does not rise because we want it to: it rises when demand exceeds supply. Reading well is the first edge.",
+    "ambientMotion": "Background and motion",
+    "animatedBackground": "Animated background",
+    "ambientAuto": "Auto",
+    "ambientOn": "On",
+    "ambientOff": "Off",
+    "motion": "Motion",
+    "motionSystem": "System",
+    "motionReduced": "Reduced",
+    "accessibility": "Accessibility",
+    "colorBlind": "Hollow candlesticks (colour blind)",
+    "colorBlindHint": "Shape as well as colour: up hollow, down filled.",
+    "no": "No",
+    "yes": "Yes",
+    "reset": "Reset",
+    "lightDark": "Light and dark"
+  },
+  "Search": {
+    "dialogLabel": "Search Candlevic",
+    "placeholder": "Search lessons, terms, books…",
+    "clear": "Clear search",
+    "loading": "Loading results",
+    "results": "{count} results",
+    "try": "Try",
+    "hint": "Search lessons, glossary, books, studies, explainers and pages.",
+    "noResults": "No results for “{query}”. Try another word.",
+    "error": "The search could not be loaded. Please try again.",
+    "navigate": "navigate",
+    "open": "open",
+    "close": "Esc close",
+    "types": {
+      "leccion": "Lesson",
+      "glosario": "Glossary",
+      "libro": "Book",
+      "estudio": "Study",
+      "explicador": "Explainer",
+      "estrategia": "Strategy",
+      "ruta": "Guided path",
+      "pagina": "Page"
+    },
+    "suggestions": [
+      "support",
+      "RSI",
+      "risk",
+      "halving",
+      "Murphy",
+      "LUNA"
+    ]
+  },
+  "Errors": {
+    "notFoundTitle": "This page does not exist",
+    "notFoundBody": "The lesson may not be published yet or the link may be wrong.",
+    "backToRoute": "Back to the path",
+    "errorTitle": "Something broke here",
+    "errorBody": "The page could not be loaded. Your progress is still saved on this device. Try again or go back to the path.",
+    "reference": "Reference: {digest}",
+    "retry": "Retry"
+  },
+  "Home": {
+    "jsonLdName": "Candlevic — Learn trading by reading candlesticks",
+    "jsonLdDescription": "Free stock and crypto trading course: fundamentals, technical analysis, risk, psychology and practice with real data.",
+    "freeBadge": "Free and no sign-up",
+    "heroLine1": "Learn trading",
+    "heroLine2": "by reading candlesticks",
+    "heroBody": "Short lessons, real charts and guided practice. No signals and no promises: just judgement.",
+    "level": "level",
+    "levelProgress": "Level progress",
+    "streak": "{count, plural, one {# day streak} other {# day streak}}",
+    "xp": "{count} XP",
+    "lessonsCount": "{completed}/{total} lessons",
+    "totalProgress": "Total progress",
+    "startHere": "Start here",
+    "continueWhereLeft": "Continue where you left off",
+    "minutesReading": "{minutes} min read",
+    "checklistTitle": "Beginner's path",
+    "checklist": [
+      "Understand what you are buying",
+      "Learn to use order types",
+      "Read your first candlestick",
+      "Identify a trend",
+      "Mark support and resistance",
+      "Calculate your risk before entering",
+      "Check your R:R ratio"
+    ],
+    "extraDone": [
+      "Take the “What kind of trader are you?” test",
+      "Complete 5 lessons",
+      "Create your save code"
+    ],
+    "modules": "Modules",
+    "viewAll": "View all",
+    "moduleLessons": "{done}/{total} lessons",
+    "comingSoon": "Coming soon",
+    "nextLesson": "Next:",
+    "moduleCompleted": "Module completed. You can review it whenever you like.",
+    "done": "Done",
+    "moduleProgress": "Progress for module {title}",
+    "quickLinks": [
+      "Market radar",
+      "Lab",
+      "What kind of trader are you?",
+      "Library"
+    ],
+    "lessonsSoon": "Lessons coming soon"
+  },
+  "Review": {
+    "title": "Today's review",
+    "pending": "{count, plural, one {# due} other {# due}}",
+    "body": "Go back to what you are about to forget. Five minutes is enough.",
+    "noQuiz": "no quiz",
+    "more": "and {count} more in your progress."
+  },
+  "LearnTabs": {
+    "aria": "Learning sections",
+    "modules": "Modules",
+    "routes": "Paths",
+    "strategies": "Strategies",
+    "studies": "Studies",
+    "library": "Library",
+    "glossary": "Glossary"
+  },
+  "Learn": {
+    "kicker": "Curriculum",
+    "title": "Learn",
+    "description": "Ten modules, from zero to a process with controlled risk. Every lesson includes real charts and an exercise.",
+    "metaDescription": "Complete learning path: mindset, fundamentals, trading styles, charts, technical analysis and risk management.",
+    "promoKicker": "Not sure where to start?",
+    "promoTitle": "Guided paths",
+    "promoBody": "Four routes with a recommended order and progress",
+    "moduleLabel": "Module {number}",
+    "completed": "completed",
+    "comingSoon": "Coming soon",
+    "lessonsSoon": "Lessons coming soon.",
+    "minutes": "{minutes} min"
+  },
+  "Paths": {
+    "metaTitle": "Guided paths",
+    "metaDescription": "Four routes with a recommended order to start from scratch, manage risk, read charts or understand crypto.",
+    "kicker": "Learn",
+    "title": "Guided paths",
+    "intro": "Four routes with a recommended order. Choose where to start based on your goal, not on the lesson that catches your eye.",
+    "noteTitle": "These are not closed paths.",
+    "noteBody": "You can skip lessons or combine routes. The order is designed so that each idea supports the next.",
+    "footerNote": "The progress of each path is based on the lessons you have already completed in Learn. No sign-up or account needed.",
+    "back": "Guided paths",
+    "guided": "Guided path",
+    "minutes": "{minutes} min",
+    "lessons": "{done}/{total} lessons",
+    "completed": "completed",
+    "pending": "{count, plural, one {# pending} other {# pending}}",
+    "repasarHint": "You can review it whenever you like",
+    "review": "Review",
+    "continue": "Continue",
+    "start": "Start",
+    "progressLabel": "Progress for {name}",
+    "progressTitle": "Your progress",
+    "progressCount": "{done} / {total} lessons",
+    "reviewPath": "Review the path",
+    "completeText": "Path completed. Come back whenever you like: spaced review counts too.",
+    "nextText": "Next: {title}. You can skip lessons, but the order is designed so that each one supports the previous one.",
+    "outcomes": "What you will learn",
+    "ordered": "Lessons in order",
+    "steps": "{total} steps · {minutes} min",
+    "disclaimer": "This path is a suggested order, not an obligation or an investment signal. You can adapt it to your level and time. Progress is saved on this device.",
+    "lessonsPending": "The lessons for this path are coming soon."
+  },
+  "Levels": {
+    "principiante": "beginner",
+    "intermedio": "intermediate",
+    "avanzado": "advanced"
+  },
+  "Lesson": {
+    "notFound": "Lesson not found",
+    "objectives": "What you will learn",
+    "minutes": "{minutes} min",
+    "prev": "Previous",
+    "next": "Next",
+    "completedTitle": "Lesson completed",
+    "notCompletedTitle": "Got it?",
+    "bestQuiz": "Best quiz score: {score}%",
+    "completeHint": "Complete it to earn XP and move forward on your path.",
+    "complete": "Complete",
+    "completed": "Completed",
+    "progressSaved": "Progress is saved on this device. Create a code in",
+    "progressLink": "Progress",
+    "tocTitle": "In this lesson",
+    "tocContents": "Lesson contents",
+    "tocDialog": "Lesson index",
+    "reading": "Reading",
+    "contents": "Contents",
+    "focus": "Focus",
+    "exitFocus": "Exit",
+    "readingProgress": "Reading progress",
+    "closeContents": "Close contents",
+    "newTab": "(opens in a new tab)",
+    "breadcrumb": "Learn",
+    "settings": "Reading settings",
+    "untranslatedNotice": "This lesson is not yet available in English. The Spanish original is shown below."
+  },
+  "Quiz": {
+    "correct": "Correct",
+    "incorrect": "Not quite",
+    "clear": "Did you feel confident?",
+    "yes": "Yes",
+    "doubted": "I doubted",
+    "high": "Marked as mastered.",
+    "low": "Marked for early review.",
+    "retry": "Try again"
+  },
+  "Lab": {
+    "kicker": "Practice",
+    "title": "Lab",
+    "description": "Drag, pinch and enable indicators. No real money and no consequences.",
+    "asset": "Asset",
+    "liveData": "Live data (BTC)",
+    "liveInterval": "{interval} live",
+    "backToDataset": "Back to dataset",
+    "indicators": "Indicators",
+    "volume": "Volume",
+    "replay": "Candle replay",
+    "pause": "Pause",
+    "resume": "Resume",
+    "exit": "Exit",
+    "data": "Data",
+    "line": "Line",
+    "clear": "Clear",
+    "drawHint": "Tap the chart to draw a line",
+    "dragHint": "Drag and pinch",
+    "howToTitle": "How to practise:",
+    "howToBody": "turn on replay and decide whether you would buy or sell before seeing the next candle. Write down your decision, stop and target. At the end, compare the outcome with your plan, not with luck.",
+    "liveError": "Could not connect to live data. The included data is still available.",
+    "metaTitle": "Lab",
+    "metaDescription": "Practise with interactive charts: indicators, candle replay and horizontal lines. No real money.",
+    "analyze": "Analyse",
+    "backtestTitle": "Educational backtesting",
+    "backtestBody": "Buy and hold vs. moving average crossover vs. DCA",
+    "nextStep": "Next step",
+    "demoTitle": "Practise with a virtual portfolio",
+    "demoBody": "$10,000 in virtual cash, P&L and an emotion journal"
+  }
+}

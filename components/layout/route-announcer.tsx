@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 /**
  * Anuncia los cambios de ruta a lectores de pantalla. Next.js no mueve el foco
@@ -9,15 +10,16 @@ import { usePathname } from "next/navigation";
  */
 export function RouteAnnouncer() {
   const pathname = usePathname();
+  const t = useTranslations("RouteAnnouncer");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const title = document.title.split(" · ")[0] || document.title;
-      setMessage(`Página cargada: ${title}`);
+      setMessage(t("pageLoaded", { title }));
     }, 150);
     return () => window.clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, t]);
 
   return (
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">

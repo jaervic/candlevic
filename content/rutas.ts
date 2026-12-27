@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { LEARNING_PATHS_EN } from "./en/rutas";
+
 export type PathIcon = "sparkles" | "shield" | "chart" | "bitcoin";
 
 export type LearningPath = {
@@ -117,6 +120,10 @@ export const LEARNING_PATHS: LearningPath[] = [
   },
 ];
 
-export function getLearningPath(slug: string) {
-  return LEARNING_PATHS.find((path) => path.slug === slug);
+export function getLearningPaths(locale: Locale = "es") {
+  return locale === "en" ? LEARNING_PATHS_EN : LEARNING_PATHS;
+}
+
+export function getLearningPath(slug: string, locale: Locale = "es") {
+  return getLearningPaths(locale).find((path) => path.slug === slug);
 }

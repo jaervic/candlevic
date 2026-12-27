@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { MODULES_EN } from "./en/modulos";
+
 export type ModuleId =
   | "m0"
   | "m1"
@@ -126,6 +129,16 @@ export const MODULE_MAP = Object.fromEntries(
   MODULES.map((m) => [m.id, m]),
 ) as Record<ModuleId, CourseModule>;
 
-export function moduleIndex(id: ModuleId) {
-  return MODULES.findIndex((m) => m.id === id);
+export function getModules(locale: Locale = "es"): CourseModule[] {
+  return locale === "en" ? MODULES_EN : MODULES;
+}
+
+export function getModuleMap(locale: Locale = "es") {
+  return Object.fromEntries(
+    getModules(locale).map((m) => [m.id, m]),
+  ) as Record<ModuleId, CourseModule>;
+}
+
+export function moduleIndex(id: ModuleId, locale: Locale = "es") {
+  return getModules(locale).findIndex((m) => m.id === id);
 }

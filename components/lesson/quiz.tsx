@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, RotateCcw, X } from "lucide-react";
 import { useProgress, type Confidence } from "@/lib/progress";
 import { track } from "@/lib/analytics";
@@ -25,6 +26,7 @@ export function Quiz({
   explanation,
   wrong,
 }: QuizProps) {
+  const t = useTranslations("Quiz");
   const [selected, setSelected] = useState<number | null>(null);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const recordQuiz = useProgress((s) => s.recordQuiz);
@@ -119,7 +121,7 @@ export function Quiz({
               isCorrect ? "text-up" : "text-down",
             )}
           >
-            {isCorrect ? "Correcto" : "No exactamente"}
+            {isCorrect ? t("correct") : t("incorrect")}
           </p>
           {wrongExplanation && (
             <p className="mb-1.5 text-fg/80">{wrongExplanation}</p>
@@ -133,7 +135,7 @@ export function Quiz({
           {confidence == null ? (
             <>
               <span className="text-[12px] text-faint">
-                ¿Lo tenías claro?
+                {t("clear")}
               </span>
               <button
                 type="button"
@@ -143,7 +145,7 @@ export function Quiz({
                 }}
                 className="rounded-md border border-up/30 bg-up/10 px-2 py-1 text-[10.5px] text-up transition-colors hover:bg-up/15"
               >
-                Sí
+                {t("yes")}
               </button>
               <button
                 type="button"
@@ -153,14 +155,12 @@ export function Quiz({
                 }}
                 className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[10.5px] text-muted transition-colors hover:text-fg"
               >
-                Dudaba
+                {t("doubted")}
               </button>
             </>
           ) : (
             <span className="text-[10px] text-faint">
-              {confidence === "high"
-                ? "Anotado como dominado."
-                : "Anotado para repasar pronto."}
+              {confidence === "high" ? t("high") : t("low")}
             </span>
           )}
         </div>
@@ -168,7 +168,7 @@ export function Quiz({
 
       {selected != null && !isCorrect && slug && (
         <p className="mt-2 text-[10px] text-faint">
-          Anotado para repasar pronto.
+          {t("low")}
         </p>
       )}
 
@@ -178,7 +178,7 @@ export function Quiz({
           className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-faint transition-colors hover:text-muted"
         >
           <RotateCcw className="h-3 w-3" />
-          Intentar de nuevo
+          {t("retry")}
         </button>
       )}
     </div>

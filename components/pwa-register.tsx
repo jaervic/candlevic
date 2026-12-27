@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Download, RefreshCw, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -11,6 +12,7 @@ interface BeforeInstallPromptEvent extends Event {
 const INSTALL_KEY = "candlevic:install-dismissed:v1";
 
 export function PwaRegister() {
+  const t = useTranslations("Pwa");
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
   const [installEvent, setInstallEvent] =
     useState<BeforeInstallPromptEvent | null>(null);
@@ -97,14 +99,14 @@ export function PwaRegister() {
         <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-accent/30 bg-surface p-3 shadow-xl">
           <RefreshCw className="h-4 w-4 shrink-0 text-accent" />
           <p className="min-w-0 flex-1 text-[12px] leading-snug">
-            Hay una nueva versión de Candlevic.
+            {t("newVersion")}
           </p>
           <button
             type="button"
             onClick={applyUpdate}
             className="rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-medium text-on-accent"
           >
-            Actualizar
+            {t("update")}
           </button>
         </div>
       )}
@@ -113,9 +115,9 @@ export function PwaRegister() {
         <div className="flex w-full max-w-md items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-xl">
           <Download className="h-4 w-4 shrink-0 text-accent" />
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium">Instala Candlevic</p>
+            <p className="text-[12px] font-medium">{t("installTitle")}</p>
             <p className="text-[10px] text-faint">
-              Acceso rápido y lectura sin conexión.
+              {t("installBody")}
             </p>
           </div>
           <button
@@ -123,12 +125,12 @@ export function PwaRegister() {
             onClick={install}
             className="rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-medium text-on-accent"
           >
-            Instalar
+            {t("install")}
           </button>
           <button
             type="button"
             onClick={dismissInstall}
-            aria-label="Ahora no"
+            aria-label={t("dismiss")}
             className="rounded-lg p-1.5 text-faint transition-colors hover:text-fg"
           >
             <X className="h-3.5 w-3.5" />

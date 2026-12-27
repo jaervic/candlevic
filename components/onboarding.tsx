@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   ArrowRight,
   CandlestickChart,
@@ -15,41 +15,23 @@ import { Button } from "@/components/ui/button";
 
 const KEY = "candlevic:onboarded:v1";
 
-const STEPS = [
-  {
-    icon: Sparkles,
-    title: "Aprende trading de verdad",
-    body: "Conceptos cortos, gráficos reales y ejercicios. Sin humo, sin señales y sin promesas de rentabilidad.",
-    points: [
-      "Lecciones de 3–5 minutos, pensadas para el móvil",
-      "Cada idea se ve en un gráfico interactivo",
-      "Practicas con quizzes y calculadoras",
-    ],
-  },
-  {
-    icon: CandlestickChart,
-    title: "Del concepto a la práctica",
-    body: "No memorizas definiciones: lees el mercado, mides el riesgo y compruebas si lo has entendido en el laboratorio.",
-    points: [
-      "Indicadores y dibujos en el Lab",
-      "Replay de velas para practicar sin dinero",
-      "Estudios de casos reales: LUNA, COVID, FTX…",
-    ],
-  },
-  {
-    icon: KeyRound,
-    title: "Tu progreso es tuyo",
-    body: "Se guarda en tu dispositivo, sin registro. Si quieres, creas un código para recuperarlo en otro móvil.",
-    points: [
-      "Sin email ni contraseña",
-      "Respaldo con un código de guardado o un archivo",
-      "Exportable como archivo cuando quieras",
-    ],
-  },
-];
+const STEP_ICONS = [Sparkles, CandlestickChart, KeyRound];
+
 
 export function Onboarding() {
   const router = useRouter();
+  const t = useTranslations("Onboarding");
+  const tc = useTranslations("Common");
+  const rawSteps = t.raw("steps") as Record<
+    string,
+    { title: string; body: string; points: string[] }
+  >;
+  const steps = Object.keys(rawSteps)
+    .sort((a, b) => Number(a) - Number(b))
+    .map((key, index) => ({
+      icon: STEP_ICONS[index] ?? Sparkles,
+      ...rawSteps[key],
+    }));
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -128,9 +110,9 @@ export function Onboarding() {
 
   if (!open) return null;
 
-  const current = STEPS[step];
+  const current = steps[step];
   const Icon = current.icon;
-  const isLast = step === STEPS.length - 1;
+  const isLast = step === steps.length - 1;
 
   return (
     <div
@@ -147,9 +129,9 @@ export function Onboarding() {
           <div
             className="flex gap-1.5"
             role="group"
-            aria-label={`Paso ${step + 1} de ${STEPS.length}`}
+            aria-label={t("stepLabel", { current: step + 1, total: steps.length })}
           >
-            {STEPS.map((_, i) => (
+            {steps.map((_, i) => (
               <span
                 key={i}
                 className={`h-1.5 rounded-full transition-all ${
@@ -162,7 +144,7 @@ export function Onboarding() {
             type="button"
             onClick={close}
             className="rounded-lg p-1.5 text-faint transition-colors hover:bg-surface-2 hover:text-fg"
-            aria-label="Cerrar"
+            aria-label={tc("close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -194,16 +176,14 @@ export function Onboarding() {
         {isLast && (
           <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-surface-2 p-3 text-[12px] leading-relaxed text-faint">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
-            Candlevic es contenido educativo. No es asesoramiento financiero ni una
-            recomendación de inversión. Nunca inviertas dinero que no puedas permitirte
-            perder.
+            {t("disclaimer")}
           </p>
         )}
 
         <div className="mt-5 flex items-center gap-2">
           {step > 0 && (
             <Button variant="ghost" onClick={() => setStep((s) => s - 1)}>
-              Atrás
+              {tc("back")}
             </Button>
           )}
           <Button
@@ -218,7 +198,7 @@ export function Onboarding() {
               }
             }}
           >
-            {isLast ? "Empezar la ruta" : "Siguiente"}
+            {isLast ? t("start") : tc("next")}
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
@@ -229,7 +209,7 @@ export function Onboarding() {
             onClick={close}
             className="mt-3 w-full text-center text-[12px] text-faint hover:text-muted"
           >
-            Saltar por ahora
+            {t("skip")}
           </button>
         )}
 
@@ -239,7 +219,7 @@ export function Onboarding() {
             onClick={close}
             className="mt-3 block text-center text-[12px] text-muted underline-offset-4 hover:text-fg hover:underline"
           >
-            Crear mi código de guardado
+            {t("createCode")}
           </Link>
         )}
       </div>

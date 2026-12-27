@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   Check,
@@ -41,14 +42,14 @@ export type DashboardModule = {
 };
 
 const CHECKLIST = [
-  { id: "que-es-invertir", label: "Entiende qué estás comprando", href: "/aprender/que-es-invertir" },
-  { id: "ordenes", label: "Aprende a usar los tipos de orden", href: "/aprender/ordenes" },
-  { id: "velas", label: "Lee tu primera vela japonesa", href: "/aprender/velas" },
-  { id: "tendencia", label: "Identifica una tendencia", href: "/aprender/tendencia" },
-  { id: "soporte-resistencia", label: "Marca un soporte y una resistencia", href: "/aprender/soporte-resistencia" },
-  { id: "stop-loss", label: "Calcula tu riesgo antes de entrar", href: "/aprender/stop-loss" },
-  { id: "ratio-riesgo-beneficio", label: "Comprueba tu ratio R:B", href: "/aprender/ratio-riesgo-beneficio" },
-];
+  { id: "que-es-invertir", href: "/aprender/que-es-invertir" },
+  { id: "ordenes", href: "/aprender/ordenes" },
+  { id: "velas", href: "/aprender/velas" },
+  { id: "tendencia", href: "/aprender/tendencia" },
+  { id: "soporte-resistencia", href: "/aprender/soporte-resistencia" },
+  { id: "stop-loss", href: "/aprender/stop-loss" },
+  { id: "ratio-riesgo-beneficio", href: "/aprender/ratio-riesgo-beneficio" },
+] as const;
 
 export function Dashboard({
   modules,
@@ -57,6 +58,7 @@ export function Dashboard({
   modules: DashboardModule[];
   totalLessons: number;
 }) {
+  const t = useTranslations("Home");
   const hydrated = useHydrated();
   const lessons = useProgress((s) => s.lessons);
   const streak = useProgress((s) => s.streak.current);
@@ -80,15 +82,19 @@ export function Dashboard({
     flat.find((lesson) => lessons[lesson.slug]?.status !== "completed") ??
     flat[0];
 
-  const checklist = CHECKLIST.map((item) => ({
+  const checklistLabels = t.raw("checklist") as string[];
+  const checklist = CHECKLIST.map((item, index) => ({
     ...item,
+    label: checklistLabels[index] ?? item.id,
     done: lessons[item.id]?.status === "completed",
   }));
+  const extraLabels = t.raw("extraDone") as string[];
   const extraDone = [
-    { label: "Haz el test ¿Qué trader eres?", done: Boolean(profile) },
-    { label: "Completa 5 lecciones", done: completed >= 5 },
-    { label: "Crea tu código de guardado", done: Boolean(savedCode) },
+    { label: extraLabels[0] ?? "", done: Boolean(profile) },
+    { label: extraLabels[1] ?? "", done: completed >= 5 },
+    { label: extraLabels[2] ?? "", done: Boolean(savedCode) },
   ];
+  const quickLabels = t.raw("quickLinks") as string[];
 
   return (
     <div className="space-y-6">
@@ -98,16 +104,15 @@ export function Dashboard({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <Badge tone="accent" className="mb-2">
-              <Sparkles className="h-3 w-3" /> Gratis y sin registro
+              <Sparkles className="h-3 w-3" /> {t("freeBadge")}
             </Badge>
             <h1 className="text-[24px] font-semibold leading-tight tracking-tight sm:text-[26px]">
-              Aprende trading
+              {t("heroLine1")}
               <br />
-              viendo velas
+              {t("heroLine2")}
             </h1>
             <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
-              Lecciones cortas, gráficos reales y práctica guiada. Sin señales y
-              sin promesas: solo criterio.
+              {t("heroBody")}
             </p>
           </div>
 
@@ -115,13 +120,13 @@ export function Dashboard({
             value={hydrated ? level.progress : 0}
             size={72}
             stroke={6}
-            label="Progreso de nivel"
+            label={t("levelProgress")}
           >
             <div className="text-center">
               <p className="num text-[15px] font-semibold leading-none">
                 {hydrated ? level.level : 1}
               </p>
-              <p className="text-[9px] uppercase tracking-widest text-faint">nivel</p>
+              <p className="text-[9px] uppercase tracking-widest text-faint">{t("level")}</p>
             </div>
           </ProgressRing>
         </div>
@@ -129,24 +134,26 @@ export function Dashboard({
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-[12px] text-muted">
             <Flame className="h-3.5 w-3.5 text-accent" />
-            <span className="num text-fg">{hydrated ? streak : 0}</span> días de racha
+            {t("streak", { count: hydrated ? streak : 0 })}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-[12px] text-muted">
             <Zap className="h-3.5 w-3.5 text-info" />
-            <span className="num text-fg">{xp}</span> XP
+            {t("xp", { count: xp })}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-[12px] text-muted">
             <GraduationCap className="h-3.5 w-3.5 text-up" />
-            <span className="num text-fg">{completed}</span>/{totalLessons} lecciones
+            {totalLessons > 0
+              ? t("lessonsCount", { completed, total: totalLessons })
+              : t("lessonsSoon")}
           </span>
         </div>
 
         <div className="mt-4">
           <div className="mb-1.5 flex justify-between text-[10px] text-faint">
-            <span>Progreso total</span>
+            <span>{t("totalProgress")}</span>
             <span className="num">{overall}%</span>
           </div>
-          <ProgressBar value={overall} label="Progreso total" />
+          <ProgressBar value={overall} label={t("totalProgress")} />
         </div>
       </section>
 
@@ -160,10 +167,10 @@ export function Dashboard({
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-[10px] uppercase tracking-wider text-accent">
-              {completed === 0 ? "Empieza por aquí" : "Continúa donde lo dejaste"}
+              {completed === 0 ? t("startHere") : t("continueWhereLeft")}
             </p>
             <p className="truncate text-[14px] font-medium">{nextLesson.title}</p>
-            <p className="text-[12px] text-muted">{nextLesson.minutes} min de lectura</p>
+            <p className="text-[12px] text-muted">{t("minutesReading", { minutes: nextLesson.minutes })}</p>
           </div>
         </Link>
       )}
@@ -174,7 +181,7 @@ export function Dashboard({
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-accent" />
-            <h2 className="text-sm font-semibold">Ruta del principiante</h2>
+            <h2 className="text-sm font-semibold">{t("checklistTitle")}</h2>
           </div>
           <span className="num text-[12px] text-faint">
             {checklist.filter((c) => c.done).length}/{checklist.length + extraDone.length}
@@ -223,9 +230,9 @@ export function Dashboard({
 
       <section className="order-2 min-w-0 md:order-none md:col-span-2">
         <div className="mb-3 flex items-end justify-between">
-          <h2 className="text-sm font-semibold">Módulos</h2>
+          <h2 className="text-sm font-semibold">{t("modules")}</h2>
           <Link href="/aprender" className="text-[12px] text-muted hover:text-fg">
-            Ver todos
+            {t("viewAll")}
           </Link>
         </div>
 
@@ -259,23 +266,26 @@ export function Dashboard({
                     <p className="truncate text-[14px] font-medium">{module.title}</p>
                     <p className="text-[12px] text-muted">
                       {moduleLessons.length === 0
-                        ? "Próximamente"
-                        : `${done}/${moduleLessons.length} lecciones`}
+                        ? t("comingSoon")
+                        : t("moduleLessons", {
+                            done,
+                            total: moduleLessons.length,
+                          })}
                     </p>
                   </div>
                   {pct === 100 && moduleLessons.length > 0 && (
-                    <Badge tone="up">Hecho</Badge>
+                    <Badge tone="up">{t("done")}</Badge>
                   )}
                 </div>
                 {next ? (
                   <p className="mt-2 line-clamp-1 text-[12px] text-muted">
-                    Siguiente:{" "}
+                    {t("nextLesson")}{" "}
                     <span className="text-fg/90">{next.title}</span>
                   </p>
                 ) : (
                   moduleLessons.length > 0 && (
                     <p className="mt-2 text-[12px] text-muted">
-                      Módulo completado. Puedes repasarlo cuando quieras.
+                      {t("moduleCompleted")}
                     </p>
                   )
                 )}
@@ -284,7 +294,7 @@ export function Dashboard({
                     <ProgressBar
                       value={pct}
                       className="flex-1"
-                      label={`Progreso del módulo ${module.title}`}
+                      label={t("moduleProgress", { title: module.title })}
                     />
                     <span className="num text-[10px] text-faint">{pct}%</span>
                   </div>
@@ -298,18 +308,18 @@ export function Dashboard({
 
       <section className="order-4 grid grid-cols-2 gap-2.5 md:order-none md:col-span-2 md:grid-cols-4">
         {[
-          { href: "/radar", label: "Radar de mercado", icon: Newspaper, tone: "text-info" },
-          { href: "/lab", label: "Laboratorio", icon: FlaskConical, tone: "text-up" },
-          { href: "/test", label: "¿Qué trader eres?", icon: Sparkles, tone: "text-accent" },
-          { href: "/aprender/biblioteca", label: "Biblioteca", icon: Library, tone: "text-fg" },
-        ].map((item) => (
+          { href: "/radar", icon: Newspaper, tone: "text-info" },
+          { href: "/lab", icon: FlaskConical, tone: "text-up" },
+          { href: "/test", icon: Sparkles, tone: "text-accent" },
+          { href: "/aprender/biblioteca", icon: Library, tone: "text-fg" },
+        ].map((item, index) => (
           <Link
             key={item.href}
             href={item.href}
             className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-3.5 text-[12.5px] transition-colors hover:border-line-strong hover:bg-surface-2/60"
           >
-            <item.icon className={cn("h-4 w-4", item.tone)} />
-            {item.label}
+            <item.icon className={cn("h-4 w-4 shrink-0", item.tone)} />
+            {quickLabels[index]}
           </Link>
         ))}
       </section>

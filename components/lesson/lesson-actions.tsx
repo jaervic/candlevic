@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/lib/progress";
@@ -16,6 +17,7 @@ export function LessonActions({
   next: { slug: string; title: string } | null;
   prev: { slug: string; title: string } | null;
 }) {
+  const t = useTranslations("Lesson");
   const entry = useProgress((s) => s.lessons[slug]);
   const start = useProgress((s) => s.start);
   const complete = useProgress((s) => s.complete);
@@ -32,12 +34,12 @@ export function LessonActions({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[13px] font-medium">
-              {done ? "Lección completada" : "¿Ya lo tienes?"}
+              {done ? t("completedTitle") : t("notCompletedTitle")}
             </p>
             <p className="mt-0.5 text-[12px] text-muted">
               {entry?.quizScore != null
-                ? `Mejor resultado en los quizzes: ${entry.quizScore}%`
-                : "Complétala para sumar XP y avanzar en tu ruta."}
+                ? t("bestQuiz", { score: entry.quizScore })
+                : t("completeHint")}
             </p>
           </div>
           <Button
@@ -51,11 +53,11 @@ export function LessonActions({
           >
             {done ? (
               <>
-                <Check className="h-4 w-4" /> Completada
+                <Check className="h-4 w-4" /> {t("completed")}
               </>
             ) : (
               <>
-                <CircleCheck className="h-4 w-4" /> Completar
+                <CircleCheck className="h-4 w-4" /> {t("complete")}
               </>
             )}
           </Button>
@@ -71,7 +73,7 @@ export function LessonActions({
             <ArrowLeft className="h-4 w-4 shrink-0 text-faint" />
             <span className="min-w-0">
               <span className="block text-[10px] uppercase tracking-wider text-faint">
-                Anterior
+                {t("prev")}
               </span>
               <span className="block truncate text-[12px] text-fg/90">{prev.title}</span>
             </span>
@@ -86,7 +88,7 @@ export function LessonActions({
           >
             <span className="min-w-0">
               <span className="block text-[10px] uppercase tracking-wider text-accent">
-                Siguiente
+                {t("next")}
               </span>
               <span className="block truncate text-[12px] text-fg">{next.title}</span>
             </span>
@@ -97,9 +99,9 @@ export function LessonActions({
 
       <p className="flex items-center gap-1.5 text-[10px] text-faint">
         <Clock className="h-3 w-3" />
-        El progreso se guarda en este dispositivo. Crea un código en{" "}
+        {t("progressSaved")}{" "}
         <Link href="/progreso" className="text-muted underline-offset-4 hover:underline">
-          Progreso
+          {t("progressLink")}
         </Link>
         .
       </p>

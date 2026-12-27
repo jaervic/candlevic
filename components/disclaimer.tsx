@@ -1,14 +1,18 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 export function Disclaimer({ className = "" }: { className?: string }) {
+  const t = useTranslations("Disclaimer");
   return (
     <p className={`text-[12px] leading-relaxed text-faint ${className}`}>
-      Candlevic es contenido educativo y no constituye asesoramiento financiero,
-      recomendación de inversión ni señal de trading. Los datos pueden tener retraso o
-      errores. Opera bajo tu responsabilidad y nunca inviertas dinero que no puedas
-      permitirte perder.{" "}
-      <Link href="/aprender/que-es-invertir" className="text-fg underline decoration-muted/60 underline-offset-4 hover:decoration-fg">
-        Empieza por aquí
+      {t("text")}{" "}
+      <Link
+        href="/aprender/que-es-invertir"
+        className="text-fg underline decoration-muted/60 underline-offset-4 hover:decoration-fg"
+      >
+        {t("link")}
       </Link>
       .
     </p>

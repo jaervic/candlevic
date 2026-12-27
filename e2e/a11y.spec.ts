@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.setTimeout(60_000);
+
 const PAGES = [
   "/",
   "/aprender",

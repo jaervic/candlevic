@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Clock } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { LearningPath } from "@/content/rutas";
 import { PathIcon } from "@/components/learn/path-icon";
 import { ProgressBar } from "@/components/ui/progress";
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 type PathSummary = LearningPath & { minutes: number };
 
 export function PathList({ paths }: { paths: PathSummary[] }) {
+  const t = useTranslations("Paths");
   const hydrated = useHydrated();
   const lessons = useProgress((state) => state.lessons);
 
@@ -60,9 +62,9 @@ export function PathList({ paths }: { paths: PathSummary[] }) {
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Badge tone="outline">{path.level}</Badge>
                     <span className="inline-flex items-center gap-1 text-[10px] text-faint">
-                      <Clock className="h-3 w-3" /> {path.minutes} min
+                      <Clock className="h-3 w-3" /> {t("minutes", { minutes: path.minutes })}
                     </span>
-                    {complete && <Badge tone="up">completada</Badge>}
+                    {complete && <Badge tone="up">{t("completed")}</Badge>}
                   </div>
                   <h2 className="mt-1 text-[15px] font-semibold leading-tight">
                     {path.name}
@@ -82,10 +84,10 @@ export function PathList({ paths }: { paths: PathSummary[] }) {
                   value={done}
                   max={total}
                   className="max-w-[180px]"
-                  label={`Progreso de ${path.name}`}
+                  label={t("progressLabel", { name: path.name })}
                 />
                 <span className="num text-[10px] text-faint">
-                  {hydrated ? done : 0}/{total} lecciones
+                  {t("lessons", { done: hydrated ? done : 0, total })}
                 </span>
               </div>
             </Link>
@@ -93,8 +95,8 @@ export function PathList({ paths }: { paths: PathSummary[] }) {
             <div className="flex items-center justify-between gap-2 border-t border-line/70 px-4 py-2.5">
               <span className="text-[10px] text-faint">
                 {complete
-                  ? "Puedes repasarla cuando quieras"
-                  : `${total - done} pendientes`}
+                  ? t("repasarHint")
+                  : t("pending", { count: total - done })}
               </span>
               <Link
                 href={`/aprender/${next}`}
@@ -103,7 +105,7 @@ export function PathList({ paths }: { paths: PathSummary[] }) {
                   complete ? "text-muted hover:text-fg" : "text-accent",
                 )}
               >
-                {complete ? "Repasar" : done > 0 ? "Continuar" : "Empezar"}
+                {complete ? t("review") : done > 0 ? t("continue") : t("start")}
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>

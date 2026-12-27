@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { List, Maximize2, Minimize2, Type } from "lucide-react";
 import { useUI } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export function LessonReadingBar() {
+  const t = useTranslations("Lesson");
   const [progress, setProgress] = useState(0);
   const openSettings = useUI((s) => s.openSettings);
   const focusMode = useUI((s) => s.focusMode);
@@ -44,7 +46,7 @@ export function LessonReadingBar() {
       <div
         className="fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent"
         role="progressbar"
-        aria-label="Progreso de lectura"
+        aria-label={t("readingProgress")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress)}
@@ -57,25 +59,25 @@ export function LessonReadingBar() {
 
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="text-[10px] uppercase tracking-[0.14em] text-faint">
-          Lectura
+          {t("reading")}
         </p>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={openToc}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-fg lg:hidden"
-            aria-label="Contenido de la lección"
+            aria-label={t("tocContents")}
             aria-haspopup="dialog"
             aria-expanded={tocOpen}
           >
             <List className="h-3.5 w-3.5" />
-            Contenido
+            {t("contents")}
           </button>
           <button
             type="button"
             onClick={openSettings}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-fg"
-            aria-label="Ajustes de lectura"
+            aria-label={t("settings")}
           >
             <Type className="h-3.5 w-3.5" />
             Aa
@@ -96,7 +98,7 @@ export function LessonReadingBar() {
             ) : (
               <Maximize2 className="h-3.5 w-3.5" />
             )}
-            {focusMode ? "Salir" : "Enfoque"}
+            {focusMode ? t("exitFocus") : t("focus")}
           </button>
         </div>
       </div>

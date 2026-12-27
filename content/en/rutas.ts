@@ -1,0 +1,106 @@
+import type { LearningPath } from "../rutas";
+
+export const LEARNING_PATHS_EN: LearningPath[] = [
+  {
+    slug: "desde-cero",
+    name: "Start from scratch",
+    tagline: "The order I would follow if I knew then what I know now.",
+    description:
+      "Ten lessons to go from not knowing what a candlestick is to having a plan with defined risk. No shortcuts and no signals.",
+    level: "principiante",
+    icon: "sparkles",
+    accent: "#f0b429",
+    outcomes: [
+      "Understand what you are buying and what to expect from the market",
+      "Read a chart and recognise a trend",
+      "Define a stop and a position size before entering",
+    ],
+    lessons: [
+      "que-es-invertir",
+      "expectativas-realistas",
+      "acciones-y-cripto",
+      "ordenes",
+      "costes",
+      "fiscalidad-basica",
+      "velas",
+      "tipos-de-grafico",
+      "stop-loss",
+      "plan-de-trading",
+    ],
+  },
+  {
+    slug: "riesgo",
+    name: "Risk management",
+    tagline: "Survive first. Profit later.",
+    description:
+      "Eight lessons so that no single trade can knock you out of the game. Position sizing, drawdown, expectancy and reviewing mistakes.",
+    level: "intermedio",
+    icon: "shield",
+    accent: "#fb923c",
+    outcomes: [
+      "Calculate how much to risk on every trade",
+      "Understand drawdown and risk of ruin",
+      "Measure a strategy with expectancy and sample size",
+    ],
+    lessons: [
+      "stop-loss",
+      "ratio-riesgo-beneficio",
+      "apalancamiento",
+      "drawdown-riesgo-ruina",
+      "expectativa-matematica",
+      "backtesting",
+      "diario-de-trading",
+      "psicologia-drawdown",
+    ],
+  },
+  {
+    slug: "graficos",
+    name: "Read charts with judgement",
+    tagline: "From candlestick noise to structure you can explain.",
+    description:
+      "Eight lessons in no-nonsense technical analysis: structure, levels, averages and indicators, with their limits.",
+    level: "principiante",
+    icon: "chart",
+    accent: "#5aa9ff",
+    outcomes: [
+      "Identify trends, ranges and relevant levels",
+      "Use averages and indicators as context, not signals",
+      "Recognise patterns and know when they fail",
+    ],
+    lessons: [
+      "velas",
+      "tipos-de-grafico",
+      "tendencia",
+      "soporte-resistencia",
+      "medias-moviles",
+      "rsi",
+      "macd-bollinger",
+      "patrones",
+    ],
+  },
+  {
+    slug: "cripto",
+    name: "Crypto without hype",
+    tagline: "Custody, scams and perpetuals before predictions.",
+    description:
+      "Eight lessons to understand what is underneath a cryptocurrency, how to store it and which risks never disappear.",
+    level: "intermedio",
+    icon: "bitcoin",
+    accent: "#f59e0b",
+    outcomes: [
+      "Tell a wallet apart from an exchange and understand their risks",
+      "Recognise common scams and bad practices",
+      "Understand funding, leverage and liquidation",
+    ],
+    lessons: [
+      "acciones-y-cripto",
+      "wallets-custodia",
+      "stablecoins",
+      "estafas-seguridad",
+      "on-chain",
+      "perpetuos-funding",
+      "apalancamiento",
+      "dca-vs-trading",
+    ],
+  },
+];

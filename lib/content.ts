@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
-import { MODULES, type ModuleId, moduleIndex } from "@/content/modulos";
+import { getModules, type ModuleId, moduleIndex } from "@/content/modulos";
+import type { Locale } from "@/i18n/routing";
 import { slugify } from "./utils";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -48,6 +49,7 @@ export type Lesson = {
   meta: LessonMeta;
   content: string;
   headings: Heading[];
+  translated?: boolean;
 };
 
 export function extractHeadings(content: string): Heading[] {
@@ -84,8 +86,11 @@ export function extractHeadings(content: string): Heading[] {
 }
 export type Doc = { meta: DocMeta; content: string };
 
-function readDir(dir: string) {
-  const full = path.join(CONTENT_DIR, dir);
+function readDir(dir: string, locale: Locale = "es") {
+  const full =
+    locale === "es"
+      ? path.join(CONTENT_DIR, dir)
+      : path.join(CONTENT_DIR, locale, dir);
   if (!fs.existsSync(full)) return [];
   return fs
     .readdirSync(full)
@@ -101,12 +106,13 @@ function readDir(dir: string) {
     });
 }
 
-let lessonsCache: Lesson[] | null = null;
+const lessonsCache: Partial<Record<Locale, Lesson[]>> = {};
 
-export function getLessons(): Lesson[] {
-  if (lessonsCache) return lessonsCache;
+export function getLessons(locale: Locale = "es"): Lesson[] {
+  const cached = lessonsCache[locale];
+  if (cached) return cached;
 
-  const lessons = readDir("lecciones").map(({ slug, data, content }) => {
+  const lessons = readDir("lecciones", locale).map(({ slug, data, content }) => {
     const parsed = lessonSchema.safeParse(data);
     if (!parsed.success) {
       throw new Error(
@@ -117,25 +123,33 @@ export function getLessons(): Lesson[] {
       meta: { ...parsed.data, slug, module: parsed.data.module as ModuleId },
       content,
       headings: extractHeadings(content),
+      translated: true,
     };
   });
 
   lessons.sort((a, b) => {
-    const moduleDiff = moduleIndex(a.meta.module) - moduleIndex(b.meta.module);
+    const moduleDiff =
+      moduleIndex(a.meta.module, locale) - moduleIndex(b.meta.module, locale);
     if (moduleDiff !== 0) return moduleDiff;
     return a.meta.order - b.meta.order;
   });
 
-  lessonsCache = lessons;
+  lessonsCache[locale] = lessons;
   return lessons;
 }
 
-export function getLesson(slug: string): Lesson | undefined {
-  return getLessons().find((l) => l.meta.slug === slug);
+export function getLesson(
+  slug: string,
+  locale: Locale = "es",
+): Lesson | undefined {
+  const localized = getLessons(locale).find((l) => l.meta.slug === slug);
+  if (localized || locale === "es") return localized;
+  const fallback = getLessons("es").find((l) => l.meta.slug === slug);
+  return fallback ? { ...fallback, translated: false } : undefined;
 }
 
-export function getLessonNeighbours(slug: string) {
-  const lessons = getLessons();
+export function getLessonNeighbours(slug: string, locale: Locale = "es") {
+  const lessons = getLessons(locale);
   const index = lessons.findIndex((l) => l.meta.slug === slug);
   return {
     prev: index > 0 ? lessons[index - 1] : null,
@@ -146,20 +160,25 @@ export function getLessonNeighbours(slug: string) {
 }
 
 export type ModuleWithLessons = {
-  module: (typeof MODULES)[number];
+  module: ReturnType<typeof getModules>[number];
   lessons: Lesson[];
 };
 
-export function getModulesWithLessons(): ModuleWithLessons[] {
-  const lessons = getLessons();
-  return MODULES.map((module) => ({
+export function getModulesWithLessons(
+  locale: Locale = "es",
+): ModuleWithLessons[] {
+  const lessons = getLessons(locale);
+  return getModules(locale).map((module) => ({
     module,
     lessons: lessons.filter((l) => l.meta.module === module.id),
   }));
 }
 
-export function getDocs(dir: "estudios" | "radar"): Doc[] {
-  return readDir(dir)
+export function getDocs(
+  dir: "estudios" | "radar",
+  locale: Locale = "es",
+): Doc[] {
+  return readDir(dir, locale)
     .map(({ slug, data, content }) => {
       const parsed = docSchema.safeParse(data);
       if (!parsed.success) {
@@ -177,10 +196,17 @@ export function getDocs(dir: "estudios" | "radar"): Doc[] {
     });
 }
 
-export function getDoc(dir: "estudios" | "radar", slug: string) {
-  return getDocs(dir).find((d) => d.meta.slug === slug);
+export function getDoc(
+  dir: "estudios" | "radar",
+  slug: string,
+  locale: Locale = "es",
+) {
+  return getDocs(dir, locale).find((d) => d.meta.slug === slug);
 }
 
-export function getAllSlugs(dir: "lecciones" | "estudios" | "radar") {
-  return readDir(dir).map((d) => d.slug);
+export function getAllSlugs(
+  dir: "lecciones" | "estudios" | "radar",
+  locale: Locale = "es",
+) {
+  return readDir(dir, locale).map((d) => d.slug);
 }

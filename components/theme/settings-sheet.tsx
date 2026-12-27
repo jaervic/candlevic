@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Check,
   Eye,
@@ -89,6 +90,7 @@ function SectionLabel({
 }
 
 export function SettingsSheet() {
+  const t = useTranslations("Settings");
   const open = useUI((s) => s.settingsOpen);
   const close = useUI((s) => s.closeSettings);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -186,24 +188,22 @@ export function SettingsSheet() {
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 id="settings-title" className="text-[15px] font-semibold">
-              Ajustes de lectura
+              {t("title")}
             </h2>
-            <p className="mt-0.5 text-[12px] text-faint">
-              Se guarda en este dispositivo.
-            </p>
+            <p className="mt-0.5 text-[12px] text-faint">{t("saved")}</p>
           </div>
           <button
             ref={closeRef}
             onClick={close}
             className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-fg"
-            aria-label="Cerrar ajustes"
+            aria-label={t("close")}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <section className="mb-5">
-          <SectionLabel icon={Monitor}>Tema</SectionLabel>
+          <SectionLabel icon={Monitor}>{t("theme")}</SectionLabel>
           <div className="grid grid-cols-5 gap-1.5">
             {THEME_OPTIONS.map((option) => {
               const active = theme === option.id;
@@ -244,7 +244,7 @@ export function SettingsSheet() {
                       active ? "text-accent" : "text-muted",
                     )}
                   >
-                    {option.label}
+                    {t(`themes.${option.id}`)}
                   </span>
                 </button>
               );
@@ -253,16 +253,16 @@ export function SettingsSheet() {
         </section>
 
         <section className="mb-5">
-          <SectionLabel icon={Type}>Texto</SectionLabel>
+          <SectionLabel icon={Type}>{t("text")}</SectionLabel>
           <div className="rounded-xl border border-line bg-surface-2/40 p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] text-muted">Tamaño</span>
+              <span className="text-[12px] text-muted">{t("size")}</span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setReadingSize(Math.max(15, effectiveSize - 1))}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:text-fg"
-                  aria-label="Reducir tamaño de letra"
+                  aria-label={t("decrease")}
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -273,7 +273,7 @@ export function SettingsSheet() {
                   type="button"
                   onClick={() => setReadingSize(Math.min(21, effectiveSize + 1))}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:text-fg"
-                  aria-label="Aumentar tamaño de letra"
+                  aria-label={t("increase")}
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -287,18 +287,18 @@ export function SettingsSheet() {
                       : "border-line text-muted hover:text-fg",
                   )}
                 >
-                  Auto
+                  {t("auto")}
                 </button>
               </div>
             </div>
 
             <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[12px] text-muted">Interlineado</span>
+              <span className="text-[12px] text-muted">{t("leading")}</span>
               <div className="flex gap-1">
                 {[
-                  { value: 1.6, label: "Compacto" },
-                  { value: 1.75, label: "Normal" },
-                  { value: 1.9, label: "Amplio" },
+                  { value: 1.6, label: t("leadingCompact") },
+                  { value: 1.75, label: t("leadingNormal") },
+                  { value: 1.9, label: t("leadingWide") },
                 ].map((option) => (
                   <Chip
                     key={option.value}
@@ -312,12 +312,12 @@ export function SettingsSheet() {
             </div>
 
             <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[12px] text-muted">Ancho</span>
+              <span className="text-[12px] text-muted">{t("width")}</span>
               <div className="flex gap-1">
                 {[
-                  { value: 58, label: "Estrecho" },
-                  { value: 66, label: "Normal" },
-                  { value: 74, label: "Amplio" },
+                  { value: 58, label: t("widthNarrow") },
+                  { value: 66, label: t("widthNormal") },
+                  { value: 74, label: t("widthWide") },
                 ].map((option) => (
                   <Chip
                     key={option.value}
@@ -338,23 +338,22 @@ export function SettingsSheet() {
                 maxWidth: `${readingWidth}ch`,
               }}
             >
-              El precio no sube porque lo deseemos: sube cuando la demanda supera
-              a la oferta. Leer bien es la primera ventaja.
+              {t("preview")}
             </p>
           </div>
         </section>
 
         <section className="mb-5">
-          <SectionLabel icon={Waves}>Ambiente y movimiento</SectionLabel>
+          <SectionLabel icon={Waves}>{t("ambientMotion")}</SectionLabel>
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] text-muted">Fondo animado</span>
+              <span className="text-[12px] text-muted">{t("animatedBackground")}</span>
               <div className="flex gap-1">
                 {(
                   [
-                    { value: "auto", label: "Auto" },
-                    { value: "on", label: "Sí" },
-                    { value: "off", label: "No" },
+                    { value: "auto", label: t("ambientAuto") },
+                    { value: "on", label: t("ambientOn") },
+                    { value: "off", label: t("ambientOff") },
                   ] as { value: AmbientMode; label: string }[]
                 ).map((option) => (
                   <Chip
@@ -368,12 +367,12 @@ export function SettingsSheet() {
               </div>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] text-muted">Movimiento</span>
+              <span className="text-[12px] text-muted">{t("motion")}</span>
               <div className="flex gap-1">
                 {(
                   [
-                    { value: "system", label: "Sistema" },
-                    { value: "reduced", label: "Reducido" },
+                    { value: "system", label: t("motionSystem") },
+                    { value: "reduced", label: t("motionReduced") },
                   ] as { value: MotionMode; label: string }[]
                 ).map((option) => (
                   <Chip
@@ -390,20 +389,18 @@ export function SettingsSheet() {
         </section>
 
         <section className="mb-5">
-          <SectionLabel icon={Eye}>Accesibilidad</SectionLabel>
+          <SectionLabel icon={Eye}>{t("accessibility")}</SectionLabel>
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[12px] text-muted">Velas huecas (daltónico)</p>
-              <p className="text-[10px] text-faint">
-                Forma además de color: alcista hueca, bajista rellena.
-              </p>
+              <p className="text-[12px] text-muted">{t("colorBlind")}</p>
+              <p className="text-[10px] text-faint">{t("colorBlindHint")}</p>
             </div>
             <div className="flex gap-1">
               <Chip active={!colorBlind} onClick={() => setColorBlind(false)}>
-                No
+                {t("no")}
               </Chip>
               <Chip active={colorBlind} onClick={() => setColorBlind(true)}>
-                Sí
+                {t("yes")}
               </Chip>
             </div>
           </div>
@@ -416,12 +413,12 @@ export function SettingsSheet() {
             className="inline-flex items-center gap-1.5 text-[12px] text-faint transition-colors hover:text-fg"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Restablecer
+            {t("reset")}
           </button>
           <div className="flex items-center gap-2 text-[10px] text-faint">
             <Sun className="h-3 w-3" />
             <Moon className="h-3 w-3" />
-            Claro y oscuro
+            {t("lightDark")}
           </div>
         </div>
       </div>

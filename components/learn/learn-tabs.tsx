@@ -1,19 +1,23 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 const TABS = [
-  { href: "/aprender", label: "Módulos" },
-  { href: "/aprender/rutas", label: "Rutas" },
-  { href: "/aprender/estrategias", label: "Estrategias" },
-  { href: "/aprender/estudios", label: "Estudios" },
-  { href: "/aprender/biblioteca", label: "Biblioteca" },
-  { href: "/aprender/glosario", label: "Glosario" },
-];
+  { href: "/aprender", key: "modules" },
+  { href: "/aprender/rutas", key: "routes" },
+  { href: "/aprender/estrategias", key: "strategies" },
+  { href: "/aprender/estudios", key: "studies" },
+  { href: "/aprender/biblioteca", key: "library" },
+  { href: "/aprender/glosario", key: "glossary" },
+] as const;
 
 export function LearnTabs({ active }: { active: string }) {
+  const t = useTranslations("LearnTabs");
   return (
     <nav
       className="-mx-1 flex flex-wrap gap-1.5 px-1 pb-1"
-      aria-label="Secciones de Aprender"
+      aria-label={t("aria")}
     >
       {TABS.map((tab) => (
         <Link
@@ -26,7 +30,7 @@ export function LearnTabs({ active }: { active: string }) {
               : "shrink-0 rounded-lg px-2.5 py-2 text-[12px] text-muted transition-colors hover:bg-surface-2/60 hover:text-fg sm:px-3"
           }
         >
-          {tab.label}
+          {t(tab.key)}
         </Link>
       ))}
     </nav>

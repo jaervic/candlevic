@@ -1,25 +1,26 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { BookOpen, FlaskConical, Radio, Wallet, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { href: "/aprender", label: "Aprender", icon: BookOpen },
-  { href: "/radar", label: "Radar", icon: Radio },
-  { href: "/lab", label: "Lab", icon: FlaskConical },
-  { href: "/demo", label: "Demo", icon: Wallet },
-  { href: "/progreso", label: "Progreso", icon: Zap },
-];
+  { href: "/aprender", key: "aprender", icon: BookOpen },
+  { href: "/radar", key: "radar", icon: Radio },
+  { href: "/lab", key: "lab", icon: FlaskConical },
+  { href: "/demo", key: "demo", icon: Wallet },
+  { href: "/progreso", key: "progreso", icon: Zap },
+] as const;
 
 export function BottomNav() {
   const pathname = usePathname();
+  const t = useTranslations("Nav");
 
   return (
     <nav
       className="bottom-nav safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-bg md:hidden"
-      aria-label="Navegación principal"
+      aria-label={t("mainLabel")}
     >
       <div className="mx-auto grid max-w-md grid-cols-5">
         {ITEMS.map((item) => {
@@ -37,7 +38,7 @@ export function BottomNav() {
               )}
             >
               <Icon className={cn("h-5 w-5", active && "drop-shadow-[0_0_10px_rgba(240,180,41,0.35)]")} />
-              {item.label}
+              {t(item.key)}
             </Link>
           );
         })}

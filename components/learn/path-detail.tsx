@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { LearningPath } from "@/content/rutas";
 import { PathIcon } from "@/components/learn/path-icon";
 import { Badge } from "@/components/ui/badge";
@@ -26,14 +27,15 @@ export function PathDetail({
   lessons: PathLesson[];
   minutes: number;
 }) {
+  const t = useTranslations("Paths");
   const hydrated = useHydrated();
   const progress = useProgress((state) => state.lessons);
   const done = hydrated
     ? lessons.filter((lesson) => progress[lesson.slug]?.status === "completed")
         .length
     : 0;
-  const total = lessons.length;
-  const complete = done === total;
+  const total = path.lessons.length;
+  const complete = done === total && total > 0;
   const next =
     lessons.find((lesson) => progress[lesson.slug]?.status !== "completed") ??
     lessons[0];
@@ -45,7 +47,7 @@ export function PathDetail({
         href="/aprender/rutas"
         className="mb-3 inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-muted"
       >
-        <ArrowLeft className="h-3 w-3" /> Rutas guiadas
+        <ArrowLeft className="h-3 w-3" /> {t("back")}
       </Link>
 
       <header>
@@ -62,10 +64,10 @@ export function PathDetail({
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <Badge tone="accent">Ruta guiada</Badge>
+              <Badge tone="accent">{t("guided")}</Badge>
               <Badge tone="outline">{path.level}</Badge>
               <span className="inline-flex items-center gap-1 text-[10px] text-faint">
-                <Clock className="h-3 w-3" /> {minutes} min
+                <Clock className="h-3 w-3" /> {t("minutes", { minutes })}
               </span>
             </div>
             <h1 className="mt-1.5 text-2xl font-semibold leading-tight tracking-tight">
@@ -85,35 +87,39 @@ export function PathDetail({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[10px] uppercase tracking-wider text-faint">
-              Tu progreso
+              {t("progressTitle")}
             </p>
             <p className="num mt-0.5 text-[15px] font-semibold">
-              {hydrated ? done : 0} / {total} lecciones
+              {t("progressCount", { done: hydrated ? done : 0, total })}
             </p>
           </div>
-          <Link
-            href={`/aprender/${next.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-medium text-on-accent transition-opacity hover:opacity-90"
-          >
-            {complete ? "Repasar la ruta" : done > 0 ? "Continuar" : "Empezar"}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {next && (
+            <Link
+              href={`/aprender/${next.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-medium text-on-accent transition-opacity hover:opacity-90"
+            >
+              {complete ? t("reviewPath") : done > 0 ? t("continue") : t("start")}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
         <ProgressBar
           value={pct}
           className="mt-3"
-          label={`Progreso de ${path.name}`}
+          label={t("progressLabel", { name: path.name })}
         />
         <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
           {complete
-            ? "Ruta completada. Vuelve cuando quieras: el repaso espaciado también cuenta."
-            : `Siguiente: ${next.title}. Puedes saltar lecciones, pero el orden está pensado para que cada una apoye a la anterior.`}
+            ? t("completeText")
+            : next
+              ? t("nextText", { title: next.title })
+              : t("lessonsPending")}
         </p>
       </section>
 
       {path.outcomes.length > 0 && (
         <section className="mt-4">
-          <h2 className="text-[13px] font-semibold">Al terminar sabrás</h2>
+          <h2 className="text-[13px] font-semibold">{t("outcomes")}</h2>
           <ul className="mt-2 grid gap-1.5 sm:grid-cols-3">
             {path.outcomes.map((outcome) => (
               <li
@@ -130,9 +136,9 @@ export function PathDetail({
 
       <section className="mt-5">
         <div className="mb-2 flex items-end justify-between gap-2">
-          <h2 className="text-[13px] font-semibold">Lecciones en orden</h2>
+          <h2 className="text-[13px] font-semibold">{t("ordered")}</h2>
           <span className="text-[10px] text-faint">
-            {total} pasos · {minutes} min
+            {t("steps", { total, minutes })}
           </span>
         </div>
         <ol className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -172,7 +178,7 @@ export function PathDetail({
                     </p>
                   </div>
                   <span className="hidden shrink-0 items-center gap-1 text-[10px] text-faint sm:flex">
-                    <Clock className="h-3 w-3" /> {lesson.minutes} min
+                    <Clock className="h-3 w-3" /> {t("minutes", { minutes: lesson.minutes })}
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-faint" />
                 </Link>
@@ -183,9 +189,7 @@ export function PathDetail({
       </section>
 
       <p className="mt-4 rounded-xl border border-line bg-surface p-3 text-[10.5px] leading-relaxed text-faint">
-        Esta ruta es una recomendación de orden, no una obligación ni una señal
-        de inversión. Puedes adaptarla a tu nivel y a tu tiempo. El progreso se
-        guarda en este dispositivo.
+        {t("disclaimer")}
       </p>
     </article>
   );

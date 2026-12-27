@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import {
   ArrowDown,
   ArrowUp,
@@ -18,11 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useUI } from "@/lib/ui";
-import {
-  TYPE_LABELS,
-  type SearchItem,
-  type SearchType,
-} from "@/lib/search-types";
+import type { SearchItem, SearchType } from "@/lib/search-types";
 import { searchItems } from "@/lib/search-utils";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
@@ -37,8 +34,6 @@ const TYPE_ICONS: Record<SearchType, typeof Search> = {
   ruta: Route,
   pagina: Search,
 };
-
-const SUGGESTIONS = ["soporte", "RSI", "riesgo", "halving", "Murphy", "LUNA"];
 
 function highlight(text: string, query: string) {
   const q = query.trim();
@@ -57,6 +52,7 @@ function highlight(text: string, query: string) {
 }
 
 export function SearchDialog() {
+  const t = useTranslations("Search");
   const open = useUI((s) => s.searchOpen);
   const openSearch = useUI((s) => s.openSearch);
   const close = useUI((s) => s.closeSearch);
@@ -74,6 +70,7 @@ export function SearchDialog() {
   const previousFocus = useRef<HTMLElement | null>(null);
 
   const results = useMemo(() => searchItems(items, query), [items, query]);
+  const suggestions = t.raw("suggestions") as string[];
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -106,13 +103,11 @@ export function SearchDialog() {
           indexRef.current = data.items;
           setItems(data.items);
         })
-        .catch(() =>
-          setError("No se pudo cargar el buscador. Inténtalo de nuevo."),
-        )
+        .catch(() => setError(t("error")))
         .finally(() => setLoading(false));
     }
 
-  }, [open]);
+  }, [open, t]);
 
   useEffect(() => {
     if (!open) return;
@@ -215,7 +210,7 @@ export function SearchDialog() {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Buscar en Candlevic"
+        aria-label={t("dialogLabel")}
         className="flex h-[100dvh] w-full max-w-xl flex-col overflow-hidden border-line bg-surface shadow-2xl sm:h-auto sm:max-h-[70dvh] sm:rounded-2xl sm:border"
         onClick={(event) => event.stopPropagation()}
       >
@@ -226,7 +221,7 @@ export function SearchDialog() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKey}
-            placeholder="Busca lecciones, términos, libros…"
+            placeholder={t("placeholder")}
             className="h-8 flex-1 bg-transparent text-[14px] text-fg outline-none placeholder:text-faint"
             role="combobox"
             aria-autocomplete="list"
@@ -244,7 +239,7 @@ export function SearchDialog() {
               type="button"
               onClick={() => setQuery("")}
               className="rounded-lg p-1.5 text-faint hover:bg-surface-2 hover:text-fg"
-              aria-label="Limpiar búsqueda"
+              aria-label={t("clear")}
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -257,9 +252,9 @@ export function SearchDialog() {
 
         <p className="sr-only" role="status" aria-live="polite">
           {loading
-            ? "Cargando resultados"
+            ? t("loading")
             : query.trim()
-              ? `${results.length} resultados`
+              ? t("results", { count: results.length })
               : ""}
         </p>
 
@@ -288,10 +283,10 @@ export function SearchDialog() {
           {!loading && !error && !query.trim() && (
             <div className="p-3">
               <p className="text-[10px] uppercase tracking-wider text-faint">
-                Prueba con
+                {t("try")}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {SUGGESTIONS.map((suggestion) => (
+                {suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
@@ -303,8 +298,7 @@ export function SearchDialog() {
                 ))}
               </div>
               <p className="mt-4 text-[12px] leading-relaxed text-faint">
-                Busca en lecciones, glosario, libros, estudios, explicadores y
-                páginas.
+                {t("hint")}
               </p>
             </div>
           )}
@@ -314,7 +308,7 @@ export function SearchDialog() {
             query.trim() &&
             results.length === 0 && (
               <p className="px-3 py-8 text-center text-[12px] text-muted">
-                Sin resultados para “{query}”. Prueba con otra palabra.
+                {t("noResults", { query })}
               </p>
             )}
 
@@ -345,7 +339,7 @@ export function SearchDialog() {
                       {highlight(item.title, query)}
                     </span>
                     <span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 text-[10px] text-faint">
-                      {TYPE_LABELS[item.type]}
+                      {t(`types.${item.type}`)}
                     </span>
                   </span>
                   {item.subtitle && (
@@ -365,12 +359,12 @@ export function SearchDialog() {
         <div className="hidden items-center gap-3 border-t border-line px-4 py-2 text-[10px] text-faint sm:flex">
           <span className="inline-flex items-center gap-1">
             <ArrowUp className="h-3 w-3" />
-            <ArrowDown className="h-3 w-3" /> navegar
+            <ArrowDown className="h-3 w-3" /> {t("navigate")}
           </span>
           <span className="inline-flex items-center gap-1">
-            <CornerDownLeft className="h-3 w-3" /> abrir
+            <CornerDownLeft className="h-3 w-3" /> {t("open")}
           </span>
-          <span>Esc cerrar</span>
+          <span>{t("close")}</span>
           <span className="ml-auto">Ctrl+K</span>
         </div>
       </div>

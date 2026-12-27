@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { List, X } from "lucide-react";
 import type { Heading } from "@/lib/content";
 import { useUI } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export function LessonToc({ headings }: { headings: Heading[] }) {
+  const t = useTranslations("Lesson");
   const tocOpen = useUI((s) => s.tocOpen);
   const closeToc = useUI((s) => s.closeToc);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -101,9 +103,9 @@ export function LessonToc({ headings }: { headings: Heading[] }) {
     <>
       <aside className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto pr-2 lg:block">
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-faint">
-          En esta lección
+          {t("tocTitle")}
         </p>
-        <nav aria-label="Contenido de la lección">
+        <nav aria-label={t("tocContents")}>
           <ul className="border-l border-line">
             {headings.map((heading) => (
               <li key={heading.id}>
@@ -140,20 +142,20 @@ export function LessonToc({ headings }: { headings: Heading[] }) {
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Índice de la lección"
+            aria-label={t("tocDialog")}
             className="animate-fade-up max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border border-line bg-surface p-5 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <List className="h-4 w-4 text-accent" />
-                <h2 className="text-sm font-semibold">En esta lección</h2>
+                <h2 className="text-sm font-semibold">{t("tocTitle")}</h2>
               </div>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={closeToc}
-                aria-label="Cerrar contenido"
+                aria-label={t("closeContents")}
                 className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 <X className="h-4 w-4" />
