@@ -1,5 +1,5 @@
-const CACHE = "candlevic-v3";
-const PRECACHE = ["/", "/aprender", "/lab", "/radar", "/progreso", "/icons/icon-192.png"];
+const CACHE = "candlevic-v4";
+const PRECACHE = ["/", "/en", "/aprender", "/en/aprender", "/lab", "/radar", "/progreso", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -41,7 +41,9 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || caches.match("/");
+          if (cached) return cached;
+          const isEnglish = url.pathname === "/en" || url.pathname.startsWith("/en/");
+          return (await caches.match(isEnglish ? "/en" : "/")) || caches.match("/");
         }),
     );
     return;

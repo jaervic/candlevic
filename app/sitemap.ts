@@ -2,13 +2,46 @@ import type { MetadataRoute } from "next";
 import { getDocs, getLessons } from "@/lib/content";
 import { BOOKS } from "@/content/biblioteca";
 import { STRATEGIES } from "@/content/estrategias";
-import { LEARNING_PATHS } from "@/content/rutas";
+import { getLearningPaths } from "@/content/rutas";
 import { SITE_URL } from "@/lib/site";
+import { routing, type Locale } from "@/i18n/routing";
+import { localizedPath } from "@/lib/seo";
 
 const BASE = SITE_URL;
 
+type ChangeFrequency = "weekly" | "monthly";
+type Entry = {
+  path: string;
+  changeFrequency: ChangeFrequency;
+  priority: number;
+};
+
+function withAlternates(entries: Entry[], lastModified: Date) {
+  return entries.flatMap((entry) =>
+    routing.locales.map((locale) => ({
+      url: `${BASE}${localizedPath(locale, entry.path)}`,
+      lastModified,
+      changeFrequency: entry.changeFrequency,
+      priority: locale === "es" ? entry.priority : Math.max(0.3, entry.priority - 0.1),
+      alternates: {
+        languages: Object.fromEntries(
+          routing.locales.map((alt) => [
+            alt,
+            `${BASE}${localizedPath(alt, entry.path)}`,
+          ]),
+        ),
+      },
+    })),
+  );
+}
+
+function uniqueSlugs(...lists: string[][]) {
+  return [...new Set(lists.flat())];
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
+  const lastModified = new Date();
+  const staticRoutes: Entry[] = [
     "",
     "/aprender",
     "/aprender/rutas",
@@ -28,61 +61,68 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/accesibilidad",
     "/fuentes",
   ].map((path) => ({
-    url: `${BASE}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
+    path,
+    changeFrequency: "weekly",
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const lessons = getLessons().map((lesson) => ({
-    url: `${BASE}/aprender/${lesson.meta.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+  const lessonSlugs = uniqueSlugs(
+    ...routing.locales.map((locale: Locale) =>
+      getLessons(locale).map((lesson) => lesson.meta.slug),
+    ),
+  );
+  const pathSlugs = uniqueSlugs(
+    ...routing.locales.map((locale: Locale) =>
+      getLearningPaths(locale).map((path) => path.slug),
+    ),
+  );
+  const strategySlugs = STRATEGIES.map((strategy) => strategy.slug);
+  const estudioSlugs = uniqueSlugs(
+    ...routing.locales.map((locale: Locale) =>
+      getDocs("estudios", locale).map((doc) => doc.meta.slug),
+    ),
+  );
+  const explicadorSlugs = uniqueSlugs(
+    ...routing.locales.map((locale: Locale) =>
+      getDocs("radar", locale).map((doc) => doc.meta.slug),
+    ),
+  );
+  const bookSlugs = BOOKS.map((book) => book.slug);
 
-  const paths = LEARNING_PATHS.map((path) => ({
-    url: `${BASE}/aprender/rutas/${path.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
-
-  const strategies = STRATEGIES.map((strategy) => ({
-    url: `${BASE}/aprender/estrategias/${strategy.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const estudios = getDocs("estudios").map((doc) => ({
-    url: `${BASE}/aprender/estudios/${doc.meta.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const explicadores = getDocs("radar").map((doc) => ({
-    url: `${BASE}/radar/${doc.meta.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const books = BOOKS.map((book) => ({
-    url: `${BASE}/aprender/biblioteca/${book.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
-
-  return [
-    ...staticRoutes,
-    ...lessons,
-    ...paths,
-    ...strategies,
-    ...estudios,
-    ...explicadores,
-    ...books,
-  ];
+  return withAlternates(
+    [
+      ...staticRoutes,
+      ...lessonSlugs.map((slug) => ({
+        path: `/aprender/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
+      ...pathSlugs.map((slug) => ({
+        path: `/aprender/rutas/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.75,
+      })),
+      ...strategySlugs.map((slug) => ({
+        path: `/aprender/estrategias/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+      ...estudioSlugs.map((slug) => ({
+        path: `/aprender/estudios/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+      ...explicadorSlugs.map((slug) => ({
+        path: `/radar/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+      ...bookSlugs.map((slug) => ({
+        path: `/aprender/biblioteca/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      })),
+    ],
+    lastModified,
+  );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
   ArrowRight,
@@ -55,6 +56,7 @@ export function ProgressPanel({
   lessonSlugs: string[];
   modules: ProgressModule[];
 }) {
+  const t = useTranslations("Progress");
   const hydrated = useHydrated();
   const lessons = useProgress((s) => s.lessons);
   const streak = useProgress((s) => s.streak.current);
@@ -114,14 +116,15 @@ export function ProgressPanel({
     })
     .filter((entry) => entry.total > 0);
 
+  const badgeLabels = t.raw("badges") as string[];
   const badges = [
-    { label: "Primera lección", done: completed >= 1, icon: Zap },
-    { label: "5 lecciones", done: completed >= 5, icon: Flame },
-    { label: "Quiz perfecto", done: quizScores.some((s) => s === 100), icon: Award },
-    { label: "Racha de 3 días", done: streak >= 3, icon: Flame },
-    { label: "Racha de 7 días", done: streak >= 7, icon: Flame },
-    { label: "Perfil de trader", done: Boolean(profile), icon: ShieldCheck },
-    { label: "Respaldo creado", done: Boolean(savedCode), icon: Cloud },
+    { label: badgeLabels[0], done: completed >= 1, icon: Zap },
+    { label: badgeLabels[1], done: completed >= 5, icon: Flame },
+    { label: badgeLabels[2], done: quizScores.some((s) => s === 100), icon: Award },
+    { label: badgeLabels[3], done: streak >= 3, icon: Flame },
+    { label: badgeLabels[4], done: streak >= 7, icon: Flame },
+    { label: badgeLabels[5], done: Boolean(profile), icon: ShieldCheck },
+    { label: badgeLabels[6], done: Boolean(savedCode), icon: Cloud },
   ];
 
   async function createBackup() {
@@ -143,7 +146,7 @@ export function ProgressPanel({
       setShowCode(true);
       setStatus({
         type: "ok",
-        message: "Respaldo creado. Guarda el código en un lugar seguro.",
+        message: t("statusBackupCreated"),
       });
     } else {
       const selfCode = encodeBackup(
@@ -161,8 +164,7 @@ export function ProgressPanel({
       setShowCode(true);
       setStatus({
         type: "ok",
-        message:
-          "La nube no está disponible, así que hemos creado un código autónomo: lleva tu progreso dentro y funciona sin servidor. Cópialo y guárdalo.",
+        message: t("statusSelfCreated"),
       });
     }
   }
@@ -190,7 +192,7 @@ export function ProgressPanel({
       setBusy(false);
       setStatus({
         type: "ok",
-        message: "Código actualizado. Vuelve a copiarlo para no perder los últimos avances.",
+        message: t("statusCodeUpdated"),
       });
       return;
     }
@@ -206,7 +208,7 @@ export function ProgressPanel({
     setBusy(false);
     setStatus(
       result.ok
-        ? { type: "ok", message: "Progreso guardado en la nube." }
+        ? { type: "ok", message: t("statusSavedCloud") }
         : { type: "err", message: result.error },
     );
   }
@@ -225,13 +227,13 @@ export function ProgressPanel({
         setSavedCode(value.toUpperCase());
         setStatus({
           type: "ok",
-          message: "Progreso recuperado desde el código autónomo.",
+          message: t("statusRestoredSelf"),
         });
         setRestoreCode("");
       } else {
         setStatus({
           type: "err",
-          message: "El código autónomo está incompleto o dañado.",
+          message: t("statusSelfDamaged"),
         });
       }
       return;
@@ -244,7 +246,7 @@ export function ProgressPanel({
       setSavedCode(value.toUpperCase());
       setStatus({
         type: "ok",
-        message: "Progreso recuperado y fusionado con el de este dispositivo.",
+        message: t("statusRestoredMerged"),
       });
       setRestoreCode("");
     } else {
@@ -263,7 +265,7 @@ export function ProgressPanel({
     a.download = `candlevic-progreso-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatus({ type: "ok", message: "Archivo de progreso descargado." });
+    setStatus({ type: "ok", message: t("statusFileDownloaded") });
   }
 
   async function importFile(file: File) {
@@ -276,11 +278,11 @@ export function ProgressPanel({
       const ok = importState(parsed.data);
       setStatus(
         ok
-          ? { type: "ok", message: "Progreso importado y fusionado." }
-          : { type: "err", message: "El archivo no tiene un formato válido." },
+          ? { type: "ok", message: t("statusImported") }
+          : { type: "err", message: t("statusInvalidFile") },
       );
     } catch {
-      setStatus({ type: "err", message: "No se pudo leer el archivo." });
+      setStatus({ type: "err", message: t("statusReadError") });
     }
   }
 
@@ -289,10 +291,10 @@ export function ProgressPanel({
     navigator.clipboard
       .writeText(savedCode)
       .then(() =>
-        setStatus({ type: "ok", message: "Código copiado al portapapeles." }),
+        setStatus({ type: "ok", message: t("statusCopied") }),
       )
       .catch(() =>
-        setStatus({ type: "err", message: "No se pudo copiar. Anótalo a mano." }),
+        setStatus({ type: "err", message: t("statusCopyFailed") }),
       );
   }
 
@@ -300,12 +302,13 @@ export function ProgressPanel({
     <div className="space-y-5">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Tu cuenta
+          {t("kicker")}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Progreso</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Todo se guarda en este dispositivo. Crea un código para no perderlo si
-          cambias de móvil o borras los datos.
+          {t("description")}
         </p>
       </header>
 
@@ -315,35 +318,36 @@ export function ProgressPanel({
             <p className="num text-[16px] font-semibold leading-none">
               {hydrated ? level.level : 1}
             </p>
-            <p className="text-[9px] uppercase tracking-widest text-faint">nivel</p>
+            <p className="text-[9px] uppercase tracking-widest text-faint">{t("level")}</p>
           </div>
         </ProgressRing>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="accent">
-              <Zap className="h-3 w-3" /> {xp} XP
+              <Zap className="h-3 w-3" /> {t("xp", { count: xp })}
             </Badge>
             <Badge tone="default">
-              <Flame className="h-3 w-3" /> {hydrated ? streak : 0} días
+              <Flame className="h-3 w-3" /> {t("streak", { count: hydrated ? streak : 0 })}
             </Badge>
           </div>
           <p className="mt-1.5 text-[12px] text-muted">
-            {completed} lecciones completadas
-            {averageQuiz > 0 && ` · media de quizzes ${averageQuiz}%`}
+            {t("lessonsCompleted", { completed })}
+            {averageQuiz > 0 &&
+              t("avgQuiz", { value: averageQuiz })}
           </p>
           <ProgressBar
             value={level.progress}
             className="mt-2"
-            label="Progreso del nivel"
+            label={t("levelProgress")}
           />
           <p className="mt-1 text-[10px] text-faint">
-            {100 - level.progress} XP para el siguiente nivel
+            {t("xpNext", { value: 100 - level.progress })}
           </p>
         </div>
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold">Dominio por módulo</h2>
+        <h2 className="mb-2 text-sm font-semibold">{t("masteryTitle")}</h2>
         <div className="space-y-2">
           {mastery.map(({ module, pct, done, total }) => (
             <div
@@ -370,10 +374,10 @@ export function ProgressPanel({
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold">Repaso pendiente</h2>
+        <h2 className="mb-2 text-sm font-semibold">{t("reviewTitle")}</h2>
         {review.length === 0 ? (
           <div className="rounded-xl border border-line bg-surface p-3 text-[12px] leading-relaxed text-muted">
-            Nada pendiente por ahora. Sigue avanzando y vuelve en unos días.
+            {t("reviewEmpty")}
           </div>
         ) : (
           <div className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -388,7 +392,7 @@ export function ProgressPanel({
                 <RotateCcw className="h-3.5 w-3.5 shrink-0 text-info" />
                 <span className="min-w-0 flex-1 truncate">{item.title}</span>
                 <span className="num shrink-0 text-[10px] text-faint">
-                  {item.score != null ? `${item.score}%` : "sin quiz"}
+                  {item.score != null ? `${item.score}%` : t("noQuiz")}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-faint" />
               </Link>
@@ -398,7 +402,7 @@ export function ProgressPanel({
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold">Logros</h2>
+        <h2 className="mb-2 text-sm font-semibold">{t("achievements")}</h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {badges.map((badge) => (
             <div
@@ -424,12 +428,12 @@ export function ProgressPanel({
       <section className="rounded-2xl border border-line bg-surface p-4">
         <div className="flex items-center gap-2">
           <KeyRound className="h-4 w-4 text-accent" />
-          <h2 className="text-sm font-semibold">Código de guardado</h2>
+          <h2 className="text-sm font-semibold">{t("codeTitle")}</h2>
         </div>
         <p className="mt-1 text-[12px] leading-relaxed text-muted">
           {isSelf
-            ? "Código autónomo: tu progreso viaja dentro del código. No depende de ningún servidor ni de este navegador. Vuelve a copiarlo cuando avances."
-            : "Cifrado en tu navegador con el código. Ni siquiera el servidor puede leerlo. Si pierdes el código, pierdes el respaldo."}
+            ? t("codeSelfDesc")
+            : t("codeCloudDesc")}
         </p>
 
         {savedCode ? (
@@ -442,12 +446,12 @@ export function ProgressPanel({
                 onClick={() => setShowCode((v) => !v)}
                 className="rounded-md px-2 py-1 text-[10px] text-muted hover:text-fg"
               >
-                {showCode ? "Ocultar" : "Ver"}
+                {showCode ? t("hide") : t("show")}
               </button>
               <button
                 onClick={copyCode}
                 className="rounded-md p-1.5 text-muted hover:text-fg"
-                aria-label="Copiar código"
+                aria-label={t("copy")}
               >
                 <Copy className="h-3.5 w-3.5" />
               </button>
@@ -455,7 +459,7 @@ export function ProgressPanel({
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="secondary" onClick={saveNow} disabled={busy}>
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Cloud className="h-3.5 w-3.5" />}
-                {isSelf ? "Actualizar código" : "Guardar ahora"}
+                {isSelf ? t("updateCode") : t("saveNow")}
               </Button>
               <Button
                 size="sm"
@@ -465,11 +469,11 @@ export function ProgressPanel({
                   setShowCode(false);
                   setStatus({
                     type: "ok",
-                    message: "Respaldo desactivado en este dispositivo.",
+                    message: t("statusBackupDisabled"),
                   });
                 }}
               >
-                Desactivar
+                {t("deactivate")}
               </Button>
             </div>
           </div>
@@ -480,24 +484,24 @@ export function ProgressPanel({
             ) : (
               <KeyRound className="h-4 w-4" />
             )}
-            Crear código de guardado
+            {t("createCode")}
           </Button>
         )}
 
         <div className="mt-4 border-t border-line/70 pt-3">
           <p className="mb-2 text-[12px] font-medium text-muted">
-            ¿Tienes un código de otro dispositivo?
+            {t("hasCode")}
           </p>
           <div className="flex gap-2">
             <input
               value={restoreCode}
               onChange={(e) => setRestoreCode(e.target.value)}
-              placeholder="CNDL-7K2M-9QX4 o CNDL1-…"
+              placeholder={t("restorePlaceholder")}
               className="num h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface-2 px-3 text-[12px] uppercase tracking-wider text-fg outline-none placeholder:text-faint focus:border-accent/40"
-              aria-label="Código de guardado"
+              aria-label={t("restoreLabel")}
             />
             <Button size="sm" onClick={restore} disabled={busy || !restoreCode.trim()}>
-              Restaurar
+              {t("restore")}
             </Button>
           </div>
         </div>
@@ -516,17 +520,16 @@ export function ProgressPanel({
       )}
 
       <section className="rounded-2xl border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">Copia de seguridad manual</h2>
+        <h2 className="text-sm font-semibold">{t("manualTitle")}</h2>
         <p className="mt-1 text-[12px] leading-relaxed text-muted">
-          Descarga un archivo JSON con todo tu progreso. Sirve como plan B si no
-          quieres usar el código.
+          {t("manualBody")}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" onClick={exportFile}>
-            <Download className="h-3.5 w-3.5" /> Exportar
+            <Download className="h-3.5 w-3.5" /> {t("export")}
           </Button>
           <Button size="sm" variant="secondary" onClick={() => fileRef.current?.click()}>
-            <Upload className="h-3.5 w-3.5" /> Importar
+            <Upload className="h-3.5 w-3.5" /> {t("import")}
           </Button>
           <input
             ref={fileRef}
@@ -543,27 +546,31 @@ export function ProgressPanel({
       </section>
 
       <section className="rounded-2xl border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">Empezar de cero</h2>
+        <h2 className="text-sm font-semibold">{t("resetTitle")}</h2>
         <p className="mt-1 text-[12px] leading-relaxed text-muted">
-          Borra el progreso de este dispositivo. No borra el respaldo de la nube.
+          {t("resetBody")}
         </p>
         <Button
           className="mt-3"
           size="sm"
           variant="danger"
           onClick={() => {
-            if (window.confirm("¿Seguro que quieres borrar el progreso local?")) {
+            if (window.confirm(t("resetConfirm"))) {
               reset();
-              setStatus({ type: "ok", message: "Progreso local borrado." });
+              setStatus({ type: "ok", message: t("statusLocalDeleted") });
             }
           }}
         >
-          <RotateCcw className="h-3.5 w-3.5" /> Borrar progreso local
+          <RotateCcw className="h-3.5 w-3.5" /> {t("resetButton")}
         </Button>
       </section>
 
       <p className="text-[10px] text-faint">
-        Progreso iniciado el {hydrated ? formatDate(useProgress.getState().startedAt) : "—"}.
+        {t("startedAt", {
+          date: hydrated
+            ? formatDate(useProgress.getState().startedAt)
+            : "—",
+        })}
       </p>
     </div>
   );
