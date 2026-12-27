@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import { rsi, sma, type Candle } from "./indicators";
 
 export type StrategyId =
@@ -22,6 +23,7 @@ export type BacktestResult = {
 };
 
 export type BacktestOptions = {
+  locale?: Locale;
   fee?: number;
   initial?: number;
   /** Deslizamiento por operación, en tanto por uno (0,0005 = 0,05 %). */
@@ -46,6 +48,20 @@ export const STRATEGY_NAMES: Record<StrategyId, string> = {
   range: "Rango 20",
   dca: "DCA 500 $ / mes",
 };
+
+export const STRATEGY_NAMES_EN: Record<StrategyId, string> = {
+  hold: "Buy and hold",
+  sma: "SMA 20/50 crossover",
+  donchian: "Donchian 20/10 breakout",
+  rsi: "RSI 30/70 reversal",
+  pullback: "SMA 20 pullback",
+  range: "20-period range",
+  dca: "DCA $500 / month",
+};
+
+export function getStrategyNames(locale: Locale = "es") {
+  return locale === "en" ? STRATEGY_NAMES_EN : STRATEGY_NAMES;
+}
 
 export const BACKTEST_STRATEGIES: StrategyId[] = [
   "hold",
@@ -73,6 +89,7 @@ export function runBacktest(
   options: BacktestOptions = {},
 ): BacktestResult {
   const {
+    locale = "es",
     fee = 0.001,
     initial = 10_000,
     slippage = 0,
@@ -88,6 +105,7 @@ export function runBacktest(
   } = options;
 
   const name = resultName(strategy, {
+    locale,
     fast,
     slow,
     dcaAmount,
@@ -266,6 +284,7 @@ export function runBacktest(
 function resultName(
   strategy: StrategyId,
   params: {
+    locale: Locale;
     fast: number;
     slow: number;
     dcaAmount: number;
@@ -277,6 +296,24 @@ function resultName(
     rangeWindow: number;
   },
 ) {
+  if (params.locale === "en") {
+    switch (strategy) {
+      case "sma":
+        return `SMA ${params.fast}/${params.slow} crossover`;
+      case "pullback":
+        return `Pullback SMA ${params.fast}/${params.slow}`;
+      case "donchian":
+        return `Donchian ${params.donchianEntry}/${params.donchianExit}`;
+      case "rsi":
+        return `RSI ${params.rsiBuy}/${params.rsiSell}`;
+      case "range":
+        return `Range ${params.rangeWindow}`;
+      case "dca":
+        return `DCA ${params.dcaAmount} $ / ${params.dcaEvery} candles`;
+      default:
+        return STRATEGY_NAMES_EN[strategy];
+    }
+  }
   switch (strategy) {
     case "sma":
       return `Cruce SMA ${params.fast}/${params.slow}`;

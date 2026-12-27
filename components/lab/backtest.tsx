@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AlertTriangle, ArrowLeft, Loader2 } from "lucide-react";
 import {
@@ -13,7 +14,7 @@ import {
 import type { Candle } from "@/lib/indicators";
 import {
   BACKTEST_STRATEGIES,
-  STRATEGY_NAMES,
+  getStrategyNames,
   runBacktest,
   runBacktests,
   type BacktestResult,
@@ -38,6 +39,9 @@ const COLORS = [
 ];
 
 export function Backtest() {
+  const t = useTranslations("Backtest");
+  const locale = useLocale() as "es" | "en";
+  const strategyNames = getStrategyNames(locale);
   const [datasetId, setDatasetId] = useState<DatasetId>("btc-1d");
   const [candles, setCandles] = useState<Candle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -85,11 +89,12 @@ export function Backtest() {
 
   const options = useMemo(
     () => ({
+      locale,
       fee: withFees ? 0.001 : 0,
       slippage,
       ...params,
     }),
-    [withFees, slippage, params],
+    [locale, withFees, slippage, params],
   );
 
   const results = useMemo(
@@ -146,32 +151,30 @@ export function Backtest() {
             href="/lab"
             className="inline-flex items-center gap-1.5 hover:text-muted"
           >
-            <ArrowLeft className="h-3 w-3" /> Laboratorio
+            <ArrowLeft className="h-3 w-3" /> {t("back")}
           </Link>
           <Link href="/aprender/backtesting" className="hover:text-muted">
-            Lección: qué es el backtesting
+            {t("lessonLink")}
           </Link>
           <Link href="/aprender/estrategias" className="hover:text-muted">
-            Biblioteca de estrategias
+            {t("strategiesLink")}
           </Link>
         </div>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Práctica
+          {t("kicker")}
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-          Backtesting didáctico
+          {t("title")}
         </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Compara hasta cuatro estrategias sobre datos reales. No es una
-          recomendación: es una forma de ver el efecto del timing, los costes y
-          el drawdown.
+          {t("description")}
         </p>
       </header>
 
       <section className="space-y-3 rounded-2xl border border-line bg-surface p-3">
         <div>
           <p className="mb-1.5 text-[10px] uppercase tracking-wider text-faint">
-            Activo
+            {t("asset")}
           </p>
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
             {DATASET_IDS.map((id) => (
@@ -180,7 +183,7 @@ export function Backtest() {
                 onClick={() => setDatasetId(id)}
                 aria-pressed={id === datasetId}
                 className={cn(
-                  "min-h-9 shrink-0 min-h-9 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
+                  "min-h-9 shrink-0 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
                   id === datasetId
                     ? "border-accent/30 bg-accent/10 text-accent"
                     : "border-line bg-surface-2/60 text-muted hover:text-fg",
@@ -195,9 +198,9 @@ export function Backtest() {
         <div className="border-t border-line/70 pt-3">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <p className="text-[10px] uppercase tracking-wider text-faint">
-              Estrategias a comparar
+              {t("strategies")}
             </p>
-            <span className="text-[10px] text-faint">Máx. 4</span>
+            <span className="text-[10px] text-faint">{t("max")}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {BACKTEST_STRATEGIES.map((id) => {
@@ -214,7 +217,7 @@ export function Backtest() {
                       : "border-line bg-surface-2/60 text-muted hover:text-fg",
                   )}
                 >
-                  {STRATEGY_NAMES[id]}
+                  {strategyNames[id]}
                 </button>
               );
             })}
@@ -223,7 +226,7 @@ export function Backtest() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3">
           <p className="text-[10px] uppercase tracking-wider text-faint">
-            Costes
+            {t("costs")}
           </p>
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -236,7 +239,7 @@ export function Backtest() {
                   : "border-line text-muted hover:text-fg",
               )}
             >
-              Sin costes
+              {t("noCosts")}
             </button>
             <button
               onClick={() => setWithFees(true)}
@@ -248,20 +251,20 @@ export function Backtest() {
                   : "border-line text-muted hover:text-fg",
               )}
             >
-              Con 0,1 %
+              {t("withCosts")}
             </button>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3">
           <p className="text-[10px] uppercase tracking-wider text-faint">
-            Slippage
+            {t("slippage")}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {[
-              { value: 0, label: "Sin slippage" },
-              { value: 0.0005, label: "0,05 %" },
-              { value: 0.001, label: "0,1 %" },
+              { value: 0, label: t("noSlippage") },
+              { value: 0.0005, label: locale === "en" ? "0.05%" : "0,05 %" },
+              { value: 0.001, label: locale === "en" ? "0.1%" : "0,1 %" },
             ].map((option) => (
               <button
                 key={option.value}
@@ -282,35 +285,35 @@ export function Backtest() {
 
         <details className="border-t border-line/70 pt-3">
           <summary className="cursor-pointer text-[10px] uppercase tracking-wider text-faint hover:text-muted">
-            Parámetros de las estrategias
+            {t("params")}
           </summary>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {[
-              { key: "fast" as const, label: "SMA rápida", value: params.fast },
-              { key: "slow" as const, label: "SMA lenta", value: params.slow },
+              { key: "fast" as const, label: t("fastSma"), value: params.fast },
+              { key: "slow" as const, label: t("slowSma"), value: params.slow },
               {
                 key: "rsiBuy" as const,
-                label: "RSI compra",
+                label: t("rsiBuy"),
                 value: params.rsiBuy,
               },
               {
                 key: "rsiSell" as const,
-                label: "RSI venta",
+                label: t("rsiSell"),
                 value: params.rsiSell,
               },
               {
                 key: "donchianEntry" as const,
-                label: "Donchian entrada",
+                label: t("donchianEntry"),
                 value: params.donchianEntry,
               },
               {
                 key: "donchianExit" as const,
-                label: "Donchian salida",
+                label: t("donchianExit"),
                 value: params.donchianExit,
               },
               {
                 key: "rangeWindow" as const,
-                label: "Ventana de rango",
+                label: t("rangeWindow"),
                 value: params.rangeWindow,
               },
             ].map((field) => (
@@ -333,8 +336,7 @@ export function Backtest() {
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[10px] leading-relaxed text-faint">
-              Cambiar parámetros es fácil; validar que funcionan fuera de la
-              muestra, no. Evita ajustar hasta que el pasado quede perfecto.
+              {t("paramsHint")}
             </p>
             <button
               onClick={() =>
@@ -350,7 +352,7 @@ export function Backtest() {
               }
               className="shrink-0 rounded-lg border border-line px-2 py-1 text-[10px] text-faint hover:text-fg"
             >
-              Restablecer
+              {t("reset")}
             </button>
           </div>
         </details>
@@ -363,8 +365,8 @@ export function Backtest() {
               {entry.label} · {entry.interval}
             </h2>
             <p className="text-[10px] text-faint">
-              {entry.kind === "crypto" ? "Cripto" : "Acciones"} · {source} ·
-              capital inicial 10.000 $
+              {entry.kind === "crypto" ? t("crypto") : t("stocks")} · {source} ·{" "}
+              {t("initialCapital")}
             </p>
           </div>
           {loading && <Loader2 className="h-4 w-4 animate-spin text-faint" />}
@@ -373,7 +375,7 @@ export function Backtest() {
         {results.length > 0 && !loading ? (
           <>
             <div className="mt-3">
-              <EquityChart results={results} />
+              <EquityChart results={results} label={t("extraEquityLabel")} />
             </div>
             <div className="mt-2 flex flex-wrap gap-3">
               {results.map((result, index) => (
@@ -405,12 +407,11 @@ export function Backtest() {
           <div className="flex items-start gap-2 rounded-xl border border-accent/20 bg-accent/5 p-3">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
             <p className="text-[10.5px] leading-relaxed text-muted">
-              <span className="font-medium text-fg">Muestra corta.</span>{" "}
+              <span className="font-medium text-fg">{t("shortSample")}</span>{" "}
               {candles.length < 200
-                ? `${candles.length} velas es poco para concluir.`
-                : "Alguna estrategia cierra menos de 10 operaciones."}{" "}
-              Un resultado así describe este tramo, no una ventaja estadística.
-              Prueba otros periodos antes de sacar conclusiones.
+                ? t("shortSampleCandles", { count: candles.length })
+                : t("shortSampleTrades")}{" "}
+              {t("shortSampleBody")}
             </p>
           </div>
         )}
@@ -445,24 +446,24 @@ export function Backtest() {
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <div>
-                    <p className="text-[10px] text-faint">Final</p>
+                    <p className="text-[10px] text-faint">{t("final")}</p>
                     <p className="num text-[12px] text-fg">
                       ${formatNumber(result.finalValue, 0)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-faint">Drawdown</p>
+                    <p className="text-[10px] text-faint">{t("drawdown")}</p>
                     <p className="num text-[12px] text-fg">
                       {formatNumber(result.maxDrawdown, 1)}%
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-faint">Operaciones</p>
+                    <p className="text-[10px] text-faint">{t("trades")}</p>
                     <p className="num text-[12px] text-fg">{result.trades}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-2 text-[12px]">
-                  <span className="text-faint">vs. comprar y mantener</span>
+                  <span className="text-faint">{t("vsHoldCard")}</span>
                   <span
                     className={cn(
                       "num",
@@ -491,21 +492,21 @@ export function Backtest() {
         <section className="hidden overflow-x-auto rounded-2xl border border-line bg-surface md:block">
           <table className="w-full text-left text-[12px]">
             <caption className="sr-only">
-              Comparativa de estrategias sobre el activo seleccionado
+              {t("caption")}
             </caption>
             <thead>
               <tr className="text-faint">
-                <th scope="col" className="px-4 py-2.5 font-medium">Estrategia</th>
-                <th scope="col" className="px-3 py-2.5 text-right font-medium">Final</th>
+                <th scope="col" className="px-4 py-2.5 font-medium">{t("strategy")}</th>
+                <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("final")}</th>
                 <th scope="col" className="px-3 py-2.5 text-right font-medium">
-                  Rentabilidad
+                  {t("return")}
                 </th>
-                <th scope="col" className="px-3 py-2.5 text-right font-medium">vs. hold</th>
+                <th scope="col" className="px-3 py-2.5 text-right font-medium">{t("vsHold")}</th>
                 <th scope="col" className="px-3 py-2.5 text-right font-medium">
-                  Drawdown
+                  {t("drawdown")}
                 </th>
                 <th scope="col" className="px-3 py-2.5 text-right font-medium">
-                  Operaciones
+                  {t("trades")}
                 </th>
               </tr>
             </thead>
@@ -572,16 +573,16 @@ export function Backtest() {
       <section className="grid gap-2.5 sm:grid-cols-3">
         {[
           {
-            title: "Comprar y mantener",
-            body: "Un solo trade. La rentabilidad depende del activo y del drawdown que puedas soportar sin vender.",
+            title: t("cardHoldTitle"),
+            body: t("cardHoldBody"),
           },
           {
-            title: "Cruce de medias",
-            body: "Entra cuando la media rápida supera a la lenta. Los cruces falsos y los costes pesan en rangos.",
+            title: t("cardSmaTitle"),
+            body: t("cardSmaBody"),
           },
           {
-            title: "DCA 500 $/mes",
-            body: "Reparte el timing. No elimina el riesgo de mercado, pero reduce el impacto de entrar en un mal día.",
+            title: t("cardDcaTitle"),
+            body: t("cardDcaBody"),
           },
         ].map((item) => (
           <div
@@ -597,14 +598,12 @@ export function Backtest() {
       </section>
 
       <p className="rounded-xl border border-line bg-surface p-3 text-[10.5px] leading-relaxed text-faint">
-        Simulación sobre datos históricos. Incluye la comisión y el slippage
-        seleccionados, pero no impuestos. Los resultados pasados no garantizan
-        los futuros.{" "}
+        {t("disclaimer")}{" "}
         <Link
           href="/aprender/estrategias"
           className="text-muted underline decoration-muted/60 underline-offset-4 hover:text-fg hover:decoration-fg"
         >
-          Ver qué hay detrás de cada estrategia
+          {t("disclaimerLink")}
         </Link>
         .
       </p>
@@ -612,7 +611,13 @@ export function Backtest() {
   );
 }
 
-function EquityChart({ results }: { results: BacktestResult[] }) {
+function EquityChart({
+  results,
+  label,
+}: {
+  results: BacktestResult[];
+  label: string;
+}) {
   const width = 600;
   const height = 240;
   const padLeft = 52;
@@ -640,7 +645,7 @@ function EquityChart({ results }: { results: BacktestResult[] }) {
       viewBox={`0 0 ${width} ${height}`}
       className="w-full"
       role="img"
-      aria-label="Curvas de equity de las estrategias seleccionadas"
+      aria-label={label}
     >
       {[0, 0.25, 0.5, 0.75, 1].map((step) => {
         const value = min + step * span;
