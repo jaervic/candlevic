@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
   AlertTriangle,
@@ -39,10 +39,10 @@ import {
 } from "@/lib/demo";
 import {
   cn,
-  formatNumber,
-  formatPercent,
-  formatPrice,
-  relativeTime,
+  formatNumber as rawFormatNumber,
+  formatPercent as rawFormatPercent,
+  formatPrice as rawFormatPrice,
+  relativeTime as rawRelativeTime,
 } from "@/lib/utils";
 
 type MarketEntry = {
@@ -54,6 +54,14 @@ type MarketEntry = {
 type Status = { type: "ok" | "err"; message: string } | null;
 
 export function Demo() {
+  const locale = useLocale() as "es" | "en";
+  const formatNumber = (value: number, digits = 2) =>
+    rawFormatNumber(value, digits, locale);
+  const formatPrice = (value: number) => rawFormatPrice(value, locale);
+  const formatPercent = (value: number, digits = 2) =>
+    rawFormatPercent(value, digits, locale);
+  const relativeTime = (value: string | number | Date) =>
+    rawRelativeTime(value, locale);
   const t = useTranslations("Demo");
   const strategyName = (slug: string) => t(`strategies.${slug}`);
   const errorText = (message: string | undefined, fallback: string) => {
@@ -749,7 +757,7 @@ export function Demo() {
                       value={stopInput}
                       onChange={(event) => setStopInput(event.target.value)}
                       placeholder={
-                        price > 0 ? formatPrice(price * 0.95) : "0,00"
+                        price > 0 ? formatPrice(price * 0.95) : formatPrice(0)
                       }
                       className="num h-9 w-full rounded-lg border border-line bg-surface px-2 text-[12px] text-fg outline-none focus:border-accent/40"
                     />
@@ -763,7 +771,7 @@ export function Demo() {
                       value={targetInput}
                       onChange={(event) => setTargetInput(event.target.value)}
                       placeholder={
-                        price > 0 ? formatPrice(price * 1.1) : "0,00"
+                        price > 0 ? formatPrice(price * 1.1) : formatPrice(0)
                       }
                       className="num h-9 w-full rounded-lg border border-line bg-surface px-2 text-[12px] text-fg outline-none focus:border-accent/40"
                     />
@@ -819,7 +827,7 @@ export function Demo() {
                 <option value="todas">{t("allStrategies")}</option>
                 {STRATEGIES.map((item) => (
                   <option key={item.slug} value={item.slug}>
-                    {item.name}
+                    {strategyName(item.slug)}
                   </option>
                 ))}
                 <option value="sin">{t("noStrategy")}</option>
@@ -971,7 +979,7 @@ export function Demo() {
                     inputMode="decimal"
                     value={limitPrice}
                     onChange={(event) => setLimitPrice(event.target.value)}
-                    placeholder={price > 0 ? formatPrice(price) : "0,00"}
+                    placeholder={price > 0 ? formatPrice(price) : formatPrice(0)}
                     className="num h-10 w-full rounded-lg border border-line bg-surface-2 px-2 text-[14px] text-fg outline-none focus:border-accent/40"
                   />
                 </label>
@@ -984,7 +992,7 @@ export function Demo() {
                   inputMode="decimal"
                   value={qty}
                   onChange={(event) => setQty(event.target.value)}
-                  placeholder="0,00"
+                  placeholder={formatPrice(0)}
                   className="num h-10 w-full rounded-lg border border-line bg-surface-2 px-2 text-[14px] text-fg outline-none focus:border-accent/40"
                 />
               </label>

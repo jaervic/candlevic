@@ -1,0 +1,85 @@
+---
+title: "Dow Theory: the foundation of all technical analysis"
+module: "m4"
+order: 3
+minutes: 5
+level: "principiante"
+summary: "Charles Dow described how markets behave more than a century ago. His principles are still the skeleton of trend analysis."
+objectives:
+  - "Learn the essential principles of Dow Theory"
+  - "Apply trend confirmation and invalidation"
+  - "Understand why volume matters"
+dataset: "btc-bear-2022"
+related: ["tendencia", "soporte-resistencia"]
+tags: ["dow", "trend", "history"]
+---
+
+Charles Dow was a journalist and co-founder of *The Wall Street Journal*. He never wrote a book: his ideas were compiled from his editorials. Even so, almost all modern technical analysis starts there.
+
+## The principles that matter
+
+**1. Price discounts everything.** All available information is already in the price. You do not need to guess the news: look at the reaction.
+
+**2. There are three types of trend.** Primary (months or years), secondary (weeks or months) and minor (days). They move in opposite directions at the same time.
+
+**3. A trend persists until proven otherwise.** You do not change your mind because of one candle. You change it when the structure breaks.
+
+**4. Trends are confirmed by volume.** A move on low volume is suspect.
+
+**5. A trend remains in force as long as the last relevant high or low is not broken.**
+
+<DatasetChart
+  dataset="btc-bear-2022"
+  from={150}
+  to={426}
+  height={260}
+  showVolume
+  markers={[
+    { index: 189, text: "LUNA", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" },
+    { index: 372, text: "FTX", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" },
+  ]}
+  caption="BTC in 2022: lower highs and lower lows. The downtrend was confirmed again and again."
+/>
+
+## Confirmation and invalidation
+
+In an uptrend, the last relevant low is your invalidation line. As long as it is not broken, the trend remains bullish. If it breaks on volume, the reading changes.
+
+On the 2022 chart, every bounce left a lower high and every drop a lower low. You did not need an indicator to see it.
+
+<KeyIdea>
+A trend is not guessed: it is described. Your job is not to predict the turn, but to recognise when the structure changes and adjust your risk.
+</KeyIdea>
+
+## What Dow did not say
+
+Dow did not say that a trend lasts forever, or that you can enter at any moment. Nor did he say that technical analysis works on every asset and every timeframe.
+
+His framework is a way of **organising information**, not a crystal ball.
+
+<Callout type="info" title="Connection with Murphy">
+John J. Murphy popularised these principles in *Technical Analysis of the Financial Markets*. If you want to go deeper, it is the natural reference after this lesson.
+</Callout>
+
+<Quiz
+  slug="teoria-dow"
+  question="According to Dow Theory, when does an uptrend stop being valid?"
+  options={[
+    "When a candle is red",
+    "When RSI drops below 70",
+    "When the last relevant low is broken with conviction",
+    "When price moves sideways for three days",
+  ]}
+  correct={2}
+  wrong={[
+    "A single red candle does not invalidate a trend.",
+    "RSI is not part of Dow Theory.",
+    "",
+    "Three sideways days do not break the structure.",
+  ]}
+  explanation="Structure rules. As long as the relevant lows hold, the uptrend remains in force. RSI or a single candle does not invalidate it."
+/>
+
+<Callout type="tip" title="Exercise">
+Find a downtrend period in the lab and mark every high and low. Count how many bounces were just a pause before another leg down.
+</Callout>

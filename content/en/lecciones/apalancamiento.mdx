@@ -1,0 +1,61 @@
+---
+title: "Leverage and liquidation"
+module: "m6"
+order: 3
+minutes: 5
+level: "intermedio"
+summary: "Leverage multiplies the size of the position, but also the speed at which you can lose your capital. It does not multiply your edge."
+objectives:
+  - "Understand what margin and liquidation are"
+  - "Calculate the distance to liquidation"
+  - "Recognise why high leverage is incompatible with learning"
+dataset: "btc-4h"
+related: ["stop-loss", "perpetuos-funding", "drawdown-riesgo-ruina"]
+tags: ["risk", "leverage", "liquidation"]
+---
+
+At 10x, <Term term="Apalancamiento">leverage</Term> lets you control a position 10 times larger than your capital. That does not mean you are 10 times more likely to win: it means a 10 % move against you can wipe out your margin.
+
+<LiquidationCalculator />
+
+## The example that explains it
+
+Capital: $1,000. Leverage: 10x. Position: $10,000. Entry: $75,000.
+
+- If the price rises 5 %, you gain $500 on $1,000 of capital: +50 %.
+- If the price falls 5 %, you lose $500: −50 %.
+- If it falls close to 10 %, the position is liquidated: you lose your margin.
+
+<Callout type="danger" title="The learning trap">
+With high leverage, normal market noise takes you out before your idea has a chance to develop. You do not learn to trade: you learn to survive your own position size.
+</Callout>
+
+## Minimum rules
+
+1. **No leverage during your first year.** The goal is to learn, not to multiply.
+2. If you ever use it, use a small fraction of your capital and a defined stop.
+3. Understand liquidation before opening the position, not after.
+4. Remember funding: with perpetuals, holding the position also costs money.
+
+<Quiz
+  slug="apalancamiento"
+  question="At 10x, a 10 % move against your position…"
+  options={[
+    "Makes you lose 10 % of your capital",
+    "Can liquidate your margin",
+    "Does not affect you because you have a stop",
+    "Makes you money thanks to volatility",
+  ]}
+  correct={1}
+  wrong={[
+    "At 10x, a 10 % move in the position equals 100 % of your margin.",
+    "",
+    "A stop helps, but in a gap or a rapid drop it may not execute in time.",
+    "Volatility does not generate profits by itself; it amplifies the outcome.",
+  ]}
+  explanation="At 10x, the margin is 10 % of the position. A 10 % move against you consumes the entire margin and triggers liquidation."
+/>
+
+<KeyIdea>
+Leverage does not change the direction of your idea: it changes how much you can withstand before being right.
+</KeyIdea>

@@ -1,0 +1,61 @@
+---
+title: "Stablecoins: stability backed by reserves"
+module: "m9"
+order: 2
+minutes: 4
+level: "principiante"
+summary: "A stablecoin tries to always be worth 1 dollar. That promise is only as solid as the reserves behind it."
+objectives:
+  - "Understand the types of stablecoin and their risks"
+  - "Distinguish stability from absence of risk"
+  - "Recognise the signs of a fragile design"
+dataset: "btc-bear-2022"
+related: ["wallets-custodia", "caso-luna", "perpetuos-funding"]
+tags: ["crypto", "stablecoins", "risk"]
+---
+
+A <Term term="Stablecoin">stablecoin</Term> is a cryptocurrency designed to maintain a stable price, usually pegged to the dollar. It is used to trade, move money between exchanges and take shelter without going into fiat currency.
+
+## Three designs, three risks
+
+| Type | How it maintains the peg | Main risk |
+|---|---|---|
+| Reserve-backed | Dollars or equivalents for every token | Quality and transparency of the reserves |
+| Overcollateralised | More value in locked crypto than tokens issued | Collateral price drop |
+| Algorithmic | Supply and demand mechanism, without full reserves | Confidence spiral |
+
+<Callout type="warning" title="The UST case">
+UST promised 20% a year and relied on an algorithm. When confidence fell, the mechanism turned into a spiral. "Stable" does not mean "risk-free".
+</Callout>
+
+<DatasetChart dataset="btc-bear-2022" from={150} to={230} height={200} showVolume caption="The 2022 contagion: when a stablecoin loses its peg, risk spreads across the whole market." />
+
+## What to look at
+
+1. **Reserves and audits.** Are they published? Are they verifiable?
+2. **Concentration.** How much supply is in a few hands?
+3. **Liquidity.** Can you exit without moving the price?
+4. **Regulation.** Where is the issuer based and what obligations does it have?
+
+<Quiz
+  slug="stablecoins"
+  question="What mainly backs the peg of a stablecoin?"
+  options={[
+    "The price of Bitcoin",
+    "The reserves and the issuer's design",
+    "The number of exchanges",
+    "Trading volume",
+  ]}
+  correct={1}
+  wrong={[
+    "The price of BTC does not back a stablecoin.",
+    "",
+    "Exchanges are not the issuer's reserves.",
+    "Volume does not guarantee the peg.",
+  ]}
+  explanation="Stability depends on the reserves and the design. If you cannot explain where the peg comes from, you do not understand the risk."
+/>
+
+<KeyIdea>
+A stablecoin is not a savings account. It is an instrument with issuer, reserve and liquidity risk.
+</KeyIdea>

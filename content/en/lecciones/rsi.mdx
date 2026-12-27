@@ -1,0 +1,88 @@
+---
+title: "RSI: overbought, oversold and their traps"
+module: "m5"
+order: 2
+minutes: 5
+level: "principiante"
+summary: "RSI measures the relative strength of rises versus falls. It does not tell you when to buy or when to sell."
+objectives:
+  - "Understand what RSI measures and roughly how it is calculated"
+  - "Interpret the 70 and 30 levels without mechanical rules"
+  - "Recognise divergences and their limitations"
+dataset: "btc-1d"
+related: ["medias-moviles", "tendencia"]
+tags: ["indicators", "rsi", "oscillators"]
+---
+
+RSI (Relative Strength Index) moves between 0 and 100 and compares the magnitude of recent rises with that of recent falls. It is usually calculated over 14 periods.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={580}
+  to={700}
+  height={300}
+  showRsi
+  caption="Daily BTC with a 14-period RSI in the lower panel."
+/>
+
+## What 70 and 30 mean
+
+- **Above 70:** overbought. The asset has risen a lot relative to its own falls.
+- **Below 30:** oversold. It has fallen a lot relative to its own rises.
+
+<Callout type="danger" title="The most common trap">
+"Overbought" does not mean "it is going to fall". In a strong trend, RSI can stay above 70 for weeks while the price keeps rising. Selling just because of that is a quick way to miss the move.
+</Callout>
+
+## Three useful readings
+
+**1. Momentum context.** A high RSI confirms that the move has strength. In a trend, it is information, not a contrary signal.
+
+**2. Divergence.** The price makes a new high, but RSI does not. It suggests the momentum is running out. It is a clue, not a certainty.
+
+**3. Ranges.** In a sideways market, RSI extremes often coincide with the extremes of the range. There it makes more sense as a reference.
+
+<KeyIdea>
+Indicators have no context of their own: they inherit it from price. The same RSI at 80 means different things in a trend and in a range.
+</KeyIdea>
+
+## Why RSI can mislead you
+
+RSI is calculated from price, so it cannot systematically get ahead of it. In prolonged trends, overbought and oversold signals fail repeatedly. And on low timeframes, noise makes it erratic.
+
+<Quiz
+  slug="rsi"
+  question="RSI has been above 70 for two weeks and the price keeps rising. Which conclusion is correct?"
+  options={[
+    "Sell now: it is overbought",
+    "RSI is broken",
+    "Momentum is strong; overbought does not invalidate the trend",
+    "The price is going to fall tomorrow",
+  ]}
+  correct={2}
+  wrong={[
+    "Overbought is not a sell order; in a trend the price can keep rising.",
+    "RSI is not broken: it measures relative strength and the price is still rising.",
+    "",
+    "Nobody can know whether it will fall tomorrow; RSI does not predict dates.",
+  ]}
+  explanation="In strong trends, RSI can stay high for a long time. Overbought describes strength, not a date for a reversal."
+/>
+
+## How to use it without becoming a slave to it
+
+<StepList
+  steps={[
+    { title: "Structure first", body: "Define the trend and levels before looking at RSI." },
+    { title: "Then momentum", body: "Use RSI to confirm or question, not to decide on its own." },
+    { title: "Never without a stop", body: "No indicator replaces risk management." },
+  ]}
+/>
+
+<Callout type="tip" title="Exercise">
+Find a period in the lab where RSI stayed above 70 for more than ten candles in a row. How much did the price rise afterwards? Would you have sold too early?
+</Callout>
+
+<Callout type="tip" title="Related strategy">
+RSI is mainly used in [reversal with RSI and Bollinger](/aprender/estrategias/reversion-rsi-bollinger). Remember: in a trend, oversold can last.
+</Callout>

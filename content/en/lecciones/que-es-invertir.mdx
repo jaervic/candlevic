@@ -1,0 +1,81 @@
+---
+title: "Investing, speculating or gambling?"
+module: "m0"
+order: 1
+minutes: 4
+level: "principiante"
+summary: "The three activities look similar from the outside and are very different on the inside. Knowing which one you are doing changes all your decisions."
+objectives:
+  - "Distinguish investing, speculation and gambling"
+  - "Understand what makes a trade make sense in the long run"
+  - "Recognise the signs of a gamble disguised as an investment"
+dataset: "spy-1d"
+related: ["expectativas-realistas", "acciones-y-cripto"]
+tags: ["mindset", "risk"]
+---
+
+When someone says "I am going to invest in crypto", they could be describing three very different things. The difference is not in the asset, but in **the process and the expectation**.
+
+<KeyIdea>
+Investing is putting money to work with a repeatable process, bounded risk and a positive long-term expectation. Gambling is trusting that this time it will work out.
+</KeyIdea>
+
+## Three activities, three logics
+
+**Investing.** You buy a share of something that creates value over time: company profits, network adoption, income. Your horizon is years and your thesis can be explained without looking at the chart from the last few hours.
+
+**Speculation.** You take a calculated risk to take advantage of a price move. It is neither dirty nor irrational: it is what a professional trader does. The key is that the risk is **defined before entering** and that the set of trades has positive expectancy.
+
+**Gambling.** You buy because "it is going to go up", with no stop, no defined size and no idea what you would do if it falls. The outcome depends on luck, not on process.
+
+## The same asset, all three versions
+
+Think about Bitcoin. Someone who contributes a fixed amount every month for years, with a long-term thesis and no leverage, is investing. Someone who trades a range with a defined stop and target is speculating. Someone who puts in all their savings because a video said "the pump is coming" is gambling.
+
+<DatasetChart dataset="spy-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="SPY (S&P 500), two years. It rises in the long run, but with painful intermediate declines." />
+
+The chart above shows something important: even the world's most diversified index falls 10%, 20% or more several times per decade. A long-term trend does not eliminate short-term pain.
+
+## The four questions that tell them apart
+
+Before any trade, answer:
+
+<StepList
+  steps={[
+    { title: "What is my thesis?", body: "A specific sentence explaining why the price should move in your favour. If you cannot write it, you do not have a thesis." },
+    { title: "How much can I lose?", body: "The maximum loss must be defined before entering, not after the price falls." },
+    { title: "What is my horizon?", body: "Minutes, days or years. The horizon defines the timeframe, the noise you ignore and the cost you pay." },
+    { title: "What would I do if I am wrong?", body: "If the answer is 'wait for it to come back', you do not have a plan: you have a hope." },
+  ]}
+/>
+
+<Callout type="warning" title="The outcome trap">
+Making money on a bad decision is dangerous: it reinforces the habit. Losing on a good decision is also normal. In the short term, the market hands out results at random; in the long term, it rewards the process.
+</Callout>
+
+## What you will learn here
+
+Candlevic will not tell you what to buy. It will teach you to read a chart, measure risk and build a process you can repeat even when the market does the opposite of what you expected.
+
+<Quiz
+  slug="que-es-invertir"
+  question="You buy a crypto because a friend told you it is going to go up, with no stop and no defined size. What are you doing?"
+  options={[
+    "Investing, because it is long term",
+    "Speculating with a clear plan",
+    "Gambling: there is no process or defined risk",
+    "Market making",
+  ]}
+  correct={2}
+  wrong={[
+    "Being long term does not make it an investment: it lacks a thesis and defined risk.",
+    "Speculating requires a risk plan; here there is no stop or size.",
+    "",
+    "Market making is providing liquidity with orders, not buying on a tip.",
+  ]}
+  explanation="The asset does not define the activity. Without a thesis, a stop and a size, the outcome depends on luck: that is a gamble."
+/>
+
+<Callout type="tip" title="Next step">
+Before moving on, write the four answers from the previous exercise in a note for a trade you would like to take. If any are missing, you already know what to review.
+</Callout>

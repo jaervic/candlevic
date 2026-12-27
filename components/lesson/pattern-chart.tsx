@@ -1,10 +1,8 @@
-type PatternType = "hch" | "triangle" | "flag";
+"use client";
 
-const TITLES: Record<PatternType, string> = {
-  hch: "Hombro-cabeza-hombro",
-  triangle: "Triángulo convergente",
-  flag: "Bandera",
-};
+import { useTranslations } from "next-intl";
+
+type PatternType = "hch" | "triangle" | "flag";
 
 export function PatternChart({
   type,
@@ -13,13 +11,19 @@ export function PatternChart({
   type: PatternType;
   caption?: string;
 }) {
+  const t = useTranslations("Tools");
+  const titles: Record<PatternType, string> = {
+    hch: t("patternHch"),
+    triangle: t("patternTriangle"),
+    flag: t("patternFlag"),
+  };
   return (
     <figure className="my-6 overflow-hidden rounded-2xl border border-line bg-surface">
       <svg
         viewBox="0 0 360 180"
         className="w-full"
         role="img"
-        aria-label={`Esquema de ${TITLES[type]}`}
+        aria-label={t("patternAria", { name: titles[type] })}
       >
         <g stroke="var(--color-line)" strokeWidth="1" opacity="0.55">
           <line x1="0" y1="45" x2="360" y2="45" />
@@ -47,11 +51,11 @@ export function PatternChart({
               strokeDasharray="5 4"
             />
             <g fill="var(--color-muted)" fontSize="8" fontFamily="inherit">
-              <text x="52" y="66">Hombro</text>
-              <text x="150" y="36">Cabeza</text>
-              <text x="250" y="66">Hombro</text>
-              <text x="40" y="108">Cuello</text>
-              <text x="288" y="132">Ruptura</text>
+              <text x="52" y="66">{t("patternShoulder")}</text>
+              <text x="150" y="36">{t("patternHead")}</text>
+              <text x="250" y="66">{t("patternShoulder")}</text>
+              <text x="40" y="108">{t("patternNeck")}</text>
+              <text x="288" y="132">{t("patternBreakout")}</text>
             </g>
           </>
         )}
@@ -77,9 +81,9 @@ export function PatternChart({
               strokeLinecap="round"
             />
             <g fill="var(--color-muted)" fontSize="8" fontFamily="inherit">
-              <text x="26" y="38">Máximos descendentes</text>
-              <text x="26" y="164">Mínimos ascendentes</text>
-              <text x="292" y="98">Ruptura</text>
+              <text x="26" y="38">{t("patternLowerHighs")}</text>
+              <text x="26" y="164">{t("patternHigherLows")}</text>
+              <text x="292" y="98">{t("patternBreakout")}</text>
             </g>
           </>
         )}
@@ -123,15 +127,15 @@ export function PatternChart({
               strokeDasharray="4 3"
             />
             <g fill="var(--color-muted)" fontSize="8" fontFamily="inherit">
-              <text x="40" y="100">Mástil</text>
-              <text x="120" y="62">Bandera</text>
-              <text x="196" y="98">Ruptura</text>
+              <text x="40" y="100">{t("patternPole")}</text>
+              <text x="120" y="62">{t("patternFlag")}</text>
+              <text x="196" y="98">{t("patternBreakout")}</text>
             </g>
           </>
         )}
       </svg>
       <figcaption className="border-t border-line/70 px-3 py-1.5 text-[10px] text-faint">
-        {caption ?? "Esquema idealizado. En un gráfico real, el contexto manda."}
+        {caption ?? t("patternDefaultCaption")}
       </figcaption>
     </figure>
   );

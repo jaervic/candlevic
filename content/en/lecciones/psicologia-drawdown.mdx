@@ -1,0 +1,60 @@
+---
+title: "Drawdown: the real test"
+module: "m8"
+order: 5
+minutes: 5
+level: "intermedio"
+summary: "A drawdown is not just a number: it is an emotional test. The way you react to a decline decides whether you make it to the next cycle."
+objectives:
+  - "Understand the asymmetry between a decline and a recovery"
+  - "Recognise the emotional stages of a drawdown"
+  - "Define sizing and pause rules so you do not make it worse"
+dataset: "btc-bear-2022"
+related: ["expectativas-realistas", "drawdown-riesgo-ruina", "procesar-perdidas"]
+tags: ["psychology", "drawdown", "risk"]
+---
+
+A <Term term="Drawdown">drawdown</Term> is the decline from your account's peak to its subsequent low. It does not measure a single trade: it measures accumulated pain. And pain changes the way you make decisions.
+
+<DatasetChart dataset="btc-bear-2022" from={150} to={426} height={220} showVolume caption="BTC in 2022: more than a year of decline. The problem was not only the price, but the decisions people made along the way." />
+
+## The asymmetry that changes everything
+
+| If you lose… | You need to gain… |
+|---|---|
+| −10% | +11.1% |
+| −25% | +33.3% |
+| −50% | +100% |
+| −75% | +300% |
+
+The larger the decline, the more disproportionate the effort required to recover. That is why the main objective is not to win big: it is **not to lose too much**.
+
+## The stages of a drawdown
+
+1. **Denial.** "It is just a correction, it will come back".
+2. **Blame.** "I should have sold earlier".
+3. **Improvisation.** Increasing size to recover.
+4. **Exhaustion.** Trading without motivation or stopping looking.
+5. **Acceptance.** Reducing size, reviewing the system and coming back with rules.
+
+<Callout type="warning" title="The double-or-nothing trap">
+After a decline, the urge to double your size to recover is the fastest shortcut to an even bigger decline. Size goes down, not up.
+</Callout>
+
+<Quiz
+  slug="psicologia-drawdown"
+  question="Your account drops 50%. What return do you need to get back to your starting point?"
+  options={["+50%", "+75%", "+100%", "+150%"]}
+  correct={2}
+  wrong={[
+    "After a 50% drop, you need 100% to get back.",
+    "+75% is not enough; you would be left with 87.5% of your original capital.",
+    "",
+    "+150% would overshoot; the exact figure is 100%.",
+  ]}
+  explanation="If you had 100 and you drop to 50, you need to gain 50 on 50, which is 100%. Losses and gains are not symmetrical."
+/>
+
+<KeyIdea>
+In a drawdown, the priority is not to recover fast: it is to stop doing damage. Reducing size, pausing and reviewing are part of the strategy.
+</KeyIdea>

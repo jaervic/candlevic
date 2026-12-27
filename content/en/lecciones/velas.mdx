@@ -1,0 +1,99 @@
+---
+title: "Anatomy of a Japanese candlestick"
+module: "m3"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "Four prices, one body and two wicks. Learning to read them is the first step to understanding any chart."
+objectives:
+  - "Identify open, high, low and close on a candle"
+  - "Interpret the body and the wicks"
+  - "Recognise a doji and a hammer without overinterpreting them"
+dataset: "btc-1d"
+related: ["tendencia", "soporte-resistencia"]
+tags: ["charts", "candlesticks"]
+---
+
+Each candle summarises a battle. During the period it represents (a minute, an hour, a day), there were buyers and sellers, and the result was drawn across four prices.
+
+## The four prices
+
+- **Open (O):** the first price of the period.
+- **High (H):** the highest price reached.
+- **Low (L):** the lowest price.
+- **Close (C):** the last price of the period.
+
+The **body** runs from the open to the close. The **wicks** (or shadows) run from the body to the high and the low.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={670}
+  to={700}
+  height={260}
+  showVolume
+  markers={[
+    { index: 685, text: "doji", color: "#5aa9ff", position: "belowBar", shape: "circle" },
+    { index: 695, text: "large body", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" },
+  ]}
+  caption="Daily BTC, last 30 candles. Two very different candles."
+/>
+
+## Body and wicks
+
+A **large body** means price travelled a long way between open and close: one side clearly dominated.
+
+A **long wick** means price moved in that direction and was rejected. A long lower wick suggests sellers pushed down, but buyers recovered the ground.
+
+A **small body** means indecision: open and close nearly equal.
+
+<KeyIdea>
+The wick tells you where price went, but the close tells you who won. That is why the close carries more weight than the high or the low.
+</KeyIdea>
+
+## Three candles worth knowing
+
+**Doji.** Open and close nearly equal. It signals balance or indecision. On its own it says nothing: it needs context.
+
+**Hammer.** Small body at the top and a long lower wick. It suggests rejection of lower prices. At support it carries more weight than in the middle of a range.
+
+**Marubozu.** Large body and minimal wicks. It shows that one side dominated the whole period.
+
+<Callout type="warning" title="The beginner's mistake">
+Seeing a hammer and buying without looking at the context. A single-candle pattern contains little information. What matters is where it appears and what volume accompanies it.
+</Callout>
+
+<ChartQuiz
+  slug="velas"
+  dataset="btc-1d"
+  from={670}
+  to={700}
+  question="Touch the candle with the largest body, the one showing a clear domination by one side."
+  answerIndex={695}
+  explanation="The November 5 candle opened at 80,504 and closed at 76,088: a body of more than $4,400. Sellers dominated the period."
+/>
+
+## How to practise
+
+1. Open the lab and pick a timeframe.
+2. Move your finger across the candles and look at the four prices.
+3. Before reading the news, try to explain what happened using only the candle.
+4. Compare volume: did the large candle have more participation?
+
+<Quiz
+  slug="velas"
+  question="A candle has an open of 100, a high of 110, a low of 95 and a close of 103. What is true?"
+  options={[
+    "It is bearish, because the high was 110",
+    "It is bullish: it closed above the open, with wicks on both sides",
+    "It is a doji",
+    "The body measures 15 points",
+  ]}
+  correct={1}
+  wrong={[
+    "The high does not define direction; the close relative to the open does.",
+    "",
+    "A doji has nearly equal open and close; here there is a 3-point difference.",
+    "The body measures 3 points; 15 is the range between high and low.",
+  ]}
+  explanation="Close 103 above open 100: bullish candle. The body measures 3 points; the wicks reach 110 and 95."
+/>

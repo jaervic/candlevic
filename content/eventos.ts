@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { MARKET_EVENTS_EN } from "./en/eventos";
+
 export type MarketEvent = {
   name: string;
   cadence: string;
@@ -73,3 +76,7 @@ export const MARKET_EVENTS: MarketEvent[] = [
     impact: "alto",
   },
 ];
+
+export function getMarketEvents(locale: Locale = "es") {
+  return locale === "en" ? MARKET_EVENTS_EN : MARKET_EVENTS;
+}

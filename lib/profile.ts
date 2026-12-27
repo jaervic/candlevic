@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { STYLES_EN, PROFILE_QUESTIONS_EN } from "./profile.en";
+
 export type TraderStyle = "scalping" | "day" | "swing" | "position";
 
 export type StyleInfo = {
@@ -180,4 +183,12 @@ export function scoreProfile(answers: number[]): TraderStyle {
   return (Object.entries(totals) as [TraderStyle, number][]).sort(
     (a, b) => b[1] - a[1],
   )[0][0];
+}
+
+export function getStyles(locale: Locale = "es") {
+  return locale === "en" ? STYLES_EN : STYLES;
+}
+
+export function getProfileQuestions(locale: Locale = "es") {
+  return locale === "en" ? PROFILE_QUESTIONS_EN : PROFILE_QUESTIONS;
 }

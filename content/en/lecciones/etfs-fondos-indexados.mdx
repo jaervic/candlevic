@@ -1,0 +1,86 @@
+---
+title: "ETFs and index funds: buying the whole market"
+module: "m1"
+order: 4
+minutes: 5
+level: "principiante"
+summary: "An ETF packages hundreds of assets into a single order. Understand what you are buying, what it costs and which risks remain inside."
+objectives:
+  - "Tell an index, an index fund and an ETF apart"
+  - "Read costs, replication and currency before buying"
+  - "Avoid the typical mistakes when choosing an index"
+dataset: "spy-1d"
+related: ["acciones-y-cripto", "costes", "dca-vs-trading"]
+tags: ["fundamentals", "etf", "long-term"]
+---
+
+Buying an S&P 500 ETF is not buying "the stock market". It is buying a basket of companies that replicates an index. That difference matters: the index is a rule, the ETF is a product that tries to follow it.
+
+<KeyIdea>
+You cannot buy an index. You buy a fund or an ETF that replicates it. And everything that replicates has costs, tracking errors and risks of its own.
+</KeyIdea>
+
+## Index, fund and ETF
+
+An **index** is a list with a rule: the 500 largest US companies, the 35 in the IBEX, the 100 tech companies in the NASDAQ. It is not an asset you can buy.
+
+An **index fund** is a portfolio that follows that index. It is bought in units and is usually priced at the close of the day.
+
+An **<Term term="ETF">ETF</Term>** is an exchange-traded fund: it is bought and sold on a stock exchange like a share, during market hours. It usually has low fees and plenty of liquidity, but not all of them are the same.
+
+## What to check before buying
+
+**1. The index it tracks.** The S&P 500 is not the same as the NASDAQ 100, the MSCI World or an emerging markets index. Look at what it includes and what it leaves out.
+
+**2. The total cost.** The <Term term="TER">TER</Term> is the fund's annual expense. 0.03% and 1.20% may not seem like much, but over 20 years the difference compounds. Add your broker's commissions and the <Term term="Spread">spread</Term> on the buy and sell.
+
+**3. Replication.** Physical (it buys the assets) or synthetic (it uses derivatives). Synthetic is not bad in itself, but it adds counterparty risk.
+
+**4. Currency.** An ETF listed in euros may invest in shares priced in dollars. Your return also depends on the exchange rate.
+
+**5. Size and liquidity.** A small ETF can have wide spreads and close down. Look at assets under management and volume.
+
+**6. Distributing or accumulating.** A distributing ETF pays dividends; an accumulating one reinvests them. Taxation depends on your country: find out before you buy.
+
+<DatasetChart dataset="spy-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="SPY, an ETF tracking the S&P 500. It diversifies across companies, but does not eliminate market crashes." />
+
+## Diversifying is not the same as not taking risk
+
+An S&P 500 ETF spreads risk across 500 companies. It is still concentrated in one country, one currency and one type of market. If the US falls, the ETF falls.
+
+A global ETF reduces country risk, but not market risk: in a global crisis, almost everything falls at once. Diversification smooths, it does not eliminate.
+
+## Common mistakes
+
+- Buying the fashionable ETF because of last year's return.
+- Ignoring the TER and your broker's commissions.
+- Comparing ETFs that track different indices.
+- Forgetting about currency and country risk.
+- Selling on the first 10% drop.
+
+<Callout type="tip" title="How to practise">
+Compare two ETFs that track different indices and write down their TER, currency, number of holdings and maximum drawdown. You don't need to invest to learn how to read them.
+</Callout>
+
+<Quiz
+  slug="etfs-fondos-indexados"
+  question="What exactly do you buy when you buy an S&P 500 ETF?"
+  options={[
+    "The S&P 500 index",
+    "A basket of stocks that tries to replicate that index",
+    "A guarantee of a 10% annual return",
+    "Only the 5 largest US companies",
+  ]}
+  correct={1}
+  explanation="The index is a rule; the ETF is the product that replicates it. It carries costs, can deviate from the index and still has market risk."
+  wrong={[
+    "The index cannot be bought: it is a list with a methodology.",
+    "",
+    "No ETF guarantees a specific return.",
+    "The S&P 500 includes 500 companies, not just the five largest, even though the first few carry a lot of weight.",
+  ]}
+/>
+
+<Callout type="warning" title="This is not a recommendation">
+An ETF is a tool, not a promise. Before investing, review the prospectus, the costs and your horizon. If you don't understand the product, don't buy it.
+</Callout>

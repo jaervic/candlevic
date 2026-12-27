@@ -1,0 +1,91 @@
+---
+title: "How to choose a broker or exchange without getting ruined"
+module: "m1"
+order: 5
+minutes: 5
+level: "principiante"
+summary: "Where you keep your money matters more than the chart you look at. Regulation, custody, costs and withdrawals: the checklist you should actually review."
+objectives:
+  - "Distinguish a regulated broker from an opaque platform"
+  - "Compare commissions, spread and the real cost of trading"
+  - "Recognise red flags before depositing money"
+dataset: "spy-1d"
+related: ["costes", "wallets-custodia", "estafas-seguridad"]
+tags: ["fundamentals", "broker", "security"]
+---
+
+Choosing a broker because of a "zero commissions" ad is like choosing a bank because of the colour of its card. What matters is where it is regulated, how it holds your money and what trading really costs you.
+
+<KeyIdea>
+If you do not know which country regulates your broker and who holds your assets in custody, you have not chosen a broker yet: you have opened an account.
+</KeyIdea>
+
+## The four questions
+
+**1. Is it regulated?** Look for the regulator and the registration number: CNMV (Spain), SEC/FINRA (US), FCA (UK), BaFin (Germany). Regulation does not eliminate risk, but it imposes rules on capital, custody and dispute resolution.
+
+**2. Where is my money?** At a stock broker, securities are usually segregated from the company's own assets. At a centralised crypto exchange, your coins may sit in an exchange wallet: if it goes bankrupt, you are just another creditor.
+
+**3. What does trading really cost?** Add commission, <Term term="Spread">spread</Term>, currency conversion, custody, inactivity and withdrawal fees. A €0 commission with a 0.5 % spread can be more expensive than a flat €2 fee.
+
+**4. Can I withdraw my money?** Try a small withdrawal at the beginning. Timeframes, limits and verification requirements tell you more than any marketing page.
+
+## Costs that are not in the headline
+
+| Cost | Where it appears | Example |
+|---|---|---|
+| Commission | Per trade | €2 per purchase |
+| Spread | In the price | 0.05 % per side |
+| Currency conversion | When trading outside your currency | 0.5 % |
+| Custody | Monthly or yearly | 0.1 % of the balance |
+| Withdrawal | When taking money out | €1 or 5 USDT |
+| Inactivity | If you do not trade | €5/month |
+
+<Callout type="tip" title="Do the math with your real trading">
+If you make 4 trades a month of €500, a €2 commission per side is €8/month, or 1.6 % of the capital traded. Your neighbour's "zero commissions" can be cheaper or more expensive depending on the spread.
+</Callout>
+
+## Stock broker versus crypto exchange
+
+With stocks there is usually more investor protection and regulated markets. In crypto, custody is the central risk: centralised exchanges, self-custody wallets, stablecoins and counterparties.
+
+If you trade crypto, check:
+- The exchange's track record and transparency.
+- Proof of reserves and audits.
+- Two-factor authentication and API keys with minimal permissions.
+- Whether you can withdraw to your own wallet.
+- Whether human support exists, and not just an automated chat.
+
+## Red flags
+
+- Promises of fixed returns.
+- Pressure to deposit quickly.
+- Bonuses for bringing friends.
+- Being unable to withdraw without new "taxes" or "fees".
+- Support only via Telegram or WhatsApp.
+- A team with no names and no verifiable regulation.
+
+<DatasetChart dataset="spy-1d" height={200} caption="The asset does not fix a bad broker. Custody and costs are paid either way, whether the market rises or falls." />
+
+<Quiz
+  slug="elegir-broker-exchange"
+  question="What is the first check before depositing money with a broker?"
+  options={[
+    "That the app works fast",
+    "That it is regulated and its registration can be verified",
+    "That it gives away stocks for signing up",
+    "That it has a very active Telegram channel",
+  ]}
+  correct={1}
+  explanation="Regulation and custody are the foundation. Without that, costs or app speed are secondary: the main risk is not being able to get your money back."
+  wrong={[
+    "Speed is convenient, but it does not protect your capital.",
+    "",
+    "Free gifts are usually marketing and say nothing about safety.",
+    "An active channel does not replace regulation or transparency.",
+  ]}
+/>
+
+<Callout type="warning" title="Test with a small amount">
+Before moving your capital, make a small trade, withdraw part of it and check timeframes and fees. Trust is earned through actions, not a nice website.
+</Callout>

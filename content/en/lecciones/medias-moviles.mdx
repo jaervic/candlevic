@@ -1,0 +1,89 @@
+---
+title: "Moving averages: smoothing noise without fooling yourself"
+module: "m5"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "A moving average does not predict: it summarises. Used well, it helps you see the trend; used badly, it generates late and false signals."
+objectives:
+  - "Understand what a simple moving average and an exponential moving average are"
+  - "Interpret crossovers and slopes without overtrading"
+  - "Choose the period based on your goal, not on fashion"
+dataset: "btc-1d"
+related: ["tendencia", "rsi"]
+tags: ["indicators", "moving averages"]
+---
+
+A moving average takes the last N closes, averages them and plots the result. Its job is to **remove noise**, not to guess the future.
+
+## SMA and EMA
+
+**SMA (simple):** every close carries the same weight. It is smoother and slower.
+
+**EMA (exponential):** gives more weight to recent data. It reacts earlier, but it also generates more false signals.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={500}
+  to={700}
+  height={260}
+  overlays={[
+    { type: "sma", period: 20, color: "#f0b429" },
+    { type: "sma", period: 50, color: "#5aa9ff" },
+    { type: "ema", period: 200, color: "#a78bfa" },
+  ]}
+  caption="BTC daily: 20 SMA (amber), 50 SMA (blue) and 200 EMA (violet)."
+/>
+
+On the chart, the 200 average moves very slowly and marks the underlying trend. The 20 and 50 averages react earlier, but they also change direction more often.
+
+## Three reasonable uses
+
+**1. Direction.** If price is above the 200 average and the average is rising, the context is bullish. It is not a buy signal: it is a filter.
+
+**2. Dynamic support.** In strong trends, the 20 or 50 averages sometimes act as reaction zones. Not always, and not in every asset.
+
+**3. Crossovers.** When a fast average crosses above a slow one, people call it a "golden cross"; below, a "death cross". They sound epic, but they are late by definition.
+
+<KeyIdea>
+A moving average is a summary of the past. The shorter it is, the more noise it shows; the longer it is, the later it warns you. There is no perfect period.
+</KeyIdea>
+
+## The crossover problem
+
+Imagine a strong rally. The fast average crosses the slow one when the move is already well underway. You enter late, and if price pulls back, your stop gets hit. Crossovers work better in sustained trends and worse in ranges.
+
+<Callout type="warning" title="Infinite optimisation">
+If you test 200 combinations of periods until you find the one that worked best in the past, you have not found a strategy: you have found a coincidence. That is called overfitting.
+</Callout>
+
+## How to choose the period
+
+Not by aesthetics. By question:
+
+- Do I want to filter the underlying trend? Long average (100–200).
+- Do I want a short-term reference? 20–50 average.
+- Do I trade on the 4-hour chart? Adjust the period to that timeframe, don't copy the daily one.
+
+<Quiz
+  slug="medias-moviles"
+  question="What does a crossover of the 50-period moving average above the 200-period moving average indicate?"
+  options={[
+    "That price will certainly rise",
+    "That recent momentum is stronger than long-term momentum, with a delay",
+    "That you must buy immediately",
+    "That volume has increased",
+  ]}
+  correct={1}
+  wrong={[
+    "The crossover does not guarantee a rise: it arrives late.",
+    "",
+    "It is not an automatic buy order; it is information.",
+    "Volume plays no part in calculating the crossover.",
+  ]}
+  explanation="The crossover summarises that the recent average has moved above the long-term one. It is delayed information, not a guarantee or a buy order."
+/>
+
+<Callout type="tip" title="Exercise">
+In the lab, turn on the 20 SMA and the 50 SMA. Count how many crossovers occurred in the last six months and how many would have given a useful signal. That exercise cures enthusiasm for crossovers.
+</Callout>

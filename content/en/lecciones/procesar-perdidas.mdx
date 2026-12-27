@@ -1,0 +1,72 @@
+---
+title: "How to process a loss"
+module: "m8"
+order: 4
+minutes: 5
+level: "principiante"
+summary: "A loss is not a personal failure: it is the cost of doing business with uncertainty. The problem is not losing; it is not having accepted the risk beforehand."
+objectives:
+  - "Separate the financial loss from your personal identity"
+  - "Accept the risk before entering"
+  - "Avoid moving the stop and averaging down out of pride"
+dataset: "btc-1d"
+related: ["stop-loss", "sesgos-cognitivos", "psicologia-drawdown"]
+tags: ["psychology", "losses", "risk"]
+---
+
+If your stop gets hit and you feel like you have failed, the problem is not the stop: it is that the size was too large or that you did not accept the loss before entering.
+
+<KeyIdea>
+The loss is accepted before entering. After entering, it is only executed.
+</KeyIdea>
+
+## The pre-mortem
+
+Before opening a trade, imagine it has already gone wrong. Answer:
+
+1. How much have I lost? (in money and as a % of the account)
+2. What will have happened for that to occur?
+3. Will I still be able to trade tomorrow?
+4. What will I do exactly when the stop is hit?
+
+If the answer to 1 makes you uncomfortable, the size is too large. If 4 is not automatic, the plan is incomplete.
+
+<Scenario
+  situation="The price hits your stop, you close at −1R and ten minutes later it bounces hard. What do you do?"
+  options={[
+    { label: "Get back in immediately so I do not miss the bounce", feedback: "The bounce neither validates nor invalidates your decision. Getting back in out of anger is revenge trading.", quality: "bad" },
+    { label: "Accept the loss and review whether the stop was well placed", feedback: "Correct. If the stop followed the plan, the trade was good even though the outcome was negative.", quality: "good" },
+    { label: "Remove the stop next time so they cannot take me out", feedback: "That turns a controlled loss into an unlimited loss.", quality: "bad" },
+  ]}
+/>
+
+## The loss as a cost
+
+A business has fixed costs. A trader has **planned losses**. If you risk 1% per trade and take 100 trades, losing 40–60 times is normal. Profitability does not come from never losing: it comes from wins outweighing those losses.
+
+<Callout type="info" title="The right question">
+It is not "how do I avoid losing?". It is "am I losing within what my plan considers normal?".
+</Callout>
+
+<Quiz
+  slug="procesar-perdidas"
+  question="When do you accept the risk of a trade?"
+  options={[
+    "When the price reaches the stop",
+    "Before entering, when you define the risk",
+    "When the loss is already unbearable",
+    "When the market closes",
+  ]}
+  correct={1}
+  wrong={[
+    "At the stop you are only executing a decision you should have accepted earlier.",
+    "",
+    "If you wait until it becomes unbearable, the size was too large.",
+    "The market close has nothing to do with accepting risk.",
+  ]}
+  explanation="Risk is accepted before entering. If you cannot accept the maximum loss, reduce the size or skip the trade."
+/>
+
+<Callout type="tip" title="Closing ritual">
+After a loss, write one sentence: "I lost X within the plan because Y. Next time I will do Z". Then close the platform for at least 30 minutes.
+</Callout>

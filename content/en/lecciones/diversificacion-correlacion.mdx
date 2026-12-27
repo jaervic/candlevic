@@ -1,0 +1,83 @@
+---
+title: "Diversification and correlation: don't put everything on the same bet"
+module: "m6"
+order: 5
+minutes: 5
+level: "principiante"
+summary: "Owning 20 cryptos is not diversification if they all fall together. The key is not the number of assets, but how much risk they share."
+objectives:
+  - "Distinguish real diversification from collecting tickers"
+  - "Understand correlation and how it changes in a crisis"
+  - "Recognise hidden concentration risk"
+dataset: "btc-1d"
+related: ["drawdown-riesgo-ruina", "etfs-fondos-indexados", "stablecoins"]
+tags: ["risk", "diversification", "correlation"]
+---
+
+"Diversifying" does not mean buying many assets. It means spreading your money across sources of risk that do not depend on the same thing. Twenty cryptos can be a single bet with twenty names.
+
+<KeyIdea>
+Diversification works when one asset can offset another's decline. If they all fall at the same time, you have many tickers and little diversification.
+</KeyIdea>
+
+## Disguised concentration
+
+Imagine a portfolio with BTC, ETH, SOL, ADA and DOGE. They are five different assets, but they share the same main factor: appetite for crypto risk. When the market panics, <Term term="Correlación">correlation</Term> rises and they fall together.
+
+The same happens with five banks, five tech companies or five companies from the same country. The number of positions does not measure risk; correlation does.
+
+<DatasetChart dataset="btc-1d" height={210} showVolume caption="BTC: a single asset with deep drawdowns. Adding similar assets does not change the main risk factor." />
+
+## Correlation in numbers
+
+Correlation ranges from −1 to +1:
+
+- **+1:** they move exactly the same way.
+- **0:** they have no linear relationship.
+- **−1:** they move in opposite directions.
+
+In a crisis, many correlations that looked low move closer to +1. It is the moment when you most need diversification to work, and when it works least.
+
+<DatasetChart dataset="spy-1d" height={210} overlays={[{ type: "sma", period: 50 }]} caption="SPY: diversification across companies within one market. It is still a bet on one country, one currency and one economic cycle." />
+
+## Ways to diversify for real
+
+**By asset.** Stocks, bonds, cash, commodities, crypto. Each responds to different things, though not always.
+
+**By geography.** US, Europe, emerging markets. It reduces country risk, but not global risk.
+
+**By sector.** Technology, healthcare, energy, consumer. Avoid depending on a single cycle.
+
+**By time.** Do not put all your capital in on the same day. DCA spreads entry risk.
+
+**By counterparty.** Do not keep everything at one broker or exchange. And in crypto, do not keep everything in one wallet.
+
+## Diversification is not free
+
+- Too many assets dilute your edge and make monitoring more complicated.
+- A very volatile asset can dominate the portfolio even if it is a small position.
+- Rebalancing has costs and tax consequences.
+- Diversification smooths the path; it does not eliminate drawdowns.
+
+<Callout type="tip" title="Exercise">
+Write down your top 5 positions and mark which factor they share: crypto, tech, Spain, dollar, liquidity. If four share the same factor, you do not have five bets: you have one.
+</Callout>
+
+<Quiz
+  slug="diversificacion-correlacion"
+  question="What does a correlation close to +1 between two assets indicate?"
+  options={[
+    "That they move in opposite directions",
+    "That they tend to move together",
+    "That one is more profitable than the other",
+    "That they have no risk",
+  ]}
+  correct={1}
+  explanation="A high positive correlation means they tend to move in the same direction. Adding the second asset diversifies less than it seems."
+  wrong={[
+    "That would be a negative correlation, close to −1.",
+    "",
+    "Correlation measures joint movement, not profitability.",
+    "No asset is risk-free.",
+  ]}
+/>

@@ -1,0 +1,84 @@
+---
+title: "Stocks and crypto: what you are really buying"
+module: "m1"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "A stock is ownership in a company; a crypto is a digital asset with no cash flow. That difference changes everything."
+objectives:
+  - "Understand what a stock represents and what a crypto represents"
+  - "Know the practical differences: hours, custody, volatility"
+  - "Understand what an ETF is and why it is used so often"
+dataset: "spy-1d"
+related: ["ordenes", "costes", "que-es-invertir"]
+tags: ["fundamentals", "stocks", "crypto"]
+---
+
+When you buy a stock, you buy a fraction of a company. When you buy a cryptocurrency, you buy a digital asset that does not generate profits by itself. It sounds like a technical detail, but it explains almost every difference between the two markets.
+
+## Stocks: you own a piece
+
+A stock represents a part of a company's equity. As a shareholder, you are entitled to a share of the profits (through dividends, if they are paid) and to vote on some decisions.
+
+- **Limited hours:** exchanges open and close. There are opening and closing auctions.
+- **Strong regulation:** mandatory quarterly reporting, market rules and oversight.
+- **Cash flow:** a company can generate profits, pay dividends or buy back shares.
+- **Gaps:** the price can jump between the close and the open, especially after earnings.
+
+An **ETF** is a fund that trades like a stock. Instead of picking one company, you buy a basket. SPY, for example, tracks the S&P 500: 500 companies in a single order.
+
+<DatasetChart dataset="spy-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="SPY: an ETF that groups the 500 largest US companies." />
+
+## Crypto: an asset with no cash flow
+
+Bitcoin pays no dividends and has no employees. Its value depends on adoption, programmed scarcity and demand. That does not make it better or worse: it makes it **different**.
+
+- **24/7:** there is no close. The price moves while you sleep.
+- **Custody:** on an exchange you do not control the keys; in your own wallet, you do. "Not your keys, not your coins".
+- **Volatility:** 30 % drops in a week are part of the asset's history.
+- **Variable regulation:** it changes by country and over time.
+- **Programmed supply:** in Bitcoin, issuance is cut in half roughly every 4 years (halving).
+
+<DatasetChart dataset="btc-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="BTC: roughly the same period, a different scale of volatility." />
+
+## The honest comparison
+
+| | Stocks | Crypto |
+|---|---|---|
+| What you buy | Ownership of a company | Digital asset |
+| Hours | Limited | 24/7 |
+| Cash flow | Possible dividends | None |
+| Typical volatility | Medium | Very high |
+| Custody | Regulated broker | Exchange or your own wallet |
+| Specific risk | Earnings, competition | Custody, regulation, liquidity |
+
+<KeyIdea>
+There is no "best" asset. There is the asset you understand and the position size you can withstand. Volatility is not a flaw to be eliminated: it is the price of potential return.
+</KeyIdea>
+
+<Callout type="warning" title="The classic mistake">
+Comparing the return of a crypto with that of a dividend without also comparing the risk. A steady 8 % a year and a +80 % with 70 % drawdowns are not the same product.
+</Callout>
+
+<Quiz
+  slug="acciones-y-cripto"
+  question="Which of these differences is key between a stock and Bitcoin?"
+  options={[
+    "Stocks can only be bought with leverage",
+    "Bitcoin pays quarterly dividends",
+    "A stock represents ownership of a company; Bitcoin generates no cash flow",
+    "Bitcoin only trades during stock market hours",
+  ]}
+  correct={2}
+  wrong={[
+    "Stocks are bought without leverage; leverage is optional and adds risk.",
+    "Bitcoin pays no dividends: it generates no cash flow.",
+    "",
+    "Bitcoin trades 24/7, with no stock market hours.",
+  ]}
+  explanation="A stock is a stake in a business with potential profits. Bitcoin is a scarce digital asset with no cash flow that trades 24/7."
+/>
+
+<Callout type="tip" title="Next step">
+Open the lab and switch between SPY and BTC on the same timeframe. Notice the difference in candle range. That is the risk you will have to size.
+</Callout>

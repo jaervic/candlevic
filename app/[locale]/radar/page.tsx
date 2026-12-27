@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import {
   ArrowUpRight,
@@ -9,39 +12,59 @@ import {
 } from "lucide-react";
 import { getNews, type NewsItem } from "@/lib/news";
 import { getDocs } from "@/lib/content";
-import { MARKET_EVENTS } from "@/content/eventos";
+import { getMarketEvents } from "@/content/eventos";
 import { Badge } from "@/components/ui/badge";
 import { relativeTime } from "@/lib/utils";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
 export const revalidate = 900;
 
-export const metadata = {
-  alternates: { canonical: "/radar" },
-  title: "Radar de mercado",
-  description:
-    "Titulares de cripto, macro y acciones con contexto educativo. Sin señales ni predicciones.",
-};
+type Params = { locale: string };
+type Search = { tab?: string };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Radar" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: localizedAlternates(locale, "/radar"),
+  };
+}
 
 const TABS = [
-  { id: "noticias", label: "Noticias", icon: Newspaper },
-  { id: "eventos", label: "Eventos", icon: CalendarDays },
-  { id: "explicadores", label: "Explicadores", icon: Info },
-];
+  { id: "noticias", key: "news", icon: Newspaper },
+  { id: "eventos", key: "events", icon: CalendarDays },
+  { id: "explicadores", key: "explainers", icon: Info },
+] as const;
 
 function tagTone(tag: string) {
   if (["BTC", "ETH", "SOL"].includes(tag)) return "accent" as const;
-  if (["Fed", "Inflación", "Dólar"].includes(tag)) return "info" as const;
-  if (["Seguridad", "Regulación"].includes(tag)) return "down" as const;
+  if (["Fed", "Inflación", "Inflation", "Dólar", "Dollar"].includes(tag)) {
+    return "info" as const;
+  }
+  if (["Seguridad", "Security", "Regulación", "Regulation"].includes(tag)) {
+    return "down" as const;
+  }
   return "default" as const;
 }
 
-function NewsCard({
+async function NewsCard({
   item,
   explainers,
+  locale,
 }: {
   item: NewsItem;
   explainers: { slug: string; title: string; tags: string[]; keywords: string[] }[];
+  locale: Locale;
 }) {
+  const t = await getTranslations({ locale, namespace: "Radar" });
   const text = `${item.title} ${item.excerpt}`.toLowerCase();
   let match: (typeof explainers)[number] | undefined;
   let bestScore = 0;
@@ -64,7 +87,7 @@ function NewsCard({
         <span className="text-[10px] font-medium uppercase tracking-wider text-accent">
           {item.source}
         </span>
-        <span className="text-[10px] text-faint">· {relativeTime(item.publishedAt)}</span>
+        <span className="text-[10px] text-faint">· {relativeTime(item.publishedAt, locale)}</span>
         {item.tags.map((tag) => (
           <Badge key={tag} tone={tagTone(tag)}>
             {tag}
@@ -80,7 +103,7 @@ function NewsCard({
       >
         <h3 className="text-[13.5px] font-medium leading-snug text-fg group-hover:text-accent">
           {item.title}
-          <span className="sr-only"> (abre en una pestaña nueva)</span>
+          <span className="sr-only"> {t("newTab")}</span>
         </h3>
         <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint group-hover:text-accent" />
       </a>
@@ -97,7 +120,7 @@ function NewsCard({
           className="mt-2 inline-flex items-center gap-1 rounded-md bg-surface-2 px-2 py-1 text-[10.5px] text-muted transition-colors hover:text-fg"
         >
           <Info className="h-3 w-3 text-info" />
-          ¿Qué significa? {match.title}
+          {t("whatMeans")} {match.title}
         </Link>
       )}
     </article>
@@ -105,46 +128,54 @@ function NewsCard({
 }
 
 export default async function RadarPage({
+  params,
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  params: Promise<Params>;
+  searchParams: Promise<Search>;
 }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Radar" });
   const { tab = "noticias" } = await searchParams;
-  const explainers = getDocs("radar");
-  const news = tab === "noticias" ? await getNews() : null;
+  const explainers = getDocs("radar", locale as Locale);
+  const news =
+    tab === "noticias" ? await getNews(locale as Locale) : null;
+  const events = getMarketEvents(locale as Locale);
 
   return (
     <div className="space-y-5">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Contexto
+          {t("kicker")}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Radar</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Lo que está pasando, con explicaciones para entenderlo. Las noticias no
-          predicen el precio.
+          {t("description")}
         </p>
       </header>
 
       <div className="flex items-start gap-2 rounded-xl border border-accent/20 bg-accent/8 p-3">
         <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
         <p className="text-[12px] leading-relaxed text-muted">
-          <span className="font-medium text-fg">Contexto, no señales.</span> Un
-          titular no es una estrategia. Antes de operar, comprueba tu plan y tu
-          riesgo.
+          <span className="font-medium text-fg">{t("contextTitle")}</span>{" "}
+          {t("contextBody")}
         </p>
       </div>
 
       <nav
         className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1"
-        aria-label="Secciones del radar"
+        aria-label={t("tabsLabel")}
       >
-        {TABS.map((t) => {
-          const active = tab === t.id;
+        {TABS.map((item) => {
+          const active = tab === item.id;
           return (
             <Link
-              key={t.id}
-              href={`/radar?tab=${t.id}`}
+              key={item.id}
+              href={`/radar?tab=${item.id}`}
               aria-current={active ? "page" : undefined}
               className={
                 active
@@ -152,8 +183,8 @@ export default async function RadarPage({
                   : "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[12px] text-muted transition-colors hover:bg-surface-2/60 hover:text-fg"
               }
             >
-              <t.icon className="h-3.5 w-3.5" />
-              {t.label}
+              <item.icon className="h-3.5 w-3.5" />
+              {t(item.key)}
             </Link>
           );
         })}
@@ -163,21 +194,20 @@ export default async function RadarPage({
         <section className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <h2 className="text-[12px] font-medium text-muted">
-              Últimos titulares
+              {t("latest")}
             </h2>
             <p className="text-[10px] text-faint">
-              Actualizado {relativeTime(news.updatedAt)}
+              {t("updated", { time: relativeTime(news.updatedAt, locale as Locale) })}
             </p>
           </div>
 
           {news.degraded ? (
             <div className="px-4 py-8 text-center">
               <p className="text-[13px] text-muted">
-                No se pudieron cargar las noticias ahora mismo.
+                {t("loadError")}
               </p>
               <p className="mt-1 text-[12px] text-faint">
-                Las fuentes externas no respondieron. Prueba a recargar en unos
-                minutos; el resto de la app funciona sin conexión.
+                {t("loadErrorBody")}
               </p>
             </div>
           ) : (
@@ -185,6 +215,7 @@ export default async function RadarPage({
               <NewsCard
                 key={item.id}
                 item={item}
+                locale={locale as Locale}
                 explainers={explainers.map((e) => ({
                   slug: e.meta.slug,
                   title: e.meta.title,
@@ -199,12 +230,11 @@ export default async function RadarPage({
 
       {tab === "eventos" && (
         <section className="space-y-2.5">
-          <h2 className="sr-only">Eventos de mercado</h2>
+          <h2 className="sr-only">{t("eventsTitle")}</h2>
           <div className="rounded-xl border border-line bg-surface p-3.5 text-[12px] leading-relaxed text-muted">
-            No inventamos fechas: aquí tienes los tipos de evento que mueven el
-            mercado y dónde consultar el calendario oficial de cada uno.
+            {t("eventsIntro")}
           </div>
-          {MARKET_EVENTS.map((event) => (
+          {events.map((event) => (
             <div
               key={event.name}
               className="rounded-2xl border border-line bg-surface p-4"
@@ -214,7 +244,7 @@ export default async function RadarPage({
                   {event.name}
                 </h3>
                 <Badge tone={event.impact === "alto" ? "down" : "default"}>
-                  impacto {event.impact}
+                  {t("impact", { level: event.impact })}
                 </Badge>
               </div>
               <p className="mt-0.5 text-[10.5px] uppercase tracking-wider text-faint">
@@ -224,7 +254,7 @@ export default async function RadarPage({
                 {event.what}
               </p>
               <p className="mt-1.5 text-[12px] leading-relaxed text-fg/85">
-                <span className="font-medium text-accent">Por qué importa: </span>
+                <span className="font-medium text-accent">{t("why")} </span>
                 {event.why}
               </p>
               <a
@@ -233,7 +263,7 @@ export default async function RadarPage({
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1 text-[12px] text-muted underline-offset-4 hover:text-fg hover:underline"
               >
-                Calendario oficial <ExternalLink className="h-3 w-3" />
+                {t("officialCalendar")} <ExternalLink className="h-3 w-3" />
               </a>
             </div>
           ))}
@@ -242,7 +272,7 @@ export default async function RadarPage({
 
       {tab === "explicadores" && (
         <section className="grid gap-2.5 sm:grid-cols-2">
-          <h2 className="sr-only">Explicadores</h2>
+          <h2 className="sr-only">{t("explainersTitle")}</h2>
           {explainers.map((doc) => (
             <Link
               key={doc.meta.slug}
@@ -255,7 +285,7 @@ export default async function RadarPage({
                     {tag}
                   </Badge>
                 ))}
-                <span className="text-[10px] text-faint">{doc.meta.minutes} min</span>
+                <span className="text-[10px] text-faint">{t("minutes", { minutes: doc.meta.minutes })}</span>
               </div>
               <p className="mt-2 text-[13.5px] font-medium leading-snug">
                 {doc.meta.title}

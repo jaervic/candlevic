@@ -1,5 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import { SITE_URL } from "./site";
+import type { Locale } from "@/i18n/routing";
 
 export type NewsCategory = "cripto" | "macro" | "acciones";
 
@@ -48,6 +49,34 @@ const FEEDS: Feed[] = [
   },
 ];
 
+const FEEDS_EN: Feed[] = [
+  {
+    name: "CoinDesk",
+    url: "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    category: "cripto",
+  },
+  {
+    name: "Cointelegraph",
+    url: "https://cointelegraph.com/rss",
+    category: "cripto",
+  },
+  {
+    name: "CNBC · Markets",
+    url: "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+    category: "acciones",
+  },
+  {
+    name: "BBC · Business",
+    url: "https://feeds.bbci.co.uk/news/business/rss.xml",
+    category: "macro",
+  },
+  {
+    name: "MarketWatch",
+    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    category: "macro",
+  },
+];
+
 const UA =
   `Mozilla/5.0 (compatible; CandlevicBot/1.0; +${SITE_URL})`;
 
@@ -72,6 +101,22 @@ const TAG_RULES: [RegExp, string][] = [
   [/\b(dollar|d[oó]lar|treasury|bonos|yields?)\b/i, "Dólar"],
   [/\b(halving|halvening)\b/i, "Halving"],
   [/\b(hack|exploit|robo|breach)\b/i, "Seguridad"],
+];
+
+const TAG_RULES_EN: [RegExp, string][] = [
+  [/\b(bitcoin|btc)\b/i, "BTC"],
+  [/\b(ethereum|ether|eth)\b/i, "ETH"],
+  [/\b(solana|sol)\b/i, "SOL"],
+  [/\b(fed|fomc|powell|jerome powell)\b/i, "Fed"],
+  [/\b(inflation|cpi|consumer prices)\b/i, "Inflation"],
+  [/\b(etf)\b/i, "ETF"],
+  [/\b(sec|cftc|regulation|regulator|lawsuit|enforcement)\b/i, "Regulation"],
+  [/\b(stablecoins?|tether|usdc)\b/i, "Stablecoins"],
+  [/\b(earnings|results|profit)\b/i, "Earnings"],
+  [/\b(gold|bullion)\b/i, "Gold"],
+  [/\b(dollar|treasury|bonds?|yields?)\b/i, "Dollar"],
+  [/\b(halving|halvening)\b/i, "Halving"],
+  [/\b(hack|exploit|theft|breach)\b/i, "Security"],
 ];
 
 function asArray<T>(value: T | T[] | undefined | null): T[] {
@@ -135,8 +180,10 @@ function truncate(value: string, max = 180) {
   return `${cut.slice(0, lastSpace > 60 ? lastSpace : max)}…`;
 }
 
-function tagsFor(text: string) {
-  return TAG_RULES.filter(([re]) => re.test(text))
+function tagsFor(text: string, locale: Locale = "es") {
+  const rules = locale === "en" ? TAG_RULES_EN : TAG_RULES;
+  return rules
+    .filter(([re]) => re.test(text))
     .map(([, tag]) => tag)
     .slice(0, 3);
 }
@@ -170,7 +217,7 @@ function parseFeedDate(raw: string): Date | null {
   return date;
 }
 
-async function fetchFeed(feed: Feed): Promise<NewsItem[]> {
+async function fetchFeed(feed: Feed, locale: Locale = "es"): Promise<NewsItem[]> {
   const res = await fetch(feed.url, {
     headers: {
       "User-Agent": UA,
@@ -225,7 +272,7 @@ async function fetchFeed(feed: Feed): Promise<NewsItem[]> {
         category: feed.category,
         publishedAt,
         excerpt: truncate(description),
-        tags: tagsFor(`${title} ${description}`),
+        tags: tagsFor(`${title} ${description}`, locale),
       } satisfies NewsItem;
     })
     .filter((item): item is NewsItem => item !== null);
@@ -239,8 +286,11 @@ export type NewsResult = {
   totalFeeds: number;
 };
 
-export async function getNews(): Promise<NewsResult> {
-  const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+export async function getNews(locale: Locale = "es"): Promise<NewsResult> {
+  const feeds = locale === "en" ? FEEDS_EN : FEEDS;
+  const results = await Promise.allSettled(
+    feeds.map((feed) => fetchFeed(feed, locale)),
+  );
 
   const all: NewsItem[] = [];
   let failedFeeds = 0;
@@ -271,6 +321,6 @@ export async function getNews(): Promise<NewsResult> {
     updatedAt: new Date().toISOString(),
     degraded: items.length === 0,
     failedFeeds,
-    totalFeeds: FEEDS.length,
+    totalFeeds: feeds.length,
   };
 }

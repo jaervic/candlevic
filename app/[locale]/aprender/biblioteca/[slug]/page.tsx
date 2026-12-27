@@ -1,30 +1,52 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Check, Lightbulb, Link2 } from "lucide-react";
-import { BOOKS, getBook } from "@/content/biblioteca";
-import { MODULE_MAP, type ModuleId } from "@/content/modulos";
+import { getBook, getBooks } from "@/content/biblioteca";
+import { getModuleMap, type ModuleId } from "@/content/modulos";
 import { Badge } from "@/components/ui/badge";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
-type Params = { slug: string };
+type Params = { locale: string; slug: string };
 
 export function generateStaticParams() {
-  return BOOKS.map((book) => ({ slug: book.slug }));
+  const slugs = new Set(
+    routing.locales.flatMap((locale) =>
+      getBooks(locale).map((book) => book.slug),
+    ),
+  );
+  return [...slugs].map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const book = getBook(slug);
-  if (!book) return { title: "Libro no encontrado" };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Library" });
+  const book = getBook(slug, locale as Locale);
+  if (!book) return { title: t("notFound") };
   return {
     title: `${book.title} — ${book.author}`,
     description: book.idea,
+    alternates: localizedAlternates(locale, `/aprender/biblioteca/${slug}`),
   };
 }
 
 export default async function LibroPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const book = getBook(slug);
+  const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Library" });
+  const tl = await getTranslations({ locale, namespace: "Levels" });
+  const book = getBook(slug, locale as Locale);
   if (!book) notFound();
+  const moduleMap = getModuleMap(locale as Locale);
 
   return (
     <article className="mx-auto max-w-2xl">
@@ -32,12 +54,12 @@ export default async function LibroPage({ params }: { params: Promise<Params> })
         href="/aprender/biblioteca"
         className="mb-4 inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-muted"
       >
-        <ArrowLeft className="h-3 w-3" /> Biblioteca
+        <ArrowLeft className="h-3 w-3" /> {t("title")}
       </Link>
 
       <div className="flex items-center gap-2">
-        <Badge tone="accent">Ficha de libro</Badge>
-        <Badge tone="outline">{book.level}</Badge>
+        <Badge tone="accent">{t("bookCard")}</Badge>
+        <Badge tone="outline">{tl(book.level)}</Badge>
       </div>
 
       <h1 className="mt-3 text-[26px] font-semibold leading-tight tracking-tight">
@@ -57,13 +79,13 @@ export default async function LibroPage({ params }: { params: Promise<Params> })
         <div className="flex items-center gap-2">
           <Lightbulb className="h-4 w-4" style={{ color: book.accent }} />
           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-            Idea central
+            {t("coreIdea")}
           </p>
         </div>
         <p className="mt-2 text-[14px] leading-relaxed text-fg">{book.idea}</p>
       </div>
 
-      <h2 className="mt-6 text-[15px] font-semibold">Cinco conceptos clave</h2>
+      <h2 className="mt-6 text-[15px] font-semibold">{t("fiveKeys")}</h2>
       <ul className="mt-3 space-y-2.5">
         {book.keys.map((key, i) => (
           <li key={key} className="flex gap-2.5">
@@ -79,7 +101,7 @@ export default async function LibroPage({ params }: { params: Promise<Params> })
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-wider text-accent">
-            Qué cuestionar
+            {t("question")}
           </p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-fg/85">
             {book.critique}
@@ -90,11 +112,11 @@ export default async function LibroPage({ params }: { params: Promise<Params> })
       <div className="mt-6">
         <div className="mb-2 flex items-center gap-2">
           <Link2 className="h-4 w-4 text-muted" />
-          <h2 className="text-[13px] font-semibold">Conecta con la ruta</h2>
+          <h2 className="text-[13px] font-semibold">{t("connect")}</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           {book.modules.map((id) => {
-            const moduleMeta = MODULE_MAP[id as ModuleId];
+            const moduleMeta = moduleMap[id as ModuleId];
             if (!moduleMeta) return null;
             return (
               <Link
@@ -111,8 +133,7 @@ export default async function LibroPage({ params }: { params: Promise<Params> })
       </div>
 
       <p className="mt-8 rounded-xl border border-line bg-surface p-3 text-[10.5px] leading-relaxed text-faint">
-        Esta ficha es un resumen original y educativo. No reproduce texto del libro
-        ni sustituye su lectura. Los derechos pertenecen a sus autores y editoriales.
+        {t("disclaimer")}
       </p>
     </article>
   );

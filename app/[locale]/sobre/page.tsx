@@ -1,13 +1,51 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LegalPage } from "@/components/legal-page";
+import { SobreEn } from "@/components/legal/en/SobreEn";
+import { localizedAlternates } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Sobre Candlevic",
-  description:
-    "Qué es Candlevic, cómo se crea el contenido y por qué es gratuito, independiente y educativo.",
-};
+type Params = { locale: string };
 
-export default function SobrePage() {
+const meta = {
+  es: {
+    title: "Sobre Candlevic",
+    description:
+      "Qué es Candlevic, cómo se crea el contenido y por qué es gratuito, independiente y educativo.",
+  },
+  en: {
+    title: "About Candlevic",
+    description:
+      "What Candlevic is, how content is created and why it is free, independent and educational.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return {
+    ...meta[locale],
+    alternates: localizedAlternates(locale, "/sobre"),
+  };
+}
+
+export default async function SobrePage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+
+  if (locale === "en") return <SobreEn />;
+
   return (
     <LegalPage title="Sobre Candlevic" updated="12 de noviembre de 2026">
       <p>

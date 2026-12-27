@@ -1,0 +1,72 @@
+---
+title: "FTX: when the exchange wasn't your friend"
+kind: "caso"
+date: "2022-11-11"
+minutes: 5
+level: "intermedio"
+summary: "One of the world's largest exchanges collapsed in days. The lesson isn't about crypto: it's about custody and counterparty risk."
+tags: ["case study", "crypto", "custody", "risk"]
+related: ["wallets-custodia", "estafas-seguridad", "expectativas-realistas"]
+---
+
+FTX was the second-largest crypto exchange by volume. In November 2022 it went bankrupt in less than a week. Thousands of users discovered that the money they thought they had wasn't where they thought it was.
+
+## What happened
+
+- A report questioned the solvency of Alameda, the trading firm linked to FTX.
+- It emerged that customer funds had been used to cover losses and operations for the group.
+- Withdrawals were frozen.
+- The company filed for bankruptcy and its founder was convicted of fraud.
+
+<DatasetChart
+  dataset="btc-bear-2022"
+  from={300}
+  to={426}
+  height={240}
+  showVolume
+  markers={[{ index: 372, text: "FTX", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" }]}
+  caption="BTC during the FTX collapse. Contagion dragged down the whole market, not just the exchange's customers."
+/>
+
+## The lesson
+
+When you leave funds on an exchange, they aren't yours: they're a promise from the exchange. If the exchange goes bankrupt, gets hacked or blocks withdrawals, your balance can still appear on screen while the money is already gone.
+
+<Callout type="warning" title="Not your keys, not your coins">
+Self-custody doesn't eliminate risk (you can lose the seed), but it eliminates counterparty risk. They are different risks, not the same one.
+</Callout>
+
+## Warning signs that were already there
+
+1. **High yields on deposits.** If you can't explain where the return comes from, you don't understand it.
+2. **Its own token used as collateral.** Its value depended on trust in the platform itself.
+3. **Opacity.** Little verifiable information about reserves and accounting.
+4. **Concentration.** Many users kept almost all their capital on a single exchange.
+
+<Scenario
+  situation="An exchange offers you 8% a year for depositing your BTC and leaving it there. What do you do?"
+  options={[
+    { label: "Deposit everything: the yield is attractive", feedback: "The yield is compensation for taking on a risk you can't see. If you can't explain where it comes from, you don't understand it.", quality: "bad" },
+    { label: "Don't deposit everything and understand the risk first", feedback: "Correct. Diversifying custody and understanding the mechanism is the minimum before taking on counterparty risk.", quality: "good" },
+    { label: "Deposit only a small part and forget about it", feedback: "Smaller size helps, but it's still counterparty risk. You should know what backs that yield.", quality: "neutral" },
+  ]}
+/>
+
+<Quiz
+  slug="caso-ftx"
+  question="What is the main lesson of FTX?"
+  options={[
+    "That crypto always falls",
+    "That on an exchange your funds depend on the platform's solvency and honesty",
+    "That you should buy the bottom",
+    "That exchanges are banned",
+  ]}
+  correct={1}
+  wrong={[
+    "The case doesn't show that crypto always falls; it shows a custody risk.",
+    "",
+    "Buying the bottom doesn't stop the exchange from going bankrupt.",
+    "Exchanges aren't banned; the risk is counterparty and regulatory.",
+  ]}
+  explanation="FTX wasn't a technology failure: it was a failure of custody and trust. If you don't control the keys, you depend on the platform's solvency and honesty."
+/>

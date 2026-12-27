@@ -1,0 +1,96 @@
+---
+title: "Trends: highs and lows that speak"
+module: "m4"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "A trend is not a pretty line: it is a sequence of highs and lows. Learn to read it without indicators."
+objectives:
+  - "Define uptrends, downtrends and sideways markets through price structure"
+  - "Identify relevant highs and lows"
+  - "Avoid the mistake of trading against the dominant trend"
+dataset: "btc-1d"
+related: ["soporte-resistencia", "medias-moviles"]
+tags: ["trend", "structure"]
+---
+
+Before adding moving averages, RSI or MACD, there is one question you must answer: **is price going up, going down or stuck in a range?** The answer lies in structure, not in indicators.
+
+## The structure rule
+
+- **Uptrend:** higher highs and higher lows.
+- **Downtrend:** lower highs and lower lows.
+- **Range or sideways:** highs and lows with no clear direction, inside a zone.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={560}
+  to={700}
+  height={260}
+  overlays={[{ type: "sma", period: 50 }]}
+  markers={[
+    { index: 580, text: "low", color: "#2fd47c", position: "belowBar", shape: "arrowUp" },
+    { index: 650, text: "high", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" },
+  ]}
+  caption="Daily BTC. From the July low to the September high, the structure was bullish."
+/>
+
+On the chart, price made a low in July, rose, corrected without losing that low and then rose again into September. That sequence is an uptrend. The 50-period moving average comes along for the ride, but it is not what defines the trend: structure does.
+
+<KeyIdea>
+When lows stop making higher lows, the uptrend is in doubt. Price does not need to fall 30%: it only needs to break the last relevant low.
+</KeyIdea>
+
+## Trends and timeframes
+
+A trend on the 4-hour chart can be a correction within a daily uptrend. This is called the **primary trend** versus the **minor trend**.
+
+There is no contradiction: it is context. If you trade on the 4-hour chart, the daily trend tells you whether you are going with or against the wind.
+
+<Callout type="info" title="Practical rule">
+Define your analysis timeframe and your execution timeframe. A good combination to start with: analysis on the daily chart, execution on the 4-hour chart.
+</Callout>
+
+## The mistake of trading against the trend
+
+Buying in a downtrend because "it has already fallen a lot" is one of the fastest ways to lose money. Price can keep falling much further than seems reasonable.
+
+It does not mean you cannot trade against it: it means that, if you do, the stop and the size should be more conservative.
+
+## How to practise
+
+<StepList
+  steps={[
+    { title: "Mark the last 3 highs and lows", body: "Use a high timeframe. Note whether they are rising or falling." },
+    { title: "Define the trend in one sentence", body: "Bullish, bearish or sideways. No nuances." },
+    { title: "Find the last invalidation point", body: "The level that, if broken, changes your reading." },
+    { title: "Wait for price to reach a zone", body: "Do not chase price: wait for it to return to a level that makes sense." },
+  ]}
+/>
+
+<Quiz
+  slug="tendencia"
+  question="Price makes highs of 100, 105 and 103, and lows of 90, 95 and 94. What structure is this?"
+  options={[
+    "A clear uptrend",
+    "A downtrend",
+    "A range with rising highs and lows but a lower last high",
+    "It cannot be known",
+  ]}
+  correct={2}
+  wrong={[
+    "The lows are rising, but the last high is lower: this is not a clean uptrend.",
+    "The lows are not falling; this is not a downtrend.",
+    "",
+    "The structure gives enough information to describe it.",
+  ]}
+  explanation="The lows rise (90, 95, 94) but the last high (103) is lower than the previous one (105). It is a sign of lost momentum, not a clean uptrend."
+/>
+
+<Callout type="tip" title="Next step">
+Open the lab, choose BTC on the daily chart and mark three highs and three lows. Then switch to the 4-hour chart and repeat. Does the reading match?
+</Callout>
+
+<Callout type="tip" title="Related strategies">
+Take this idea further with [moving average crossover](/aprender/estrategias/cruce-de-medias) or [pullback to the moving average](/aprender/estrategias/pullback-media).
+</Callout>

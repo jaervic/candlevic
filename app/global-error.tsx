@@ -1,5 +1,9 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+
 export default function GlobalError({
   error,
   reset,
@@ -7,8 +11,27 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const english = useSyncExternalStore(
+    subscribe,
+    () => window.location.pathname === "/en" ||
+      window.location.pathname.startsWith("/en/"),
+    () => false,
+  );
+  const copy = english
+    ? {
+        heading: "Something broke here",
+        body: "The app could not load. Your progress is still saved on this device.",
+        reference: "Reference",
+        retry: "Retry",
+      }
+    : {
+        heading: "Algo se rompió por aquí",
+        body: "La aplicación no pudo cargarse. Tu progreso sigue guardado en este dispositivo.",
+        reference: "Referencia",
+        retry: "Reintentar",
+      };
   return (
-    <html lang="es">
+    <html lang={english ? "en" : "es"}>
       <body
         style={{
           margin: 0,
@@ -36,7 +59,7 @@ export default function GlobalError({
             Candlevic
           </p>
           <h1 style={{ margin: "12px 0 0", fontSize: 24 }}>
-            Algo se rompió por aquí
+            {copy.heading}
           </h1>
           <p
             style={{
@@ -46,8 +69,7 @@ export default function GlobalError({
               color: "#9aa7b8",
             }}
           >
-            La aplicación no pudo cargarse. Tu progreso sigue guardado en este
-            dispositivo.
+            {copy.body}
           </p>
           {error.digest && (
             <p
@@ -58,7 +80,7 @@ export default function GlobalError({
                 fontFamily: "ui-monospace, monospace",
               }}
             >
-              Referencia: {error.digest}
+              {copy.reference}: {error.digest}
             </p>
           )}
           <button
@@ -76,7 +98,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Reintentar
+            {copy.retry}
           </button>
         </div>
       </body>

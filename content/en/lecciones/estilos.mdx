@@ -1,0 +1,90 @@
+---
+title: "What trading styles are there?"
+module: "m2"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "Scalping, day trading, swing, position and DCA. Each style demands a different amount of time, capital and mental energy."
+objectives:
+  - "Get to know the main styles and their horizon"
+  - "Understand the real cost in time and stress of each one"
+  - "Identify which style fits your situation"
+dataset: "btc-4h"
+related: ["costes", "stop-loss", "ratio-riesgo-beneficio"]
+tags: ["styles", "beginner"]
+---
+
+There is no such thing as "trading". There is a set of styles with very different rules, rhythms and risks. Picking the wrong one is one of the most common reasons people quit.
+
+## The map
+
+| Style | Horizon | Screen time | Stress | Capital |
+|---|---|---|---|---|
+| Scalping | Seconds–minutes | 3–6 h/day | Very high | High (low commissions) |
+| Day trading | Minutes–hours | 2–4 h/day | High | Medium |
+| Swing | Days–weeks | 30–60 min/day | Medium | Low |
+| Position | Months–years | 15 min/week | Low | Low |
+| DCA | Years | 5 min/month | Very low | Low |
+
+## Scalping
+
+Many very short trades to capture small moves. It depends on execution, the spread and speed. It is the most draining style and has the worst statistical base for beginners.
+
+**What you need:** very low commissions, fast execution, extreme concentration and iron discipline.
+
+## Day trading
+
+You open and close on the same day. You avoid overnight risk, but you expose yourself to intraday noise and the temptation to overtrade.
+
+**What you need:** a routine, a fixed timeframe and a daily trade limit.
+
+## Swing trading
+
+You look for moves that last several days. You analyse on the daily or 4-hour chart and can combine it with a job.
+
+**What you need:** patience, accepting gaps and checking the market once or twice a day. It is the most reasonable entry point for most people.
+
+<DatasetChart dataset="btc-4h" height={220} showVolume overlays={[{ type: "sma", period: 50 }]} caption="BTC on the 4-hour chart: the intraday noise that swing trading tries to filter out." />
+
+## Position and DCA
+
+You buy thinking in months or years. DCA (Dollar Cost Averaging) means contributing a fixed amount at regular intervals, without trying to guess the timing.
+
+**What you need:** to tolerate large drawdowns and not look at the price every day.
+
+<KeyIdea>
+The best style is not the one that makes the most in a backtest: it is the one you can execute consistently for years without wrecking your life or your account.
+</KeyIdea>
+
+## How to choose
+
+Answer honestly:
+
+1. How many real hours can I dedicate, not counting the phone in the bathroom?
+2. How do I react when I see red?
+3. How much capital can I afford to lose without changing my life?
+4. Do I want to make decisions many times a day or a few times a month?
+
+[Take the "What kind of trader are you?" test](/test) and we will give you a recommendation with a 30-day plan.
+
+<Callout type="warning" title="Beware social media bias">
+You will see more scalping screenshots than DCA screenshots because scalping makes exciting content. Real, sustainable returns are usually much more boring.
+</Callout>
+
+<Quiz
+  slug="estilos"
+  question="You work 9 hours, can only check the market at night and want to avoid intraday noise. Which style fits best?"
+  options={["Scalping", "Day trading", "Swing trading", "Market making"]}
+  correct={2}
+  wrong={[
+    "Scalping demands being concentrated in front of the screen for many hours.",
+    "Day trading requires following the session, not just the evening.",
+    "",
+    "Market making means providing liquidity, which is a different activity.",
+  ]}
+  explanation="Swing trading is analysed on the daily or 4h chart, requires little time and avoids the noise of lower timeframes. It is the most compatible with a job."
+/>
+
+<Callout type="tip" title="Next step">
+Don't change style every week. Pick one, give it 30 days of paper practice and check whether it fits you before risking money.
+</Callout>

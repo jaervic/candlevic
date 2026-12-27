@@ -1,34 +1,60 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { BOOKS } from "@/content/biblioteca";
+import { getBooks } from "@/content/biblioteca";
 import { Badge } from "@/components/ui/badge";
 import { LearnTabs } from "@/components/learn/learn-tabs";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
-export const metadata = {
-  alternates: { canonical: "/aprender/biblioteca" },
-  title: "Biblioteca",
-  description:
-    "Resúmenes originales de los libros clave del trading: Murphy, Nison, Elder, Douglas, Tharp y más.",
-};
+type Params = { locale: string };
 
-export default function BibliotecaPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Library" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: localizedAlternates(locale, "/aprender/biblioteca"),
+  };
+}
+
+export default async function BibliotecaPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Library" });
+  const tl = await getTranslations({ locale, namespace: "Levels" });
+  const books = getBooks(locale as Locale);
   return (
     <div className="space-y-6">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Aprender
+          {t("kicker")}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Biblioteca</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Diez libros que explican el trading desde ángulos distintos. Fichas
-          originales, con lo que aportan y lo que conviene cuestionar.
+          {t("description")}
         </p>
       </header>
 
       <LearnTabs active="/aprender/biblioteca" />
 
       <div className="grid gap-2.5 sm:grid-cols-2">
-        {BOOKS.map((book) => (
+        {books.map((book) => (
           <Link
             key={book.slug}
             href={`/aprender/biblioteca/${book.slug}`}
@@ -45,7 +71,7 @@ export default function BibliotecaPage() {
               >
                 <BookOpen className="h-4 w-4" />
               </span>
-              <Badge tone="outline">{book.level}</Badge>
+              <Badge tone="outline">{tl(book.level)}</Badge>
             </div>
             <p className="mt-3 text-[13.5px] font-semibold leading-snug">
               {book.title}
@@ -57,7 +83,7 @@ export default function BibliotecaPage() {
               {book.idea}
             </p>
             <span className="mt-2 inline-flex items-center gap-1 text-[12px] text-accent">
-              Ver ficha <ArrowRight className="h-3 w-3" />
+              {t("viewCard")} <ArrowRight className="h-3 w-3" />
             </span>
           </Link>
         ))}

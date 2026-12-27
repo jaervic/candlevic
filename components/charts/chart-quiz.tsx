@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, RotateCcw, X } from "lucide-react";
 import { DatasetChart } from "./dataset-chart";
 import type { DatasetId } from "@/lib/datasets";
@@ -29,6 +30,7 @@ export function ChartQuiz({
   height = 240,
   showVolume = true,
 }: ChartQuizProps) {
+  const t = useTranslations("Tools");
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(false);
   const [attempts, setAttempts] = useState(0);
@@ -67,7 +69,7 @@ export function ChartQuiz({
         height={height}
         showVolume={showVolume}
         onPick={handlePick}
-        caption={correct ? "Correcto" : "Toca la vela que responde la pregunta"}
+        caption={correct ? t("quizCorrect") : t("quizPick")}
         markers={
           picked != null
             ? [
@@ -98,7 +100,7 @@ export function ChartQuiz({
           )}
           <div>
             <p className="font-medium">
-              {correct ? "¡Correcto!" : "Todavía no. Fíjate en la mecha y el cierre."}
+              {correct ? t("quizCorrect") : t("quizWrong")}
             </p>
             {correct && (
               <p className="mt-1 text-fg/85">{explanation}</p>
@@ -113,7 +115,7 @@ export function ChartQuiz({
           className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-faint transition-colors hover:text-muted"
         >
           <RotateCcw className="h-3 w-3" />
-          Intentar de nuevo
+          {t("quizRetry")}
         </button>
       )}
     </div>

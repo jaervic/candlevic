@@ -1,0 +1,74 @@
+---
+title: "The journal that actually works"
+module: "m7"
+order: 3
+minutes: 4
+level: "principiante"
+summary: "A journal is not a record of results: it is a mirror of your decisions. It helps you repeat what works and spot what costs you money."
+objectives:
+  - "Know what to record before, during and after a trade"
+  - "Separate outcome from quality of execution"
+  - "Spot behavioural patterns using your own data"
+dataset: "spy-1d"
+related: ["plan-de-trading", "proceso-vs-resultado", "rutina-diario-emocional"]
+tags: ["strategy", "journal", "process"]
+---
+
+The market does not tell you whether your decision was good; it only tells you what happened. The journal is what lets you reconstruct the decision and learn from it.
+
+## What to record
+
+| Field | Why it matters |
+|---|---|
+| Date and asset | Context and traceability |
+| Setup | Which rule in your plan was triggered? |
+| Entry, stop and target | The actual plan, not the memory |
+| Size and risk in R | Makes trades comparable to each other |
+| Result in R | +2R, −1R, +0.3R |
+| Emotion before and after | FOMO, doubt, calm, euphoria |
+| Chart screenshot | Memory is deceptive |
+| What you would do differently | The concrete lesson |
+
+<Callout type="info" title="The field almost nobody fills in">
+Emotion. Not to judge yourself, but to find patterns: do you trade worse after a loss? Do you increase size when you are winning? Without that data, the journal is bookkeeping, not learning.
+</Callout>
+
+## Result in R, not in euros
+
+If you risk 1 % on a trade and gain 2 %, the result is **+2R**. If you risk 5 % and gain 2 %, it is **+0.4R**. Euros hide the risk; R makes it comparable.
+
+<KeyIdea>
+A useful journal answers: did I follow the plan? What emotion was present? What would I do the same way and what would I change? P&L is the last question, not the first.
+</KeyIdea>
+
+<Scenario
+  situation="You win a trade you entered without a stop because 'this time it looked obvious'. What do you write in your journal?"
+  options={[
+    { label: "Only the profit: the trade went well", feedback: "The outcome was good, but the process was dangerous. If you repeat that decision, sooner or later it will not go well.", quality: "bad" },
+    { label: "That I won without a stop and I must not repeat it", feedback: "Correct. The journal should record the deviation from the plan even though the outcome was positive.", quality: "good" },
+    { label: "That a stop is unnecessary if you have conviction", feedback: "Conviction does not cap your loss. The stop is what protects you when you are wrong.", quality: "bad" },
+  ]}
+/>
+
+<Quiz
+  slug="diario-de-trading"
+  question="What should your journal evaluate first?"
+  options={[
+    "Only the result in euros",
+    "The process: whether you followed your entry, stop, size and plan",
+    "The number of trades",
+    "The win rate",
+  ]}
+  correct={1}
+  wrong={[
+    "An individual outcome can be luck; the journal is for evaluating decisions.",
+    "",
+    "Trading more is not better; the journal measures quality, not quantity.",
+    "Win rate without R:R and position size tells an incomplete story.",
+  ]}
+  explanation="Process first, outcome second. A good process with a loss is still a good process; a bad process with a profit is still a risk."
+/>
+
+<Callout type="tip" title="Minimum template">
+If you do not want to overcomplicate things, use five columns: date, setup, risk in R, result in R and emotion. That is enough to start spotting patterns.
+</Callout>

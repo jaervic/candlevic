@@ -1,3 +1,10 @@
+import type { Locale } from "@/i18n/routing";
+import {
+  STRATEGIES_EN,
+  STRATEGY_FAMILIES_EN,
+  STRATEGY_DIFFICULTIES_EN,
+} from "./en/estrategias";
+
 import type { DatasetId } from "@/lib/datasets";
 import type { StrategyId } from "@/lib/backtest";
 
@@ -707,6 +714,18 @@ export const STRATEGIES: Strategy[] = [
   },
 ];
 
-export function getStrategy(slug: string) {
-  return STRATEGIES.find((strategy) => strategy.slug === slug);
+export function getStrategies(locale: Locale = "es") {
+  return locale === "en" ? STRATEGIES_EN : STRATEGIES;
+}
+
+export function getStrategyFamilies(locale: Locale = "es") {
+  return locale === "en" ? STRATEGY_FAMILIES_EN : STRATEGY_FAMILIES;
+}
+
+export function getStrategyDifficulties(locale: Locale = "es") {
+  return locale === "en" ? STRATEGY_DIFFICULTIES_EN : STRATEGY_DIFFICULTIES;
+}
+
+export function getStrategy(slug: string, locale: Locale = "es") {
+  return getStrategies(locale).find((strategy) => strategy.slug === slug);
 }

@@ -1,0 +1,94 @@
+---
+title: "What backtesting is and how to do it"
+module: "m7"
+order: 2
+minutes: 6
+level: "intermedio"
+summary: "A backtest is a simulation on past data to check whether an idea survives costs and chance. It does not predict the future: it measures the evidence you have today."
+objectives:
+  - "Understand what a backtest is and what it is not"
+  - "Design a backtest step by step without fooling yourself"
+  - "Read the metrics that matter: expectancy, drawdown and sample size"
+dataset: "btc-1d"
+related: ["plan-de-trading", "medias-moviles", "ratio-riesgo-beneficio"]
+tags: ["strategy", "backtesting", "evidence"]
+---
+
+A **backtest** is a simulation on past data. Done well, it answers one question: **did this rule have a real edge after costs?**. Done badly, it only confirms what you already wanted to believe.
+
+It is not meant to prove you are right. It is meant to discover whether your idea survives the past, commissions and chance.
+
+<DatasetChart dataset="btc-1d" from={500} to={700} height={240} overlays={[{ type: "sma", period: 20, color: "#f0b429" }, { type: "sma", period: 50, color: "#5aa9ff" }]} caption="A moving average crossover looks simple. The backtest must tell you how many false signals it generates and what they cost." />
+
+## How to do it, step by step
+
+<StepList
+  steps={[
+    { title: "Write the hypothesis", body: "One concrete sentence: 'in an uptrend, a pullback to the 50-period moving average on volume offers a 1:2 R:R.'" },
+    { title: "Define the exact rules", body: "Entry, stop, target, size and filters. If there is ambiguity, the backtest is not reproducible." },
+    { title: "Choose data and costs", body: "A representative sample, commission per side, spread and realistic slippage." },
+    { title: "Split training and validation", body: "Tune on one period and check on another you have not looked at. If it only works on the first, it is overfitting." },
+    { title: "Measure and repeat", body: "Expectancy in R, drawdown, number of trades and sensitivity to parameters. Document the process." },
+  ]}
+/>
+
+## An example with numbers
+
+Imagine a system with 1 % risk per trade and a 1:2 R:R. Over 100 trades, it wins 40 and loses 60:
+
+- 40 wins × 2R = **+80R**
+- 60 losses × 1R = **−60R**
+- Gross result = **+20R**
+
+With 1 % risk, that equals +20 % before costs. If costs add up to 5R, 15R remain. The backtest is there to estimate that expectancy, not to promise it.
+
+## The metrics that matter
+
+| Metric | What it tells you |
+|---|---|
+| **Expectancy in R** | What you gain or lose on average per trade |
+| **Maximum drawdown** | The pain you would have had to endure |
+| **Win rate** | The percentage of winning trades; only meaningful alongside R:R |
+| **Number of trades** | Whether the sample is large enough to trust |
+| **Sensitivity** | Whether the result falls apart when you change one parameter |
+
+<KeyIdea>
+A backtest does not tell you whether you will win. It tells you whether your idea had a measurable edge and how much pain you would have had to endure to capture it.
+</KeyIdea>
+
+## The four classic deceptions
+
+**Overfitting.** You test 200 combinations until one shines in the past. That is not a strategy: it is a specific coincidence in a specific period.
+
+**Look-ahead bias.** You use the candle's close to decide the entry on that same candle. In reality, you did not know that data when you made the decision.
+
+**Survivorship.** You only test assets that exist and won today. The ones that went bankrupt disappear from the sample.
+
+**Forgotten costs.** Commissions, spread and slippage. In active strategies they can turn a positive backtest into a real loss.
+
+<Quiz
+  slug="backtesting"
+  question="What is overfitting in a backtest?"
+  options={[
+    "Testing many variants until one wins in the past",
+    "Defining rules, testing them with costs and validating them out of sample",
+    "Using only the data that confirms the idea",
+    "Ignoring commissions because they are small",
+  ]}
+  correct={0}
+  wrong={[
+    "",
+    "That is precisely the opposite: a disciplined process.",
+    "That is confirmation bias; the backtest should include what contradicts the idea.",
+    "In active strategies, commissions can be the difference between winning and losing.",
+  ]}
+  explanation="Overfitting is adapting the strategy to the past until it looks perfect. Out-of-sample validation is what separates an idea from a coincidence."
+/>
+
+<Callout type="tip" title="Try it in the lab">
+In [Hands-on backtesting](/lab/backtest) you can compare buy and hold, moving average crossover and DCA on real data, with and without costs. Change the asset and watch how return and drawdown change.
+</Callout>
+
+<Callout type="warning" title="A backtest is not a promise">
+A strategy can have a real edge and still lose for months. A backtest estimates probabilities; it does not guarantee the next outcome.
+</Callout>

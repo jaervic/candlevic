@@ -1,0 +1,93 @@
+---
+title: "Risk/reward ratio: why you can win by losing 6 out of 10"
+module: "m6"
+order: 2
+minutes: 5
+level: "principiante"
+summary: "Win rate is not everything. With a good risk/reward ratio, a strategy with a win rate below 50% can be profitable."
+objectives:
+  - "Calculate the risk/reward ratio"
+  - "Understand the relationship between win rate, R:R and mathematical expectancy"
+  - "Stop chasing a 90% win rate"
+dataset: "btc-1d"
+related: ["stop-loss", "expectativas-realistas"]
+tags: ["risk", "expectancy", "r"]
+---
+
+The risk/reward ratio (R:R) compares what you risk with what you expect to gain. If you risk 100 to gain 200, your R:R is 1:2.
+
+## The table that changes everything
+
+To avoid losing money, the required win rate depends on the R:R:
+
+| R:R | Minimum win rate |
+|---|---|
+| 1:1 | 50% |
+| 1:1.5 | 40% |
+| 1:2 | 33.3% |
+| 1:3 | 25% |
+| 1:4 | 20% |
+
+With an R:R of 1:3, you can lose 7 out of every 10 trades and still make money. That does not mean it is easy: it means the win rate is not the main metric.
+
+<KeyIdea>
+A strategy with a 40% win rate and 1:2 R:R makes more money than one with a 60% win rate and 1:0.5 R:R. The outcome depends on the combination, not on a single number.
+</KeyIdea>
+
+## Mathematical expectancy
+
+```
+Expectancy = (Win rate × Average gain) − (Loss rate × Average loss)
+```
+
+Example with a 40% win rate, an average gain of 2R and a loss of 1R:
+
+- 0.40 × 2 = 0.80
+- 0.60 × 1 = 0.60
+- Expectancy = **+0.20R per trade**
+
+In the long run, each trade is worth 0.20 times what you risk. With 100 trades and 1% risk, the expected result is +20R.
+
+<RiskCalculator />
+
+## Why a 90% win rate can ruin you
+
+Imagine a strategy that wins 90% of the time but gains 0.1R per trade and loses 5R when it fails:
+
+- 0.90 × 0.1 = 0.09
+- 0.10 × 5 = 0.50
+- Expectancy = **−0.41R**
+
+You win almost every time, but when you lose, you lose a lot. It is the trap of picking up pennies in front of a bulldozer.
+
+<Callout type="warning" title="Do not chase the win rate">
+The market does not pay you for being right. It pays you for managing the asymmetry between what you gain and what you lose.
+</Callout>
+
+## How to practise it
+
+<StepList
+  steps={[
+    { title: "Define the stop before the target", body: "If the target does not offer at least 1:1.5, the trade is probably not worth taking." },
+    { title: "Record in R", body: "Log every trade as +2R, −1R, +0.5R. That way you compare strategies without size getting in the way." },
+    { title: "Calculate your expectancy", body: "With 30–50 trades you already have a minimum sample to see whether the system makes sense." },
+  ]}
+/>
+
+<Quiz
+  slug="ratio-riesgo-beneficio"
+  question="With an R:R of 1:2, what minimum win rate do you need to avoid losing money (before costs)?"
+  options={["50%", "40%", "33.3%", "25%"]}
+  correct={2}
+  wrong={[
+    "With 1:1 you would need 50%, not with 1:2.",
+    "40% is the break-even point with 1:1.5.",
+    "",
+    "25% is the break-even point with 1:3.",
+  ]}
+  explanation="You lose 1R 66.7% of the time and gain 2R 33.3% of the time: 0.333 × 2 − 0.667 × 1 = 0. That is the break-even point before commissions."
+/>
+
+<Callout type="tip" title="Exercise">
+Open your journal (or a spreadsheet) and log your last 10 trades in R. If you cannot, that is the first problem to solve.
+</Callout>

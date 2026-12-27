@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,12 +18,13 @@ export function Scenario({
   situation: string;
   options: ScenarioOption[];
 }) {
+  const t = useTranslations("Tools");
   const [picked, setPicked] = useState<number | null>(null);
 
   return (
     <div className="my-6 rounded-2xl border border-line bg-surface p-4">
       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-        Escenario
+        {t("scenario")}
       </p>
       <p className="mt-1.5 text-[14px] font-medium leading-snug text-fg">
         {situation}
@@ -77,7 +79,7 @@ export function Scenario({
           className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-faint transition-colors hover:text-muted"
         >
           <RotateCcw className="h-3 w-3" />
-          Repetir el escenario
+          {t("repeatScenario")}
         </button>
       )}
     </div>

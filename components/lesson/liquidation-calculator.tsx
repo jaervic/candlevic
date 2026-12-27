@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AlertTriangle } from "lucide-react";
-import { formatNumber } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { formatNumber as rawFormatNumber } from "@/lib/utils";
 
 function num(value: string) {
   const n = Number(value.replace(",", "."));
@@ -10,6 +11,10 @@ function num(value: string) {
 }
 
 export function LiquidationCalculator() {
+  const t = useTranslations("Tools");
+  const locale = useLocale();
+  const formatNumber = (value: number, digits = 2) =>
+    rawFormatNumber(value, digits, locale);
   const [capital, setCapital] = useState("1000");
   const [leverage, setLeverage] = useState("10");
   const [entry, setEntry] = useState("75000");
@@ -44,41 +49,40 @@ export function LiquidationCalculator() {
     <div className="my-6 rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-center gap-2">
         <AlertTriangle className="h-4 w-4 text-down" />
-        <p className="text-sm font-semibold">Calculadora de liquidación</p>
+        <p className="text-sm font-semibold">{t("liqTitle")}</p>
       </div>
       <p className="mt-1 text-[12px] leading-relaxed text-muted">
-        Margen aislado, sin comisiones ni funding. Sirve para entender la
-        distancia, no para operar con apalancamiento.
+        {t("liqDesc")}
       </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Field label="Capital" value={capital} set={setCapital} suffix="$" />
-        <Field label="Apalancamiento" value={leverage} set={setLeverage} suffix="x" />
-        <Field label="Entrada" value={entry} set={setEntry} suffix="$" />
+        <Field label={t("capital")} value={capital} set={setCapital} suffix="$" />
+        <Field label={t("leverage")} value={leverage} set={setLeverage} suffix="x" />
+        <Field label={t("entry")} value={entry} set={setEntry} suffix="$" />
         <Field
-          label="Margen de mantenimiento"
+          label={t("maintenance")}
           value={mmr}
           set={setMmr}
           suffix="%"
         />
         <label className="block">
           <span className="mb-1 block text-[10px] uppercase tracking-wider text-faint">
-            Dirección
+            {t("direction")}
           </span>
           <select
             value={side}
             onChange={(event) => setSide(event.target.value as "long" | "short")}
             className="h-9 w-full rounded-lg border border-line bg-surface-2 px-2 text-[12px] text-fg outline-none focus:border-accent/40"
           >
-            <option value="long">Largo</option>
-            <option value="short">Corto</option>
+            <option value="long">{t("long")}</option>
+            <option value="short">{t("short")}</option>
           </select>
         </label>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Result
-          label="Precio de liquidación"
+          label={t("liqPrice")}
           value={
             result.valid
               ? `$${formatNumber(result.liquidation, 2)}`
@@ -87,7 +91,7 @@ export function LiquidationCalculator() {
           tone="down"
         />
         <Result
-          label="Distancia"
+          label={t("distance")}
           value={
             result.valid
               ? `${formatNumber(result.distance, 2)}%`
@@ -96,19 +100,19 @@ export function LiquidationCalculator() {
           tone={Math.abs(result.distance) < 10 ? "down" : "default"}
         />
         <Result
-          label="Valor de la posición"
+          label={t("positionValueLabel")}
           value={`$${formatNumber(result.positionValue, 2)}`}
         />
-        <Result label="Unidades" value={formatNumber(result.units, 4)} />
+        <Result label={t("units")} value={formatNumber(result.units, 4)} />
       </div>
 
       <p className="mt-3 text-[12px] leading-relaxed text-faint">
         {result.valid
-          ? `Con ${formatNumber(result.leverage, 0)}x, un movimiento del ${formatNumber(
-              Math.abs(result.distance),
-              2,
-            )}% en contra te liquida. En un mercado 24/7, eso puede ocurrir mientras duermes.`
-          : "Introduce valores válidos."}
+          ? t("liqWarning", {
+              leverage: formatNumber(result.leverage, 0),
+              distance: formatNumber(Math.abs(result.distance), 2),
+            })
+          : t("invalid")}
       </p>
     </div>
   );

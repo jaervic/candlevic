@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLocale } from "next-intl";
 import {
   CandlestickSeries,
   ColorType,
@@ -103,6 +104,11 @@ export function PriceChart({
     onPickRef.current = onPick;
   }, [onPick]);
 
+  const locale = useLocale();
+  const legendLabels =
+    locale === "en"
+      ? { close: "C", open: "O", high: "H", low: "L" }
+      : { close: "C", open: "A", high: "M", low: "m" };
   const resolvedTheme = useResolvedTheme();
   const palette = CHART_PALETTES[resolvedTheme];
   const colorBlind = usePreferences((state) => state.colorBlind);
@@ -130,6 +136,9 @@ export function PriceChart({
       grid: {
         vertLines: { color: palette.grid },
         horzLines: { color: palette.grid },
+      },
+      localization: {
+        locale: locale === "en" ? "en-US" : "es-ES",
       },
       rightPriceScale: {
         borderVisible: false,
@@ -333,10 +342,10 @@ export function PriceChart({
       legend.textContent = [
         symbol ?? "",
         interval,
-        `C ${formatPrice(data.close)}`,
-        `A ${formatPrice(data.open)}`,
-        `M ${formatPrice(data.high)}`,
-        `m ${formatPrice(data.low)}`,
+        `${legendLabels.close} ${formatPrice(data.close, locale)}`,
+        `${legendLabels.open} ${formatPrice(data.open, locale)}`,
+        `${legendLabels.high} ${formatPrice(data.high, locale)}`,
+        `${legendLabels.low} ${formatPrice(data.low, locale)}`,
       ]
         .filter(Boolean)
         .join("  ");
@@ -465,7 +474,7 @@ export function PriceChart({
       legendRef.current.textContent = [
         symbol ?? "",
         interval,
-        `C ${formatPrice(lastCandle.close)}`,
+        `${legendLabels.close} ${formatPrice(lastCandle.close, locale)}`,
       ]
         .filter(Boolean)
         .join("   ");
@@ -480,6 +489,7 @@ export function PriceChart({
     showBollinger,
     showMacd,
     resolvedTheme,
+    locale,
   ]);
 
   // Marcadores.

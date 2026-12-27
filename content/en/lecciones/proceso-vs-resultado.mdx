@@ -1,0 +1,58 @@
+---
+title: "Process vs. result"
+module: "m8"
+order: 6
+minutes: 4
+level: "principiante"
+summary: "A good decision can lose and a bad one can win. If you judge by the result, you learn the wrong habit."
+objectives:
+  - "Separate decision quality from outcome"
+  - "Avoid reinforcing bad habits because of a lucky win"
+  - "Evaluate your trading with process metrics"
+dataset: "btc-1d"
+related: ["psicologia-probabilidades", "diario-de-trading", "errores-comunes"]
+tags: ["psychology", "process", "outcome"]
+---
+
+The market hands out results with noise. If every win feels like validation and every loss like failure, you are training your brain with the wrong signal.
+
+## The decision matrix
+
+| | Good result | Bad result |
+|---|---|---|
+| **Good process** | Repeat | Repeat: it was variance |
+| **Bad process** | Fix it: it was luck | Fix it: it was only a matter of time |
+
+The column that does the most damage is the top right: **winning with a bad process**. It reinforces the habit that will one day cost you the account.
+
+<Scenario
+  situation="You win a trade you entered without a stop and with double the size. What conclusion do you draw?"
+  options={[
+    { label: "Large size works; I will do it again", feedback: "A win does not validate a dangerous process. The next time it fails, the loss will be twice as large.", quality: "bad" },
+    { label: "I got lucky; the process was bad and I should not repeat it", feedback: "Correct. The outcome was good, the decision was not. The journal should record the deviation.", quality: "good" },
+    { label: "It depends on whether the market keeps rising", feedback: "Your process cannot depend on what the market does next. It must be correct before you enter.", quality: "neutral" },
+  ]}
+/>
+
+<Quiz
+  slug="proceso-vs-resultado"
+  question="What validates a trading decision?"
+  options={[
+    "The result: if I won, the decision was good",
+    "The process: whether I followed the plan and managed risk",
+    "Other people's opinions",
+    "The number of indicators used",
+  ]}
+  correct={1}
+  wrong={[
+    "A bad process can win by luck; that reinforces the dangerous habit.",
+    "",
+    "Other people's opinions do not know your plan or your risk.",
+    "More indicators do not make a decision better.",
+  ]}
+  explanation="Quality is measured by the process: defined risk, followed plan and repeatable decisions. An individual result is too noisy to validate anything."
+/>
+
+<KeyIdea>
+Ask yourself: "Would I make this decision again with the same information?". If the answer is yes, the result does not change its quality.
+</KeyIdea>

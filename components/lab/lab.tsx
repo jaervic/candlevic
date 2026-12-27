@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   CircleDot,
   Eraser,
@@ -16,7 +16,7 @@ import { PriceChart, type Overlay } from "@/components/charts/price-chart";
 import { Button } from "@/components/ui/button";
 import { DATASETS, DATASET_IDS, loadDataset, type Dataset, type DatasetId } from "@/lib/datasets";
 import { toCandles, type Candle } from "@/lib/indicators";
-import { formatPercent, formatPrice, cn } from "@/lib/utils";
+import { formatPercent as rawFormatPercent, formatPrice as rawFormatPrice, cn } from "@/lib/utils";
 import { ChartDataTable } from "@/components/charts/chart-data-table";
 
 const INDICATORS = [
@@ -33,6 +33,10 @@ type IndicatorId = (typeof INDICATORS)[number]["id"];
 
 export function Lab() {
   const t = useTranslations("Lab");
+  const locale = useLocale() as "es" | "en";
+  const formatPrice = (value: number) => rawFormatPrice(value, locale);
+  const formatPercent = (value: number, digits = 2) =>
+    rawFormatPercent(value, digits, locale);
   const [datasetId, setDatasetId] = useState<DatasetId>("btc-1d");
   const [data, setData] = useState<Dataset | null>(null);
   const [liveCandles, setLiveCandles] = useState<Candle[] | null>(null);

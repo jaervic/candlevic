@@ -1,0 +1,68 @@
+import type { MarketEvent } from "../eventos";
+
+export const MARKET_EVENTS_EN: MarketEvent[] = [
+  {
+    name: "FOMC meeting (Fed)",
+    cadence: "8 times a year",
+    what: "The Federal Reserve committee decides US interest rates and publishes its projections.",
+    why: "Rates move the cost of money. Hikes tend to pressure risk assets lower; cuts, the opposite. The reaction depends on what the market had already priced in.",
+    link: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    impact: "alto",
+  },
+  {
+    name: "CPI / Consumer Price Index (US inflation)",
+    cadence: "Monthly",
+    what: "Consumer price inflation data. Released mid-morning (Eastern Time).",
+    why: "If inflation surprises to the upside, the market usually anticipates higher rates for longer. It is one of the data points with the most immediate volatility in crypto and stocks.",
+    link: "https://www.bls.gov/cpi/",
+    impact: "alto",
+  },
+  {
+    name: "Non-farm payrolls (NFP)",
+    cadence: "First Friday of each month",
+    what: "US employment created outside the agricultural sector, along with the unemployment rate and wages.",
+    why: "A strong labour market can keep inflation high and delay rate cuts. It produces sharp moves within minutes.",
+    link: "https://www.bls.gov/news.release/empsit.nr0.htm",
+    impact: "alto",
+  },
+  {
+    name: "Corporate earnings",
+    cadence: "Quarterly",
+    what: "Public companies report revenue and profits. The big tech names drag the index along.",
+    why: "They move individual stocks and, by contagion, the whole market. A gap after earnings can jump over your stop.",
+    link: "https://finance.yahoo.com/calendar/earnings",
+    impact: "medio",
+  },
+  {
+    name: "Bitcoin halving",
+    cadence: "Every ~4 years (next ~2028)",
+    what: "The issuance of new bitcoins is cut in half every 210,000 blocks.",
+    why: "It reduces new supply. The scarcity narrative influences the cycle, but the effect is neither immediate nor guaranteed.",
+    link: "https://www.bitcoinblockhalf.com/",
+    impact: "medio",
+  },
+  {
+    name: "Token unlocks",
+    cadence: "Varies by project",
+    what: "Release of previously locked tokens (investors, team, foundation).",
+    why: "It increases available supply. A large unlock can pressure price lower, especially in projects with little liquidity.",
+    link: "https://token.unlocks.app/",
+    impact: "medio",
+  },
+  {
+    name: "Options expiration",
+    cadence: "Third Friday of each month",
+    what: "Options and futures contracts on indices and stocks expire.",
+    why: "It can create artificial moves near the prices with the most open contracts. It does not change long-term value.",
+    link: "https://www.cboe.com/",
+    impact: "medio",
+  },
+  {
+    name: "Regulatory decisions and ETFs",
+    cadence: "Varies",
+    what: "Approvals, lawsuits or regulatory changes from the SEC, CFTC or other regulators.",
+    why: "They can open or close institutional access to an asset. The market usually anticipates them, so the reaction depends on the surprise.",
+    link: "https://www.sec.gov/news/pressreleases",
+    impact: "alto",
+  },
+];

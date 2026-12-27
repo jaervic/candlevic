@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Calculator } from "lucide-react";
-import { formatNumber } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { formatNumber as rawFormatNumber } from "@/lib/utils";
 
 function toNumber(value: string) {
   const n = Number(value.replace(",", "."));
@@ -10,6 +11,10 @@ function toNumber(value: string) {
 }
 
 export function RiskCalculator() {
+  const t = useTranslations("Tools");
+  const locale = useLocale();
+  const formatNumber = (value: number, digits = 2) =>
+    rawFormatNumber(value, digits, locale);
   const [capital, setCapital] = useState("1000");
   const [risk, setRisk] = useState("1");
   const [entry, setEntry] = useState("100");
@@ -46,18 +51,18 @@ export function RiskCalculator() {
   }, [capital, risk, entry, stop, target]);
 
   const fields = [
-    { label: "Capital", value: capital, set: setCapital, suffix: "$" },
-    { label: "Riesgo por operación", value: risk, set: setRisk, suffix: "%" },
-    { label: "Entrada", value: entry, set: setEntry, suffix: "$" },
-    { label: "Stop loss", value: stop, set: setStop, suffix: "$" },
-    { label: "Objetivo", value: target, set: setTarget, suffix: "$" },
+    { label: t("capital"), value: capital, set: setCapital, suffix: "$" },
+    { label: t("riskPerTrade"), value: risk, set: setRisk, suffix: "%" },
+    { label: t("entry"), value: entry, set: setEntry, suffix: "$" },
+    { label: t("stopLoss"), value: stop, set: setStop, suffix: "$" },
+    { label: t("target"), value: target, set: setTarget, suffix: "$" },
   ];
 
   return (
     <div className="my-6 rounded-2xl border border-line bg-surface p-4">
       <div className="mb-3 flex items-center gap-2">
         <Calculator className="h-4 w-4 text-accent" />
-        <p className="text-sm font-semibold">Calculadora de posición</p>
+        <p className="text-sm font-semibold">{t("riskTitle")}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -80,11 +85,11 @@ export function RiskCalculator() {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <Result label="Riesgo máximo" value={`$${formatNumber(result.riskAmount, 2)}`} tone="down" />
-        <Result label="Tamaño" value={`${formatNumber(result.size, 4)} u.`} />
-        <Result label="Valor posición" value={`$${formatNumber(result.positionValue, 2)}`} />
+        <Result label={t("maxRisk")} value={`$${formatNumber(result.riskAmount, 2)}`} tone="down" />
+        <Result label={t("size")} value={`${formatNumber(result.size, 4)} ${t("rMultiple")}`} />
+        <Result label={t("positionValueLabel")} value={`$${formatNumber(result.positionValue, 2)}`} />
         <Result
-          label="Ratio R:B"
+          label={t("riskReward")}
           value={result.rr > 0 ? `1 : ${formatNumber(result.rr, 2)}` : "—"}
           tone={result.rr >= 2 ? "up" : result.rr >= 1 ? "accent" : "down"}
         />
@@ -99,19 +104,20 @@ export function RiskCalculator() {
           <div className="flex-1 bg-up/70" />
         </div>
         <div className="mt-1 flex justify-between text-[10px] text-faint">
-          <span>Riesgo ${formatNumber(result.riskAmount, 2)}</span>
-          <span>Beneficio potencial ${formatNumber(result.profit, 2)}</span>
+          <span>{t("riskLabel", { value: `$${formatNumber(result.riskAmount, 2)}` })}</span>
+          <span>{t("profitLabel", { value: `$${formatNumber(result.profit, 2)}` })}</span>
         </div>
       </div>
 
       <p className="mt-3 text-[12px] leading-relaxed text-faint">
         {result.valid
-          ? `Con un stop en ${formatNumber(toNumber(stop), 2)} comprarías ${formatNumber(result.size, 4)} unidades. ${
-              result.leverage > 1
-                ? "La posición supera tu capital: necesitarías apalancamiento, algo que no deberías usar al empezar."
-                : "La posición cabe dentro de tu capital."
-            }`
-          : "Introduce valores válidos: el stop no puede ser igual a la entrada."}
+          ? t("riskValid", {
+              stop: formatNumber(toNumber(stop), 2),
+              size: formatNumber(result.size, 4),
+              leverage:
+                result.leverage > 1 ? t("riskLeverage") : t("riskFits"),
+            })
+          : t("riskInvalid")}
       </p>
     </div>
   );

@@ -1,12 +1,50 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
+import { FuentesEn } from "@/components/legal/en/FuentesEn";
+import { localizedAlternates } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Fuentes y atribuciones",
-  description:
-    "Proveedores de datos, medios, libros, estudios y licencias que hacen posible Candlevic.",
-};
+type Params = { locale: string };
 
-export default function FuentesPage() {
+const meta = {
+  es: {
+    title: "Fuentes y atribuciones",
+    description:
+      "Proveedores de datos, medios, libros, estudios y licencias que hacen posible Candlevic.",
+  },
+  en: {
+    title: "Sources and attributions",
+    description:
+      "Data providers, media, books, studies and licences that make Candlevic possible.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return {
+    ...meta[locale],
+    alternates: localizedAlternates(locale, "/fuentes"),
+  };
+}
+
+export default async function FuentesPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+
+  if (locale === "en") return <FuentesEn />;
+
   return (
     <LegalPage title="Fuentes y atribuciones" updated="12 de noviembre de 2026">
       <p>

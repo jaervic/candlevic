@@ -1,0 +1,82 @@
+---
+title: "Mathematical expectancy: the only edge you can measure"
+module: "m7"
+order: 5
+minutes: 5
+level: "intermedio"
+summary: "Winning 6 out of 10 trades is worthless if your losses are large. Expectancy combines win rate, average win size and average loss size into a single number."
+objectives:
+  - "Calculate a strategy's expectancy in R multiples"
+  - "Understand why win rate on its own says nothing"
+  - "Include costs and sample size before trusting it"
+dataset: "btc-1d"
+related: ["ratio-riesgo-beneficio", "backtesting", "psicologia-probabilidades"]
+tags: ["strategy", "risk", "expectancy"]
+---
+
+A system can win 70% of the time and lose money. Another can win 35% of the time and make money. The difference lies in how much it wins when it is right, how much it loses when it is wrong and how often each happens.
+
+<KeyIdea>
+Expectancy = (probability of winning × average win) − (probability of losing × average loss). It is measured per trade, not per day.
+</KeyIdea>
+
+## The R calculation
+
+Work in <Term term="R múltiplo">R</Term>: if you risk €100 and make €200, you have made +2R. If you lose the €100, you have made −1R.
+
+Example:
+
+- You win 40% of the time.
+- When you win, you make +2R.
+- When you lose, you lose −1R.
+
+`Expectancy = (0.40 × 2) − (0.60 × 1) = 0.8 − 0.6 = +0.2R per trade`
+
+That means that, on average, you make 0.2 times what you risk on each trade. With 100 trades and €100 at risk, gross expectancy is €2,000. Then you have to subtract commissions, spread and slippage.
+
+## Why win rate on its own is misleading
+
+| Win rate | Average win | Average loss | Expectancy |
+|---|---|---|---|
+| 70% | +0.5R | −1R | +0.05R |
+| 50% | +1R | −1R | 0R |
+| 40% | +2R | −1R | +0.20R |
+| 30% | +3R | −1R | +0.20R |
+
+The 70% system wins almost every time, but its expectancy is tiny. One bad day or high costs turn it negative. The 30% system loses often, but each win pays three times the risk.
+
+## The sample rules
+
+An expectancy of +0.2R over 10 trades is not an edge: it is an anecdote. You need a large sample, similar conditions and realistic costs. If you change strategy every week, you will never have a sample.
+
+<Callout type="tip" title="How to use it in the lab">
+In a backtest, compare the return with the number of trades and the drawdown. A strategy with +30% over 3 trades is not better than one with +15% over 80. The second has more evidence.
+</Callout>
+
+## What expectancy does not tell you
+
+- It does not tell you when the next loss will arrive.
+- It does not eliminate bad streaks: with a 40% win rate, losing 5 in a row is normal.
+- It does not include risk of ruin if position size is too large.
+- It does not guarantee that the edge will still exist tomorrow.
+
+<DatasetChart dataset="btc-1d" height={220} showVolume caption="The chart does not show your system's expectancy. Expectancy comes from your rules, your costs and a sample of trades." />
+
+<Quiz
+  slug="expectativa-matematica"
+  question="A system wins 40% of the time with +2R and loses 60% of the time with −1R. What is its expectancy per trade?"
+  options={[
+    "−0.20R",
+    "0R",
+    "+0.20R",
+    "+2.00R",
+  ]}
+  correct={2}
+  explanation="(0.40 × 2) − (0.60 × 1) = 0.80 − 0.60 = +0.20R. It makes a little per trade, but positive before costs."
+  wrong={[
+    "That would be the result if the average win were +1R.",
+    "Expectancy is not zero: 0.80 minus 0.60 leaves 0.20.",
+    "",
+    "2R is the win when it is right, not the average expectancy.",
+  ]}
+/>

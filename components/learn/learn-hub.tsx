@@ -70,7 +70,7 @@ export function LearnHub({
                     <ProgressBar
                       value={pct}
                       className="max-w-[180px]"
-                      label={`Progreso del módulo ${module.title}`}
+                      label={t("moduleProgress", { title: module.title })}
                     />
                     <span className="num text-[10px] text-faint">
                       {hydrated ? done : 0}/{moduleLessons.length}

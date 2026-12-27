@@ -1,0 +1,64 @@
+---
+title: "Perpetuals, funding and liquidation"
+module: "m9"
+order: 3
+minutes: 5
+level: "intermedio"
+summary: "Perpetual futures allow leverage with no expiry. Funding and liquidation are the real price of that convenience."
+objectives:
+  - "Understand what a perpetual is and how it stays pegged to spot"
+  - "Calculate the cost of funding"
+  - "Understand liquidation and why high leverage is lethal"
+dataset: "btc-4h"
+related: ["apalancamiento", "stablecoins", "stop-loss"]
+tags: ["crypto", "perpetuals", "funding", "leverage"]
+---
+
+A **perpetual** is a futures contract with no expiry date. To keep its price from drifting too far from spot, there is **<Term term="Funding">funding</Term>**: a periodic payment between longs and shorts.
+
+<FundingCalculator />
+
+## Funding: the cost of staying in
+
+- If you are **long** and funding is **positive**, you pay the shorts.
+- If you are **short** and funding is **positive**, you receive payment.
+- If funding is negative, it reverses.
+
+It is not free money: it offsets the difference between the perpetual and spot. On large positions held for a long time, it can be a meaningful cost even if the price does not move.
+
+<LiquidationCalculator />
+
+## Liquidation
+
+With leverage, your margin is collateral. If the price moves against you and the margin runs out, the exchange closes the position: **liquidation**. It is not a stop you chose; it is the market enforcing your margin.
+
+<Callout type="danger" title="10x is not 10 times more profitable">
+10x means a 10% move against you can liquidate you. In a 24/7 market, that can happen while you sleep.
+</Callout>
+
+<Quiz
+  slug="perpetuos-funding"
+  question="You are long a perpetual and funding is positive. What happens?"
+  options={[
+    "You receive funding",
+    "You pay funding",
+    "Nothing happens",
+    "You are liquidated automatically",
+  ]}
+  correct={1}
+  wrong={[
+    "If you are long and the rate is positive, you pay the shorts.",
+    "",
+    "Funding is paid every period; it is not neutral.",
+    "Funding does not liquidate you by itself; liquidation depends on margin and price.",
+  ]}
+  explanation="With positive funding, longs pay shorts. It is a cost that accumulates while you hold the position."
+/>
+
+<KeyIdea>
+Leverage does not change the direction of your idea: it changes how much you can withstand before being right.
+</KeyIdea>
+
+<Callout type="tip" title="Related strategy">
+Funding is the basis of [carry and funding in perpetuals](/aprender/estrategias/carry-funding). It is an advanced strategy: understand it before you try it.
+</Callout>

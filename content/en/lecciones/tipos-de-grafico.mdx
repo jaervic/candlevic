@@ -1,0 +1,65 @@
+---
+title: "Chart types and timeframes"
+module: "m3"
+order: 2
+minutes: 4
+level: "principiante"
+summary: "A candle, a bar and a line tell different stories. The timeframe changes the noise and the horizon of the signal."
+objectives:
+  - "Distinguish candles, bars, lines and Heikin Ashi"
+  - "Choose the timeframe according to your goal"
+  - "Understand linear and logarithmic scale"
+dataset: "btc-1d"
+related: ["velas", "tendencia", "estilos-en-detalle"]
+tags: ["charts", "timeframe", "scale"]
+---
+
+A chart is a reading tool, not a single truth. Changing the chart type or timeframe changes what you see, even though the price is the same.
+
+## Chart types
+
+| Type | What it shows | When to use it |
+|---|---|---|
+| **Candles** | OHLC and range | General analysis; the most widely used |
+| **Bars** | OHLC with less ink | Classic price action reading |
+| **Line** | Closing price only | Long-term trends |
+| **Heikin Ashi** | Smoothed candles | Seeing the trend; loses price precision |
+
+<DatasetChart dataset="btc-1d" from={600} to={700} height={220} showVolume caption="Daily candles: each one summarises a full day. On the 1-hour chart, the same period would have 24 candles and much more noise." />
+
+## Timeframes
+
+- **Weekly/daily:** primary trend and important levels.
+- **4-hour/1-hour:** execution and intermediate structure.
+- **15-minute/5-minute:** noise and microstructure; useful for timing, dangerous for beginners.
+
+<Callout type="info" title="Practical rule">
+Analyse on a higher timeframe and execute on a lower one. Example: analysis on the daily chart, execution on the 4-hour chart.
+</Callout>
+
+## Linear vs. logarithmic scale
+
+On a **linear** scale, a move from 10,000 to 20,000 looks twice as big as one from 1,000 to 2,000, even though both are 100%. On a **logarithmic** scale, equal distances represent equal percentages. For assets that multiply or divide by 10, the logarithmic scale is more honest.
+
+<Quiz
+  slug="tipos-de-grafico"
+  question="What does a candle show that a closing line does not?"
+  options={[
+    "The open, high, low and close",
+    "Volume",
+    "Commissions",
+    "The trend",
+  ]}
+  correct={0}
+  wrong={[
+    "",
+    "Volume can be shown separately, but it is not what distinguishes the candle from the line.",
+    "Commissions do not appear on the chart.",
+    "The trend can be seen in both, though with different detail.",
+  ]}
+  explanation="A candle shows the four prices of the period and the range. A line only shows the close, hiding the internal volatility."
+/>
+
+<KeyIdea>
+The timeframe does not change the price: it changes how you look at it. Pick one and stay consistent.
+</KeyIdea>

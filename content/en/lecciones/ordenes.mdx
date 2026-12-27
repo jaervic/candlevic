@@ -1,0 +1,90 @@
+---
+title: "Orders: market, limit and stop"
+module: "m1"
+order: 2
+minutes: 5
+level: "principiante"
+summary: "An order is your only interface with the market. Choosing the wrong order type can cost you more than choosing the wrong asset."
+objectives:
+  - "Distinguish between market, limit, stop and stop-limit orders"
+  - "Understand when to use each one"
+  - "Recognise the slippage risk in market orders"
+dataset: "btc-4h"
+related: ["costes", "stop-loss"]
+tags: ["fundamentals", "orders"]
+---
+
+When you press "buy", you are not buying: you are sending an **order**. The market decides whether it gets executed, at what price and when. Knowing the order types is as basic as knowing how to brake before you drive.
+
+## Market order
+
+It executes **now**, at the best available price.
+
+- **Advantage:** you get in for sure.
+- **Disadvantage:** you do not control the price. In a fast or illiquid market, the execution price can be worse than the one you saw (slippage).
+
+Example: you see BTC at 75,000 and place a market buy. If the order book is thin, you might end up filling at 75,180. In a panic candle, the difference can be much larger.
+
+## Limit order
+
+It only executes at **your price or better**.
+
+- **Advantage:** you control the maximum purchase price (or minimum selling price).
+- **Disadvantage:** it may never fill. The price can run right past you.
+
+Example: BTC at 75,000, you place a limit buy at 73,500. If the price drops to that level, you buy; if it bounces before then, you stay out. That is not a failure: it is the cost of demanding a price.
+
+## Stop order
+
+It activates when the price crosses a level. It is mostly used to **protect a position**.
+
+If you bought at 75,000 and want to limit your loss, you place a sell stop at 73,500. While the price is above that level, the order sleeps. If it falls to 73,500, the order triggers and sells (usually at market).
+
+<Callout type="warning" title="A stop is not a guarantee">
+A market stop becomes a market order when it triggers. In a gap or a violent drop, it can execute well below the level. A stop limits the usual damage, not extreme gaps.
+</Callout>
+
+## Stop-limit order
+
+It combines the previous two: when the stop triggers, a **limit** order is sent instead of a market order.
+
+- **Advantage:** you control the worst execution price.
+- **Disadvantage:** if the price moves too quickly, the limit order may not fill and you are left with an open position.
+
+## Which one to use
+
+<StepList
+  steps={[
+    { title: "To enter calmly", body: "Limit order. You set the price and accept the risk of not getting in." },
+    { title: "To get in now", body: "Market order, with a liquid asset and a reasonable size." },
+    { title: "To protect yourself", body: "Market stop if getting out is your priority; stop-limit if price is your priority and you accept the risk of not getting out." },
+    { title: "To avoid improvising", body: "Define the order before opening the position. If the stop is decided afterwards, it is not a plan." },
+  ]}
+/>
+
+<KeyIdea>
+The right order is the one that expresses your intention with the risk you are willing to accept. If you do not know which order to use, you probably are not clear on the trade.
+</KeyIdea>
+
+<Quiz
+  slug="ordenes"
+  question="You want to buy BTC only if it drops to 70,000, and it is currently at 75,000. Which order do you use?"
+  options={[
+    "A market order",
+    "A limit buy order at 70,000",
+    "A sell stop at 70,000",
+    "A stop-limit buy order at 75,000",
+  ]}
+  correct={1}
+  wrong={[
+    "A market order would buy right away, near 75,000, not at 70,000.",
+    "",
+    "A sell stop at 70,000 would sell if the price falls, not buy.",
+    "A stop-limit at 75,000 does not wait for the price to drop to 70,000.",
+  ]}
+  explanation="A limit order only executes at your price or better. If the price never reaches 70,000, you do not buy, and that is part of the plan."
+/>
+
+<Callout type="tip" title="Try this">
+In the lab, imagine an entry and place the stop before looking at the outcome. Then advance the candles with replay. Would you have respected the stop?
+</Callout>

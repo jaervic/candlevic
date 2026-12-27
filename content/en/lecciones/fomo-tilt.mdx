@@ -1,0 +1,65 @@
+---
+title: "FOMO, revenge trading and tilt"
+module: "m8"
+order: 3
+minutes: 5
+level: "principiante"
+summary: "The three emotions that cost you the most: entering for fear of missing out, recovering out of pride and trading when you are no longer in a fit state."
+objectives:
+  - "Tell FOMO, revenge trading and tilt apart"
+  - "Recognise physical signals before trading"
+  - "Define concrete stop rules"
+dataset: "btc-4h"
+related: ["errores-comunes", "psicologia-probabilidades", "rutina-diario-emocional"]
+tags: ["psychology", "fomo", "tilt"]
+---
+
+**FOMO** is entering because the price is moving and you feel you are missing out. **Revenge trading** is entering to recover a loss. **Tilt** is the overall state in which you are no longer deciding: you are reacting.
+
+All three share one characteristic: **urgency**. And urgency is incompatible with a plan.
+
+<DatasetChart dataset="btc-4h" from={380} to={500} height={220} showVolume caption="On the 4-hour chart, fast moves invite you to chase the price. The plan decides whether there is a trade or not." />
+
+## Signs that you are on tilt
+
+- Short breathing, tension in your chest or jaw.
+- You open the app every few minutes.
+- You change your mind with every candle.
+- You feel you "have to" recover or take advantage.
+- You increase position size without recalculating risk.
+
+<Callout type="danger" title="The stop circuit">
+If you spot two or more signs, stop. It is not a trading decision: it is a health decision. Close the platform, walk for 10 minutes and come back only if you can write your plan in one sentence.
+</Callout>
+
+<Scenario
+  situation="You have had three losses in a row and a signal appears that is not in your plan. What do you do?"
+  options={[
+    { label: "Enter larger to recover what I lost", feedback: "That is revenge trading. The probability does not change because you lost; the size does, and it changes against you.", quality: "bad" },
+    { label: "Stop, review the plan and come back tomorrow", feedback: "Correct. After several losses, the best trade is often no trade at all.", quality: "good" },
+    { label: "Change strategy and try something else", feedback: "Changing strategy after three losses is another impulse, not an analysis.", quality: "bad" },
+  ]}
+/>
+
+<Quiz
+  slug="fomo-tilt"
+  question="What do you do after three losses in a row and a signal outside your plan?"
+  options={[
+    "Enter larger to recover",
+    "Stop, review and come back with the plan",
+    "Change strategy",
+    "Trade on another timeframe",
+  ]}
+  correct={1}
+  wrong={[
+    "That is revenge trading: the urgency to recover clouds your judgement.",
+    "",
+    "Changing strategy after three losses is another impulse, not an analysis.",
+    "Changing timeframe does not change your emotional state.",
+  ]}
+  explanation="Pausing is an active decision. Reduce size, review your journal and come back when you can execute the plan without urgency."
+/>
+
+<KeyIdea>
+You cannot control the market, but you can control whether you trade. Sometimes the best trade is closing the app.
+</KeyIdea>

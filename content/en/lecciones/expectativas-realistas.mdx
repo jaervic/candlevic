@@ -1,0 +1,75 @@
+---
+title: "Realistic expectations: the market does not go up in a straight line"
+module: "m0"
+order: 2
+minutes: 4
+level: "principiante"
+summary: "Drawdowns, asymmetric recovery and why most day traders lose money."
+objectives:
+  - "Understand what a drawdown is and why it hurts more than it seems"
+  - "Calculate how much you need to gain to recover a loss"
+  - "Adjust your expectations before risking money"
+dataset: "btc-bear-2022"
+related: ["que-es-invertir", "stop-loss"]
+tags: ["mindset", "risk", "drawdown"]
+---
+
+One of the first things a beginner does is look at a long-term chart and think: "if this goes up, it's easy." The problem is that the chart is drawn on a logarithmic scale, with years compressed and none of the suffering in between.
+
+## The drawdown: the fall you don't see in the headline
+
+A **drawdown** is the fall from the peak of your account to the lowest point afterwards. It is not the same as a one-off loss: it measures accumulated pain.
+
+<DatasetChart dataset="btc-bear-2022" height={240} showVolume caption="BTC in 2021-2022: from $67,500 to $15,500. A drawdown of more than 75%." />
+
+Look at the chart. If you bought near the top, your account fell by more than 75%. It was not one bad day: it was more than a year of sustained decline. A huge number of people sold at the worst moment, not for lack of analysis, but for lack of realistic expectations.
+
+## The maths nobody tells you
+
+Losing 50% is not recovered by gaining 50%. It takes a **100%** gain.
+
+| If you fall… | You need to gain… |
+|---|---|
+| −10% | +11.1% |
+| −25% | +33.3% |
+| −50% | +100% |
+| −75% | +300% |
+| −90% | +900% |
+
+<KeyIdea>
+The bigger the loss, the more disproportionate the effort needed to recover it. That is why the first priority is not winning: it is not losing too much.
+</KeyIdea>
+
+## What the data says, not the gurus
+
+Studies on day traders are uncomfortable. One study of all intraday futures traders in Brazil found that around **97% lost money** and that most quit within fewer than 300 sessions. In Taiwan, the results were similar.
+
+That does not mean it is impossible. It means that the most heavily advertised style on social media is also the one with the worst statistical base for a beginner.
+
+<Callout type="info" title="It's not pessimism, it's calibration">
+If you start out assuming you will make 10% a month, any normal result will feel like a failure and you will make worse decisions. If you start out assuming that surviving the first year is already a success, you play the game with a different mindset.
+</Callout>
+
+## Three expectations that are reasonable
+
+1. **You will have losing streaks.** Even a system with a 60% win rate can lose 5 trades in a row.
+2. **Learning costs money or time.** Better for it to cost time in the lab and on paper.
+3. **Returns are not linear.** One year at +30% and another at −15% can be a normal outcome, not a failure.
+
+<Quiz
+  slug="expectativas-realistas"
+  question="Your account falls 40%. What return do you need to get back to where you started?"
+  options={["+40%", "+50%", "+66.7%", "+80%"]}
+  correct={2}
+  wrong={[
+    "After a 40% fall you need more than 40% to get back.",
+    "+50% leaves you at 90, not 100.",
+    "",
+    "+80% would take you past your starting point; the exact figure is 66.7%.",
+  ]}
+  explanation="If you had 100 and fall to 60, you need to gain 40 on 60, which is 66.7%. Losses and gains are not symmetrical."
+/>
+
+<Callout type="tip" title="Exercise">
+Open the lab and look for a drawdown of 30% or more in any asset. Write down how many months it took to recover. That is the real cost of not managing risk.
+</Callout>

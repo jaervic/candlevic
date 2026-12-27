@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Repeat } from "lucide-react";
-import { formatNumber } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { formatNumber as rawFormatNumber } from "@/lib/utils";
 
 function num(value: string) {
   const n = Number(value.replace(",", "."));
@@ -10,6 +11,10 @@ function num(value: string) {
 }
 
 export function FundingCalculator() {
+  const t = useTranslations("Tools");
+  const locale = useLocale();
+  const formatNumber = (value: number, digits = 2) =>
+    rawFormatNumber(value, digits, locale);
   const [position, setPosition] = useState("1000");
   const [rate, setRate] = useState("0.01");
   const [periods, setPeriods] = useState("3");
@@ -36,39 +41,38 @@ export function FundingCalculator() {
     <div className="my-6 rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-center gap-2">
         <Repeat className="h-4 w-4 text-accent" />
-        <p className="text-sm font-semibold">Calculadora de funding</p>
+        <p className="text-sm font-semibold">{t("fundingTitle")}</p>
       </div>
       <p className="mt-1 text-[12px] leading-relaxed text-muted">
-        En perpetuos, largos y cortos se pagan entre sí cada cierto número de
-        horas. El signo de la tasa decide quién paga.
+        {t("fundingDesc")}
       </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
         <Field
-          label="Valor de la posición"
+          label={t("positionValue")}
           value={position}
           set={setPosition}
           suffix="$"
         />
-        <Field label="Tasa por periodo" value={rate} set={setRate} suffix="%" />
+        <Field label={t("ratePerPeriod")} value={rate} set={setRate} suffix="%" />
         <Field
-          label="Periodos al día"
+          label={t("periodsPerDay")}
           value={periods}
           set={setPeriods}
           suffix=""
         />
-        <Field label="Días" value={days} set={setDays} suffix="" />
+        <Field label={t("days")} value={days} set={setDays} suffix="" />
         <label className="block">
           <span className="mb-1 block text-[10px] uppercase tracking-wider text-faint">
-            Dirección
+            {t("direction")}
           </span>
           <select
             value={side}
             onChange={(event) => setSide(event.target.value as "long" | "short")}
             className="h-9 w-full rounded-lg border border-line bg-surface-2 px-2 text-[12px] text-fg outline-none focus:border-accent/40"
           >
-            <option value="long">Largo</option>
-            <option value="short">Corto</option>
+            <option value="long">{t("long")}</option>
+            <option value="short">{t("short")}</option>
           </select>
         </label>
       </div>
@@ -76,7 +80,7 @@ export function FundingCalculator() {
       <div className="mt-3 grid grid-cols-2 gap-2">
         <div className="rounded-xl border border-line bg-surface-2/60 px-3 py-2">
           <p className="text-[10px] uppercase tracking-wider text-faint">
-            Por día
+            {t("perDay")}
           </p>
           <p className="num mt-0.5 text-[15px] font-medium">
             ${formatNumber(Math.abs(result.perDay), 2)}
@@ -84,7 +88,7 @@ export function FundingCalculator() {
         </div>
         <div className="rounded-xl border border-line bg-surface-2/60 px-3 py-2">
           <p className="text-[10px] uppercase tracking-wider text-faint">
-            Total ({num(days)} días)
+            {t("totalDays", { days: num(days) })}
           </p>
           <p
             className={`num mt-0.5 text-[15px] font-medium ${
@@ -99,9 +103,9 @@ export function FundingCalculator() {
       <p className="mt-3 text-[12px] leading-relaxed text-faint">
         {result.valid
           ? result.pays
-            ? "Con esta tasa, tu posición paga funding. Es un coste que se acumula aunque el precio no se mueva."
-            : "Con esta tasa, tu posición cobra funding. No es dinero gratis: compensa el riesgo y la dirección del mercado."
-          : "Introduce valores válidos."}
+            ? t("fundingPays")
+            : t("fundingEarns")
+          : t("invalid")}
       </p>
     </div>
   );

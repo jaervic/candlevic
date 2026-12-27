@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import {
@@ -7,7 +10,7 @@ import {
   LineChart,
   Wallet,
 } from "lucide-react";
-import { getStrategy, STRATEGIES } from "@/content/estrategias";
+import { getStrategies, getStrategy } from "@/content/estrategias";
 import { getLesson } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { StepList } from "@/components/lesson/callout";
@@ -15,25 +18,34 @@ import { DatasetChart } from "@/components/charts/dataset-chart";
 import { PatternChart } from "@/components/lesson/pattern-chart";
 import { FundingCalculator } from "@/components/lesson/funding-calculator";
 import { Quiz } from "@/components/lesson/quiz";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
-type Params = { slug: string };
+type Params = { locale: string; slug: string };
 
 export function generateStaticParams() {
-  return STRATEGIES.map((strategy) => ({ slug: strategy.slug }));
+  const slugs = new Set(
+    routing.locales.flatMap((locale) =>
+      getStrategies(locale).map((strategy) => strategy.slug),
+    ),
+  );
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<Params>;
-}) {
-  const { slug } = await params;
-  const strategy = getStrategy(slug);
-  if (!strategy) return { title: "Estrategia no encontrada" };
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Strategies" });
+  const strategy = getStrategy(slug, locale as Locale);
+  if (!strategy) return { title: t("notFound") };
   return {
-    title: `${strategy.name} — Estrategia`,
+    title: `${strategy.name} — ${t("detailLabel")}`,
     description: strategy.summary,
-    alternates: { canonical: `/aprender/estrategias/${slug}` },
+    alternates: localizedAlternates(locale, `/aprender/estrategias/${slug}`),
   };
 }
 
@@ -42,12 +54,16 @@ export default async function StrategyPage({
 }: {
   params: Promise<Params>;
 }) {
-  const { slug } = await params;
-  const strategy = getStrategy(slug);
+  const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Strategies" });
+  const tl = await getTranslations({ locale, namespace: "Levels" });
+  const strategy = getStrategy(slug, locale as Locale);
   if (!strategy) notFound();
 
   const related = strategy.related
-    .map((relatedSlug) => getLesson(relatedSlug))
+    .map((relatedSlug) => getLesson(relatedSlug, locale as Locale))
     .filter((lesson): lesson is NonNullable<typeof lesson> =>
       Boolean(lesson),
     );
@@ -58,12 +74,12 @@ export default async function StrategyPage({
         href="/aprender/estrategias"
         className="mb-3 inline-flex items-center gap-1.5 text-[12px] text-faint hover:text-muted"
       >
-        <ArrowLeft className="h-3 w-3" /> Estrategias
+        <ArrowLeft className="h-3 w-3" /> {t("detailBack")}
       </Link>
 
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge tone="accent">{strategy.familyLabel}</Badge>
-        <Badge tone="outline">{strategy.difficulty}</Badge>
+        <Badge tone="outline">{tl(strategy.difficulty)}</Badge>
         <span className="text-[12px] text-faint">{strategy.horizon}</span>
       </div>
 
@@ -80,7 +96,7 @@ export default async function StrategyPage({
       <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
         <div className="rounded-2xl border border-up/25 bg-up/5 p-4">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-up">
-            Contexto ideal
+            {t("idealContext")}
           </p>
           <ul className="mt-2 space-y-1.5">
             {strategy.context.map((item) => (
@@ -96,7 +112,7 @@ export default async function StrategyPage({
         </div>
         <div className="rounded-2xl border border-down/25 bg-down/5 p-4">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-down">
-            Cuándo no usarla
+            {t("avoid")}
           </p>
           <ul className="mt-2 space-y-1.5">
             {strategy.avoid.map((item) => (
@@ -112,11 +128,11 @@ export default async function StrategyPage({
         </div>
       </div>
 
-      <h2 className="mt-6 text-[16px] font-semibold">Las reglas</h2>
+      <h2 className="mt-6 text-[16px] font-semibold">{t("rules")}</h2>
       <StepList
         steps={[
           {
-            title: "Entrada",
+            title: t("entry"),
             body: (
               <ul className="list-disc space-y-1 pl-4">
                 {strategy.entry.map((item) => (
@@ -125,9 +141,9 @@ export default async function StrategyPage({
               </ul>
             ),
           },
-          { title: "Stop", body: strategy.stop },
+          { title: t("stop"), body: strategy.stop },
           {
-            title: "Salida",
+            title: t("exit"),
             body: (
               <ul className="list-disc space-y-1 pl-4">
                 {strategy.exit.map((item) => (
@@ -136,25 +152,24 @@ export default async function StrategyPage({
               </ul>
             ),
           },
-          { title: "Tamaño", body: strategy.size },
+          { title: t("size"), body: strategy.size },
         ]}
       />
 
       <h2 className="mt-6 text-[16px] font-semibold">
-        Perfil de riesgo orientativo
+        {t("riskProfile")}
       </h2>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <RiskStat label="Acierto" value={strategy.risk.winRate} />
+        <RiskStat label={t("winRate")} value={strategy.risk.winRate} />
         <RiskStat label="R:B" value={strategy.risk.rr} />
         <RiskStat label="Drawdown" value={strategy.risk.drawdown} />
-        <RiskStat label="Costes" value={strategy.risk.costs} />
+        <RiskStat label={t("costs")} value={strategy.risk.costs} />
       </div>
       <p className="mt-1.5 text-[10px] leading-relaxed text-faint">
-        Rangos orientativos, no una promesa. Dependen del activo, del periodo y
-        de la ejecución.
+        {t("riskNote")}
       </p>
 
-      <h2 className="mt-6 text-[16px] font-semibold">Errores comunes</h2>
+      <h2 className="mt-6 text-[16px] font-semibold">{t("commonMistakes")}</h2>
       <ul className="mt-2 space-y-1.5">
         {strategy.mistakes.map((mistake) => (
           <li
@@ -167,11 +182,11 @@ export default async function StrategyPage({
         ))}
       </ul>
 
-      <h2 className="mt-6 text-[16px] font-semibold">En el gráfico</h2>
+      <h2 className="mt-6 text-[16px] font-semibold">{t("onChart")}</h2>
       {strategy.chart.pattern && (
         <PatternChart
           type={strategy.chart.pattern}
-          caption="Esquema idealizado. El patrón no garantiza la dirección; la confirmación la da el precio y el volumen."
+          caption={t("patternCaption")}
         />
       )}
       <DatasetChart
@@ -202,7 +217,7 @@ export default async function StrategyPage({
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[10px] uppercase tracking-wider text-accent">
-                Probar
+                {t("tryBacktest")}
               </span>
               <span className="block text-[13px] font-medium">
                 {strategy.backtest.label}
@@ -220,10 +235,10 @@ export default async function StrategyPage({
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[10px] uppercase tracking-wider text-faint">
-                Entender el coste
+                {t("understandCost")}
               </span>
               <span className="block text-[13px] font-medium">
-                Calculadora de funding
+                {t("fundingCalc")}
               </span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-faint" />
@@ -239,10 +254,10 @@ export default async function StrategyPage({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[10px] uppercase tracking-wider text-faint">
-              Practicar
+              {t("practice")}
             </span>
             <span className="block text-[13px] font-medium">
-              Trading demo
+              {t("tradingDemo")}
             </span>
           </span>
           <ArrowRight className="h-4 w-4 shrink-0 text-faint" />
@@ -251,7 +266,7 @@ export default async function StrategyPage({
 
       {related.length > 0 && (
         <section className="mt-6">
-          <h2 className="text-[13px] font-semibold">Lecciones relacionadas</h2>
+          <h2 className="text-[13px] font-semibold">{t("related")}</h2>
           <div className="mt-2 flex flex-wrap gap-2">
             {related.map((lesson) => (
               <Link
@@ -266,13 +281,11 @@ export default async function StrategyPage({
         </section>
       )}
 
-      <h2 className="mt-6 text-[16px] font-semibold">Compruébalo</h2>
+      <h2 className="mt-6 text-[16px] font-semibold">{t("checkIt")}</h2>
       <Quiz {...strategy.quiz} />
 
       <p className="mt-4 rounded-xl border border-line bg-surface p-3 text-[10.5px] leading-relaxed text-faint">
-        Contenido educativo. No es una señal ni una recomendación. Los perfiles
-        de riesgo son orientativos y los resultados pasados no garantizan los
-        futuros.
+        {t("disclaimer")}
       </p>
     </article>
   );

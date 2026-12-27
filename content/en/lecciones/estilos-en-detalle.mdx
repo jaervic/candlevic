@@ -1,0 +1,60 @@
+---
+title: "Styles in detail: scalping, day trading, swing and position"
+module: "m2"
+order: 2
+minutes: 5
+level: "principiante"
+summary: "Each style demands a different amount of time, capital and mental energy. Picking the wrong one is one of the most common reasons people quit."
+objectives:
+  - "Compare the four main styles"
+  - "Understand the real cost in time and stress"
+  - "Choose a style that fits your life"
+dataset: "btc-4h"
+related: ["estilos", "costes", "dca-vs-trading"]
+tags: ["styles", "time", "expectations"]
+---
+
+There is no such thing as "trading". There is a set of styles with very different rhythms and risks. The best one is not the one that makes the most in a backtest: it is the one you can stick with for years.
+
+| Style | Horizon | Screen time | Stress | Capital |
+|---|---|---|---|---|
+| Scalping | Seconds–minutes | 3–6 h/day | Very high | High |
+| Day trading | Minutes–hours | 2–4 h/day | High | Medium |
+| Swing | Days–weeks | 30–60 min/day | Medium | Low |
+| Position | Months–years | 15 min/week | Low | Low |
+
+<DatasetChart dataset="btc-4h" from={380} to={500} height={220} showVolume caption="On the 4-hour chart there is less noise than on the 5-minute chart, but there are still plenty of false signals." />
+
+## Scalping
+
+Many very short trades. It depends on execution, the spread and speed. It is the most draining style and has the worst statistical base for beginners.
+
+## Day trading
+
+You open and close on the same day. You avoid overnight risk, but you expose yourself to intraday noise and the temptation to overtrade.
+
+## Swing
+
+You look for moves that last several days. You analyse on the daily or 4-hour chart and can combine it with a job. It is the most reasonable entry point for most people.
+
+## Position
+
+You buy thinking in months or years. Fewer decisions, fewer costs and more reliance on patience.
+
+<Quiz
+  slug="estilos-en-detalle"
+  question="Which style demands the most time in front of the screen?"
+  options={["Scalping", "Day trading", "Swing trading", "Position trading"]}
+  correct={0}
+  wrong={[
+    "",
+    "Day trading demands 2–4 hours, less than scalping.",
+    "Swing trading is reviewed in 30–60 minutes a day.",
+    "Position trading is reviewed in about 15 minutes a week.",
+  ]}
+  explanation="Scalping requires staying focused for hours and trading many times. It is the most draining style and the worst base to start from."
+/>
+
+<KeyIdea>
+If your style forces you to stay glued to the screen when you cannot, it is not a style: it is a source of stress.
+</KeyIdea>

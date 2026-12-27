@@ -1,0 +1,83 @@
+---
+title: "The invisible cost: spread, commissions and slippage"
+module: "m1"
+order: 3
+minutes: 4
+level: "principiante"
+summary: "Every trade has a toll. In active strategies, that toll can be the difference between winning and losing."
+objectives:
+  - "Identify the three costs of trading"
+  - "Calculate the impact of commissions on an active strategy"
+  - "Compare the cost of trading a lot versus trading little"
+dataset: "btc-4h"
+related: ["ordenes", "estilos"]
+tags: ["fundamentals", "costs"]
+---
+
+There is an enemy of the trader that does not appear on charts or in the news: **the cost of trading**. You cannot see it, but you pay it on every trade.
+
+## The three tolls
+
+**1. <Term term="Spread">Spread</Term>.** It is the difference between the buy price (ask) and the sell price (bid). If the spread is 0.05 %, you buy 0.05 % more expensive and sell 0.05 % cheaper. Round trip: you have already lost 0.1 % before you start.
+
+**2. Commission.** What the broker or exchange charges. It can be a percentage or a flat fee.
+
+**3. Slippage.** The difference between the price you expected and the price you get. It appears when the order is large or the market moves fast.
+
+<KeyIdea>
+On a single trade, these costs look small. Multiplied by 20 trades a day for a year, they are a drain.
+</KeyIdea>
+
+## The calculation nobody does
+
+Imagine a strategy with a 0.10 % commission per side and a 0.05 % spread. Each complete trade (entry and exit) costs approximately:
+
+`0.10 % + 0.10 % + 0.05 % + 0.05 % = 0.30 %`
+
+If you make 10 trades a day for 250 days:
+
+`0.30 % × 10 × 250 = 750 %` of the traded capital in costs.
+
+It does not mean you lose 750 % of your account: it means your strategy has to generate **a lot** before you see a single euro. With €1,000 of capital and 10 daily trades, you would be paying about €30 a day in costs.
+
+| Style | Trades/year | Approximate cost* |
+|---|---|---|
+| Scalping | 2,500+ | Very high |
+| Day trading | 500–1,000 | High |
+| Swing | 50–150 | Moderate |
+| Position / DCA | 12–24 | Low |
+
+*At 0.30 % per complete trade.
+
+## How to reduce them
+
+<StepList
+  steps={[
+    { title: "Trade less", body: "It is the most effective measure. Every trade you do not make is a cost you do not pay." },
+    { title: "Use limit orders", body: "You avoid paying the full spread and reduce slippage, in exchange for not always getting filled." },
+    { title: "Choose the market carefully", body: "More liquid assets have tighter spreads." },
+    { title: "Calculate the cost first", body: "If your target is 0.5 % and the cost is 0.3 %, your real edge is minimal." },
+  ]}
+/>
+
+<Callout type="danger" title="The scalping problem for beginners">
+Scalping needs a very large statistical edge just to cover costs. That is why it is the least recommended style to start with, even though it is the most eye-catching on social media.
+</Callout>
+
+<Quiz
+  slug="costes"
+  question="Your strategy makes 0.4 % per trade and the total cost (commission + spread) is 0.3 %. What is left?"
+  options={["+0.7 %", "+0.1 %", "−0.1 %", "It depends on the asset"]}
+  correct={1}
+  wrong={[
+    "The cost is subtracted from the profit, not added.",
+    "",
+    "0.4 − 0.3 = +0.1: there is still a positive margin.",
+    "It is simple arithmetic; the asset does not change the result.",
+  ]}
+  explanation="0.4 % − 0.3 % = 0.1 %. A tiny margin that any slippage or extra commission can turn into a loss."
+/>
+
+<Callout type="tip" title="Exercise">
+Work out how much you would pay in commissions per year with your target style. If you do not know, you do not have a style yet: you only have enthusiasm.
+</Callout>

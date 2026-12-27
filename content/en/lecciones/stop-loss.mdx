@@ -1,0 +1,90 @@
+---
+title: "Stop loss and position size: the formula that keeps you alive"
+module: "m6"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "It is not about how much you can win, but about how much you can lose without being knocked out of the game."
+objectives:
+  - "Calculate position size from risk and the stop"
+  - "Understand why 1% per trade is a sensible starting point"
+  - "Avoid the mistake of deciding size before the stop"
+dataset: "btc-1d"
+related: ["ratio-riesgo-beneficio", "costes"]
+tags: ["risk", "position", "stop"]
+---
+
+Most beginners ask the wrong question: "how much can I win?". The right question is: "how much can I lose if I am wrong?".
+
+## The formula
+
+```
+Risk in money = Capital × % risk
+Size = Risk in money / Distance to stop
+```
+
+Example: capital of $1,000, risk of 1%, entry at 80,000 and stop at 76,000.
+
+- Risk in money: 1,000 × 1% = **$10**
+- Distance to stop: 80,000 − 76,000 = **$4,000**
+- Size: 10 / 4,000 = **0.0025 BTC**
+- Position value: 0.0025 × 80,000 = **$200**
+
+You are risking $10, not $200. The position is large in value, but your maximum loss is capped.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={670}
+  to={700}
+  height={240}
+  priceLines={[80504, 75208]}
+  caption="Example: entry at 80,504 and stop at 75,208. The distance defines the size, not the other way around."
+/>
+
+<RiskCalculator />
+
+## Why 1%
+
+With 1% per trade, a streak of 10 losses in a row leaves you at roughly −9.6% on the account. Painful, but recoverable.
+
+With 10% per trade, that same streak leaves you at −65%. To recover you would need to nearly triple the account. That is where people quit or double their risk to "win it back", and lose the rest.
+
+<KeyIdea>
+Position size is the variable you control most and the one that most affects your survival. More than the entry signal.
+</KeyIdea>
+
+## The mistake of calculating backwards
+
+Many people decide "I'll buy 1 BTC" and then look at where to put the stop. That is starting from the end. First you define how much you are willing to lose; then the stop; then the size.
+
+<Callout type="warning" title="The stop has to make technical sense">
+A stop 0.5% from the entry almost always gets hit by noise. One 20% away protects nothing. The stop goes where your idea is invalidated (below support, for example) and **then** you adjust the size so that distance respects your risk.
+</Callout>
+
+## What to do if the size does not fit
+
+If the calculated size requires more capital than you have, you have three options:
+
+1. Accept less risk (lower the %).
+2. Look for an entry with a closer stop.
+3. Do not take the trade.
+
+The third is perfectly valid. There is no obligation to trade.
+
+<Quiz
+  slug="stop-loss"
+  question="Capital $2,000, risk 1%, entry $50, stop $48. What position size does that correspond to?"
+  options={["10 units", "20 units", "40 units", "100 units"]}
+  correct={0}
+  wrong={[
+    "",
+    "20 units would risk $40, twice your 1%.",
+    "40 units would risk $80.",
+    "100 units would risk $200.",
+  ]}
+  explanation="Risk = 2,000 × 1% = $20. Distance to stop = $2. Size = 20 / 2 = 10 units. Maximum loss if the stop is hit: $20."
+/>
+
+<Callout type="tip" title="Personal rule">
+Write down your maximum risk % before opening any trade. If one day you want to raise it because "this one is safe", that is exactly the day you must not do it.
+</Callout>

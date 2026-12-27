@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import {
   ArrowDown,
@@ -53,6 +53,7 @@ function highlight(text: string, query: string) {
 
 export function SearchDialog() {
   const t = useTranslations("Search");
+  const locale = useLocale();
   const open = useUI((s) => s.searchOpen);
   const openSearch = useUI((s) => s.openSearch);
   const close = useUI((s) => s.closeSearch);
@@ -64,7 +65,7 @@ export function SearchDialog() {
   const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState(0);
 
-  const indexRef = useRef<SearchItem[] | null>(null);
+  const indexRef = useRef<{ locale: string; items: SearchItem[] } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -90,24 +91,24 @@ export function SearchDialog() {
     setError(null);
     track("search_open");
 
-    if (indexRef.current) {
-      setItems(indexRef.current);
+    if (indexRef.current?.locale === locale) {
+      setItems(indexRef.current.items);
     } else {
       setLoading(true);
-      fetch("/api/search-index")
+      fetch(locale === "en" ? "/api/search-index/en" : "/api/search-index")
         .then((res) => {
           if (!res.ok) throw new Error("bad response");
           return res.json() as Promise<{ items: SearchItem[] }>;
         })
         .then((data) => {
-          indexRef.current = data.items;
+          indexRef.current = { locale, items: data.items };
           setItems(data.items);
         })
         .catch(() => setError(t("error")))
         .finally(() => setLoading(false));
     }
 
-  }, [open, t]);
+  }, [open, t, locale]);
 
   useEffect(() => {
     if (!open) return;

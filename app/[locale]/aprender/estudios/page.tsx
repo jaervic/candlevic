@@ -1,18 +1,41 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookMarked, FlaskConical, LineChart } from "lucide-react";
 import { getDocs } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { LearnTabs } from "@/components/learn/learn-tabs";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
-export const metadata = {
-  alternates: { canonical: "/aprender/estudios" },
-  title: "Estudios",
-  description:
-    "Casos históricos y evidencia científica sobre trading: LUNA, COVID, Barber & Odean, SPIVA y más.",
-};
+type Params = { locale: string };
 
-export default function EstudiosPage() {
-  const docs = getDocs("estudios");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Studies" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: localizedAlternates(locale, "/aprender/estudios"),
+  };
+}
+
+export default async function EstudiosPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Studies" });
+  const docs = getDocs("estudios", locale as Locale);
   const casos = docs.filter((d) => d.meta.kind === "caso");
   const evidencia = docs.filter((d) => d.meta.kind === "evidencia");
 
@@ -20,12 +43,13 @@ export default function EstudiosPage() {
     <div className="space-y-6">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Aprender
+          {t("kicker")}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Estudios</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Lo que pasó de verdad y lo que dice la investigación. Sin anécdotas de
-          redes sociales.
+          {t("description")}
         </p>
       </header>
 
@@ -34,7 +58,7 @@ export default function EstudiosPage() {
       <section>
         <div className="mb-3 flex items-center gap-2">
           <LineChart className="h-4 w-4 text-accent" />
-          <h2 className="text-sm font-semibold">Casos históricos</h2>
+          <h2 className="text-sm font-semibold">{t("cases")}</h2>
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {casos.map((doc) => (
@@ -44,8 +68,8 @@ export default function EstudiosPage() {
               className="group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-2/60"
             >
               <div className="flex items-center gap-2">
-                <Badge tone="accent">Caso</Badge>
-                <span className="text-[10px] text-faint">{doc.meta.minutes} min</span>
+                <Badge tone="accent">{t("caseBadge")}</Badge>
+                <span className="text-[10px] text-faint">{t("minutes", { minutes: doc.meta.minutes })}</span>
               </div>
               <p className="mt-2 text-[14px] font-medium leading-snug">
                 {doc.meta.title}
@@ -54,7 +78,7 @@ export default function EstudiosPage() {
                 {doc.meta.summary}
               </p>
               <span className="mt-2 inline-flex items-center gap-1 text-[12px] text-accent">
-                Leer el caso <ArrowRight className="h-3 w-3" />
+                {t("readCase")} <ArrowRight className="h-3 w-3" />
               </span>
             </Link>
           ))}
@@ -64,7 +88,7 @@ export default function EstudiosPage() {
       <section>
         <div className="mb-3 flex items-center gap-2">
           <FlaskConical className="h-4 w-4 text-info" />
-          <h2 className="text-sm font-semibold">Evidencia científica</h2>
+          <h2 className="text-sm font-semibold">{t("evidence")}</h2>
         </div>
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           {evidencia.map((doc, i) => (
@@ -83,7 +107,7 @@ export default function EstudiosPage() {
                 </p>
               </div>
               <span className="shrink-0 text-[10px] text-faint">
-                {doc.meta.minutes} min
+                {t("minutes", { minutes: doc.meta.minutes })}
               </span>
             </Link>
           ))}

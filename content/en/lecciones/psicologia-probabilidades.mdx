@@ -1,0 +1,67 @@
+---
+title: "Thinking in probabilities"
+module: "m8"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "Trading is not about being right once: it is about repeating a process with positive expectancy. Every trade is an independent event."
+objectives:
+  - "Understand why a single trade does not validate the system"
+  - "Think in samples and mathematical expectancy"
+  - "Avoid the gambler's fallacy and the euphoria of winning streaks"
+dataset: "btc-1d"
+related: ["ratio-riesgo-beneficio", "proceso-vs-resultado", "expectativas-realistas"]
+tags: ["psychology", "probability", "process"]
+---
+
+A professional trader does not think "this trade is going to work out". They think: "if I repeat this decision 100 times, does the whole set win?". That difference changes everything.
+
+<DatasetChart dataset="btc-1d" from={580} to={700} height={220} showVolume caption="Every candle is an outcome. The edge is not in one candle, but in the distribution of many." />
+
+## The individual trade is noise
+
+If your system is right 40% of the time and has an R:R of 1:2, you can lose 6 of the next 10 trades and still be profitable. You can also win 6 in a row and still be executing badly.
+
+- **A loss does not mean the system is broken.**
+- **A win does not mean the decision was good.**
+- **The minimum sample to evaluate something is dozens of trades, not three.**
+
+<KeyIdea>
+One trade says nothing about your skill. One hundred trades with the same process say almost everything.
+</KeyIdea>
+
+## The gambler's fallacy
+
+After five wins, the brain feels that "it is time to lose". After five losses, it feels that "it is time to win". The market keeps no such tally: every trade is independent and probability does not compensate.
+
+<Scenario
+  situation="You have had five winning trades in a row. What do you do with the sixth?"
+  options={[
+    { label: "Double the size: I am on a streak", feedback: "A streak does not change probability. Increasing size out of euphoria is an emotional decision, not a statistical one.", quality: "bad" },
+    { label: "Keep the same size and the same process", feedback: "Correct. Consistency of size is what makes mathematical expectancy work.", quality: "good" },
+    { label: "Stop trading because 'now it is time to lose'", feedback: "That is also the gambler's fallacy: the market does not owe you a loss.", quality: "neutral" },
+  ]}
+/>
+
+<Quiz
+  slug="psicologia-probabilidades"
+  question="What does it mean that trades are independent?"
+  options={[
+    "That the next one is more likely to win if you have had five wins",
+    "That the previous result does not change the probability of the next one",
+    "That you should double the size to capitalise on the streak",
+    "That the system is broken if you lose the next one",
+  ]}
+  correct={1}
+  wrong={[
+    "A streak does not alter probability; confusing that is the gambler's fallacy.",
+    "",
+    "Increasing size because of a streak is an emotional decision, not a statistical one.",
+    "A single loss does not break a system; it is evaluated with a sample.",
+  ]}
+  explanation="Every trade is a new event. What you can control is the size, the stop and the quality of the process."
+/>
+
+<Callout type="tip" title="Exercise">
+Before your next trade, write: "If I repeat this 100 times, what is my expectancy?". If you cannot answer, you do not have a system yet: you have an intuition.
+</Callout>

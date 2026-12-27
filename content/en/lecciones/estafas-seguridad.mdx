@@ -1,0 +1,67 @@
+---
+title: "Scams and security"
+module: "m9"
+order: 5
+minutes: 5
+level: "principiante"
+summary: "In crypto, the most common scam is not a sophisticated hack: it is getting you to hand over your keys or send money yourself."
+objectives:
+  - "Recognise the most frequent scams"
+  - "Protect your seed phrase and your account"
+  - "Apply a golden rule before sending funds"
+dataset: "btc-1d"
+related: ["wallets-custodia", "stablecoins", "caso-luna"]
+tags: ["crypto", "security", "scams"]
+---
+
+The technology can be secure; the weakest link is usually the person. These scams do not require breaking the blockchain: they require you to open the door.
+
+## The most common
+
+1. **Phishing.** A website or message imitates your exchange and asks you to log in.
+2. **Fake support.** Someone contacts you on Telegram or Discord and asks for your seed.
+3. **Rug pull.** A project disappears with the liquidity.
+4. **Guaranteed returns.** "20 % a month with no risk" is a red flag, not an opportunity.
+5. **Pump and dump.** A group coordinates purchases so that you enter late.
+6. **Address poisoning.** You are sent a transaction with a similar address so that you copy the wrong one.
+
+<Scenario
+  situation="A 'support' agent messages you on Telegram: they say your account is at risk and ask for your seed to 'verify it'."
+  options={[
+    { label: "I give it to them: it looks like official support", feedback: "No legitimate support agent asks for your seed. It is a classic scam.", quality: "bad" },
+    { label: "I do not share it and report the message", feedback: "Correct. The seed is the key to your funds; no legitimate party needs it.", quality: "good" },
+    { label: "I give only 6 words to check", feedback: "Part of the seed cannot recover the wallet, but you are revealing information and normalising the risk.", quality: "bad" },
+  ]}
+/>
+
+## Security rules
+
+- The seed is **never** shared, not with support, not with an "admin", not even with your partner.
+- Enable **2FA** with an app, not just SMS.
+- Verify the URL before logging in.
+- Do not sign transactions you do not understand.
+- Be suspicious of any guaranteed return.
+- To move funds, copy the address from a secure source and check the first and last characters.
+
+<Quiz
+  slug="estafas-seguridad"
+  question="Which signal is an almost certain scam?"
+  options={[
+    "They ask for your seed phrase",
+    "They ask for a transaction hash",
+    "They recommend enabling 2FA",
+    "They ask for the account email",
+  ]}
+  correct={0}
+  wrong={[
+    "",
+    "The hash is public and does not give access to funds.",
+    "2FA is a security recommendation.",
+    "The email is not the seed, although it is worth sharing carefully.",
+  ]}
+  explanation="Whoever has your seed has your funds. No legitimate service needs you to hand it over."
+/>
+
+<Callout type="warning" title="The 10-word rule">
+If a message rushes you, promises returns or asks for a secret, stop. Urgency is the scammer's favourite tool.
+</Callout>

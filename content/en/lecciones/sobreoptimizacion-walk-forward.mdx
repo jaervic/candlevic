@@ -1,0 +1,96 @@
+---
+title: "Overfitting and walk-forward: when the past lies"
+module: "m7"
+order: 6
+minutes: 5
+level: "intermedio"
+summary: "Tuning parameters until a backtest looks perfect is easy. The hard part is having it keep working on data you have not seen."
+objectives:
+  - "Recognise overfitting and why it appears"
+  - "Separate training and validation samples"
+  - "Apply basic walk-forward validation"
+dataset: "btc-1d"
+related: ["backtesting", "expectativa-matematica", "errores-comunes"]
+tags: ["strategy", "backtesting", "overfitting"]
+---
+
+A backtest with 12 parameters can look spectacular in the past. It can also be describing the noise of that particular period. That is <Term term="Sobreajuste">overfitting</Term>: a strategy that works on the data you used to design it and fails on the data that follows.
+
+<KeyIdea>
+If you test enough variants, one will win by chance. Out-of-sample validation is what separates an idea from a coincidence.
+</KeyIdea>
+
+## How overfitting sneaks in
+
+1. You test a 20/50 moving average. Then 18/48. Then 22/55.
+2. You add an RSI filter because it improves the last year.
+3. You add a rule to avoid Tuesday dips.
+4. The result goes up. You convince yourself.
+
+Every decision based on the same past reduces your capacity to be surprised. In the end, the strategy has no edge: it has a very precise description of what already happened.
+
+## Training and validation
+
+Split the data before looking at results:
+
+- **Training (in-sample):** this is where you explore and tune.
+- **Validation (out-of-sample):** here you only check. You do not touch parameters.
+- **Final test:** a period you have not used for either of the previous steps.
+
+If you tune after seeing the validation set, it is no longer validation. It is the most common trap.
+
+## Walk-forward in practice
+
+**Walk-forward** moves the window forward over time:
+
+| Block | Train with | Test with |
+|---|---|---|
+| 1 | 2020–2021 | 2022 |
+| 2 | 2021–2022 | 2023 |
+| 3 | 2022–2023 | 2024 |
+| 4 | 2023–2024 | 2025 |
+
+In each block you choose parameters using the past and apply them to the immediate future. If the result holds up reasonably well, there is something worth studying. If it only works in one block, it is probably luck or a market regime.
+
+<Callout type="tip" title="In the lab">
+Change the SMA, RSI or Donchian in the backtest and watch how much the result moves. If small changes wreck it, the strategy is fragile. If you need an exact period for it to win, you do not have an edge: you have a coincidence.
+</Callout>
+
+## Signs you are overfitting
+
+- The result drops sharply when you change a parameter by 10%.
+- You need to explain why Tuesdays do not count.
+- The strategy only works on one asset and one period.
+- You have more parameters than trades.
+- You cannot describe the rule in one sentence.
+- The result gets worse when you add realistic commissions and slippage.
+
+## What to do instead
+
+- Define the rules **before** looking at the results.
+- Use few parameters and round values.
+- Include costs and slippage from the start.
+- Require a minimum sample of trades.
+- Always compare against buy and hold.
+- Validate out of sample and, afterwards, on a demo or paper account.
+
+<DatasetChart dataset="btc-1d" height={220} showVolume caption="A different chart does not fix an overfit strategy. Validation is done with data, not with more indicators." />
+
+<Quiz
+  slug="sobreoptimizacion-walk-forward"
+  question="You tune a strategy until it wins in 2021-2024 and then check 2025. What are you doing?"
+  options={[
+    "Training and out-of-sample validation",
+    "Overfitting if you used 2025 to keep tuning",
+    "Guaranteeing it will work in 2026",
+    "A complete walk-forward",
+  ]}
+  correct={1}
+  explanation="If after seeing 2025 you go back and change parameters, 2025 stops being a clean validation. You are fitting to the past again."
+  wrong={[
+    "That would be the case if you define rules with 2021-2024 and do not touch anything when you see 2025.",
+    "",
+    "No backtest guarantees the future.",
+    "Walk-forward advances several windows, not just one check.",
+  ]}
+/>

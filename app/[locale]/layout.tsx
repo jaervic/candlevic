@@ -45,6 +45,8 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
+  const ogImage =
+    locale === "en" ? "/en/opengraph-image" : "/opengraph-image";
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -61,13 +63,22 @@ export async function generateMetadata({
       type: "website",
       locale: t("ogLocale"),
       siteName: "Candlevic",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: t("ogImageAlt"),
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: t("ogTitle"),
       description: t("ogDescription"),
+      images: [ogImage],
     },
-    manifest: "/manifest.webmanifest",
+    manifest: locale === "en" ? "/manifest-en.webmanifest" : "/manifest.webmanifest",
   };
 }
 

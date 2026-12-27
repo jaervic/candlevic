@@ -1,12 +1,50 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
+import { TerminosEn } from "@/components/legal/en/TerminosEn";
+import { localizedAlternates } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Términos de uso",
-  description:
-    "Condiciones de uso de Candlevic: contenido educativo, riesgo y responsabilidad.",
-};
+type Params = { locale: string };
 
-export default function TerminosPage() {
+const meta = {
+  es: {
+    title: "Términos de uso",
+    description:
+      "Condiciones de uso de Candlevic: contenido educativo, riesgo y responsabilidad.",
+  },
+  en: {
+    title: "Terms of use",
+    description:
+      "Terms of use for Candlevic: educational content, risk and liability.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return {
+    ...meta[locale],
+    alternates: localizedAlternates(locale, "/terminos"),
+  };
+}
+
+export default async function TerminosPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+
+  if (locale === "en") return <TerminosEn />;
+
   return (
     <LegalPage title="Términos de uso" updated="12 de noviembre de 2026">
       <p>

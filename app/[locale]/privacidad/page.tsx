@@ -1,13 +1,51 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LegalPage } from "@/components/legal-page";
+import { PrivacidadEn } from "@/components/legal/en/PrivacidadEn";
+import { localizedAlternates } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Privacidad",
-  description:
-    "Qué datos guarda Candlevic, dónde se guardan y cómo puedes borrarlos.",
-};
+type Params = { locale: string };
 
-export default function PrivacidadPage() {
+const meta = {
+  es: {
+    title: "Privacidad",
+    description:
+      "Qué datos guarda Candlevic, dónde se guardan y cómo puedes borrarlos.",
+  },
+  en: {
+    title: "Privacy",
+    description:
+      "What data Candlevic stores, where it is stored and how you can delete it.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return {
+    ...meta[locale],
+    alternates: localizedAlternates(locale, "/privacidad"),
+  };
+}
+
+export default async function PrivacidadPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+
+  if (locale === "en") return <PrivacidadEn />;
+
   return (
     <LegalPage title="Privacidad" updated="12 de noviembre de 2026">
       <p>

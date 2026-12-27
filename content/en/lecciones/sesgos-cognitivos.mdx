@@ -1,0 +1,67 @@
+---
+title: "The biases that cost you money"
+module: "m8"
+order: 2
+minutes: 6
+level: "intermedio"
+summary: "Your brain is designed to survive, not to trade. These biases show up in almost every journal that loses money."
+objectives:
+  - "Recognise the most expensive biases in trading"
+  - "Spot the disposition effect in your own journal"
+  - "Create rules that reduce the impact of bias"
+dataset: "btc-1d"
+related: ["procesar-perdidas", "diario-de-trading", "fomo-tilt"]
+tags: ["psychology", "biases", "decision-making"]
+---
+
+You are not irrational: you are human. The problem is that the mental shortcuts that save us in daily life ruin us in the market.
+
+| Bias | How it shows up | Antidote |
+|---|---|---|
+| **Loss aversion** | Losing 100 hurts more than winning 100 feels good | Define risk before entering |
+| **Disposition effect** | You close winners quickly and hold on to losers | Written exit rules |
+| **Anchoring** | "I bought at 100, I will not sell at 80" | Your entry price is irrelevant to the market |
+| **Confirmation** | You look for news that supports your idea | Write down the opposite thesis |
+| **Recency** | "The last 3 candles are the trend" | Look at more context |
+| **Overconfidence** | "I have figured it out now" | Journal and keep size constant |
+| **Outcome bias** | "I won, so it was right" | Judge the process, not the P&L |
+
+## The most expensive one: disposition
+
+You cut the winner because you want to lock in a win, and you hold the loser because selling would mean admitting you were wrong. The result is a portfolio of losses and a track record of small gains.
+
+<Scenario
+  situation="You bought at 100. It is now at 80 and your original thesis no longer holds. What do you do?"
+  options={[
+    { label: "Wait for it to get back to 100 to sell", feedback: "That is anchoring: the market does not know what price you bought at. Your decision should depend on the current thesis, not on your entry.", quality: "bad" },
+    { label: "Review whether the thesis is still alive and, if not, close", feedback: "Correct. The question is not 'how much did I lose?' but 'would I buy here today with the information I have now?'.", quality: "good" },
+    { label: "Buy more to lower my average price", feedback: "Averaging down without a new thesis increases risk, it does not reduce it.", quality: "bad" },
+  ]}
+/>
+
+<KeyIdea>
+The price you bought at is history. The only useful question is: would I open this position again today, at this price and with this information?
+</KeyIdea>
+
+<Quiz
+  slug="sesgos-cognitivos"
+  question="You cut your winners quickly and hold on to your losers. Which bias is it?"
+  options={[
+    "Confirmation bias",
+    "Disposition effect",
+    "Anchoring",
+    "Overconfidence",
+  ]}
+  correct={1}
+  wrong={[
+    "Confirmation bias is seeking information that supports your idea.",
+    "",
+    "Anchoring is getting stuck on a reference price.",
+    "Overconfidence is overestimating your skill.",
+  ]}
+  explanation="The disposition effect pushes you to realise gains quickly and avoid realising losses. It is one of the most common causes of negative expected value."
+/>
+
+<Callout type="warning" title="The thesis rule">
+If you cannot write in two lines why you are still in the trade, you do not have a thesis: you have a hope.
+</Callout>

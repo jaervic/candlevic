@@ -1,0 +1,72 @@
+---
+title: "Your one-page trading plan"
+module: "m7"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "A plan does not predict the future: it decides in advance what you do in each scenario. If it does not fit on one page, it is not a plan."
+objectives:
+  - "Define horizon, assets, risk, entry, stop and target"
+  - "Understand why size is calculated from the stop"
+  - "Write rules you can execute under pressure"
+dataset: "spy-1d"
+related: ["stop-loss", "ratio-riesgo-beneficio", "diario-de-trading"]
+tags: ["strategy", "plan", "process"]
+---
+
+Most bad decisions are not made for lack of analysis, but for lack of a written plan **before** the price moves. When money is at stake, the brain looks for certainty; the plan exists so you do not have to improvise.
+
+<DatasetChart dataset="spy-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="A plan does not remove uncertainty: it defines how you will move through it." />
+
+## The six blocks
+
+1. **Horizon.** Intraday, days, weeks or months? Define the timeframe and the noise you are going to ignore.
+2. **Assets.** What will you trade and why? Fewer assets means better monitoring.
+3. **Risk per trade.** A percentage of capital, not a random amount. 1% is a sensible starting point.
+4. **Entry.** A specific condition, not a hunch. Example: a pullback to the 50-period moving average within an uptrend.
+5. **Stop.** Where your idea is invalidated. It is defined before calculating size.
+6. **Target and rules.** Minimum risk/reward ratio, maximum number of trades, what not to do.
+
+<PlanBuilder />
+
+## Order matters
+
+First you define **how much you can lose**, then where the stop goes, and finally the size. If you do it the other way around, risk becomes a consequence of size rather than a decision.
+
+<KeyIdea>
+If you cannot explain your trade in one sentence — entry, stop, target and risk — you do not have a plan: you have an intention.
+</KeyIdea>
+
+## Before pressing buy
+
+<StepList
+  steps={[
+    { title: "Check the context", body: "Trend, levels and relevant news. If there is no context, there is no trade." },
+    { title: "Calculate the risk", body: "Capital × risk %. Then, size = risk / distance to stop." },
+    { title: "Write down the trade", body: "Asset, direction, entry, stop, target and why. If it does not fit on one line, something is extra." },
+    { title: "Accept the loss", body: "Before entering, imagine the stop being hit. If it does not feel acceptable, reduce the size." },
+  ]}
+/>
+
+<Quiz
+  slug="plan-de-trading"
+  question="What is the correct order before opening a trade?"
+  options={[
+    "Choose the asset, then the size, and finally the stop",
+    "Define risk and stop before calculating the size",
+    "Buy first and decide the stop if the price falls",
+    "Copy someone else's plan",
+  ]}
+  correct={1}
+  wrong={[
+    "Size is calculated from the stop; if you choose size first, risk is left to chance.",
+    "",
+    "Deciding the stop afterwards is improvising; risk is no longer controlled.",
+    "Someone else's plan can serve as a reference, but it does not know your capital, your time or your tolerance.",
+  ]}
+  explanation="First the maximum risk, then the technical stop, and finally the size. That way the loss is bounded before you enter."
+/>
+
+<Callout type="tip" title="Exercise">
+Fill in the plan above with your real data and download it. Read it again in a week: if it feels too complicated, trim it.
+</Callout>

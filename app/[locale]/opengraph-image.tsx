@@ -1,12 +1,40 @@
 import { ImageResponse } from "next/og";
 import { getLessons } from "@/lib/content";
 
-export const alt = "Candlevic — Aprende trading viendo velas";
+export const alt = "Candlevic — Learn trading by reading candlesticks";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
-  const lessonCount = getLessons().length;
+const COPY = {
+  es: {
+    title: "Aprende trading viendo velas",
+    subtitle:
+      "Lecciones cortas, gráficos interactivos y práctica guiada. Gratis y sin registro.",
+    lessons: (count: number) => `${count} lecciones`,
+    lab: "Laboratorio",
+    demo: "Trading demo",
+    locale: "es_ES",
+  },
+  en: {
+    title: "Learn trading by reading candlesticks",
+    subtitle:
+      "Short lessons, interactive charts and guided practice. Free and no sign-up.",
+    lessons: (count: number) => `${count} lessons`,
+    lab: "Lab",
+    demo: "Demo trading",
+    locale: "en_US",
+  },
+} as const;
+
+export default async function Image({
+  params,
+}: {
+  params?: Promise<{ locale?: string }>;
+} = {}) {
+  const resolved = params ? await params : undefined;
+  const locale = resolved?.locale === "en" ? "en" : "es";
+  const copy = COPY[locale];
+  const lessonCount = getLessons(locale).length;
 
   return new ImageResponse(
     (
@@ -61,7 +89,7 @@ export default async function Image() {
               maxWidth: 940,
             }}
           >
-            Aprende trading viendo velas
+            {copy.title}
           </div>
           <div
             style={{
@@ -71,8 +99,7 @@ export default async function Image() {
               lineHeight: 1.35,
             }}
           >
-            Lecciones cortas, gráficos interactivos y práctica guiada. Gratis y
-            sin registro.
+            {copy.subtitle}
           </div>
         </div>
 
@@ -84,11 +111,11 @@ export default async function Image() {
             color: "#f0b429",
           }}
         >
-          <span>{lessonCount} lecciones</span>
+          <span>{copy.lessons(lessonCount)}</span>
           <span>·</span>
-          <span>Laboratorio</span>
+          <span>{copy.lab}</span>
           <span>·</span>
-          <span>Trading demo</span>
+          <span>{copy.demo}</span>
         </div>
       </div>
     ),

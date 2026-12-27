@@ -1,0 +1,69 @@
+---
+title: "Drawdown and risk of ruin"
+module: "m6"
+order: 4
+minutes: 5
+level: "intermedio"
+summary: "Surviving is not a motivational phrase: it is a mathematical decision about the size of each trade."
+objectives:
+  - "Calculate drawdown and the recovery required"
+  - "Understand risk of ruin"
+  - "Adjust your size to stay in the game"
+dataset: "btc-bear-2022"
+related: ["stop-loss", "psicologia-drawdown", "ratio-riesgo-beneficio"]
+tags: ["risk", "drawdown", "survival"]
+---
+
+**Drawdown** is the decline from your account's peak to the subsequent low. It is not a one-off loss: it is accumulated pain. And the larger it is, the harder it is to recover from.
+
+<DatasetChart dataset="btc-bear-2022" from={150} to={426} height={220} showVolume caption="BTC in 2022: a drawdown of more than 75 %. Recovering from it required multiplying the account by four." />
+
+## The math of recovery
+
+| Drawdown | Recovery required |
+|---|---|
+| −10 % | +11.1 % |
+| −25 % | +33.3 % |
+| −50 % | +100 % |
+| −75 % | +300 % |
+| −90 % | +900 % |
+
+<RiskCalculator />
+
+## Risk of ruin
+
+Risk of ruin is the probability of losing so much capital that you can no longer keep trading. It increases with:
+
+- More risk per trade.
+- Less capital.
+- Longer losing streaks.
+- Leverage.
+
+With 1 % risk per trade, a streak of 10 losses leaves you at approximately −9.6 %. With 10 %, it leaves you at −65 %. The same streak, two different futures.
+
+<Callout type="info" title="The rule almost nobody follows">
+If your strategy has positive expectancy, small size lets you reach the next opportunity. Large size takes you out before the edge has a chance to materialise.
+</Callout>
+
+<Quiz
+  slug="drawdown-riesgo-ruina"
+  question="What reduces risk of ruin the most?"
+  options={[
+    "Increasing size to recover faster",
+    "Lowering risk per trade",
+    "Trading more often",
+    "Removing the stop so you do not close at a loss",
+  ]}
+  correct={1}
+  wrong={[
+    "Increasing size accelerates ruin if the streak continues.",
+    "",
+    "Trading more often without an edge increases costs and exposure.",
+    "Removing the stop turns a controlled loss into an unlimited loss.",
+  ]}
+  explanation="Risk per trade is the variable that most controls survival. Reducing it lets you endure streaks and reach the statistical edge."
+/>
+
+<KeyIdea>
+The goal of risk management is not to maximise the profit of one trade: it is to make sure you still exist when the good streak arrives.
+</KeyIdea>

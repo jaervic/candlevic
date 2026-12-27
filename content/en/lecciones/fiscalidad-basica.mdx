@@ -1,0 +1,127 @@
+---
+title: "Basic taxation: what you keep after tax"
+module: "m1"
+order: 6
+minutes: 5
+level: "intermedio"
+summary: "The return you see is not what reaches your pocket. Taxable events, losses, FIFO and common mistakes, with a clear warning: this is not tax advice."
+objectives:
+  - "Understand which transactions trigger a taxable event"
+  - "Tell gains, losses and income apart"
+  - "Keep the records you need to file without surprises"
+dataset: "spy-1d"
+related: ["costes", "dca-vs-trading", "acciones-y-cripto", "expectativas-realistas"]
+tags: ["fundamentals", "taxation", "taxes"]
+---
+
+<Callout type="warning" title="This is not tax advice">
+This lesson explains general concepts for educational purposes, with a focus on Spain. Rules vary by country, year and personal situation. Do not use it to calculate your tax return: consult the Spanish Tax Agency (Agencia Tributaria) or a tax adviser.
+</Callout>
+
+A 20% return does not mean 20% more in your account. Taxes, fees and when you sell change the outcome. Ignoring them is like running a backtest without costs: the number looks pretty and is useless.
+
+<KeyIdea>
+You are not taxed for "holding" an investment, but when a taxable event occurs: you sell, receive a dividend or earn income. Paper gains do not pay tax; a sale does.
+</KeyIdea>
+
+## What usually triggers a taxable event
+
+- **Selling an asset** at a gain or loss.
+- **Receiving dividends** or interest.
+- **Swapping one crypto for another**, even if you never touch euros.
+- **Earning income** from staking, mining, airdrops or lending, depending on the case.
+- **Selling a fund or ETF** and realising the capital gain.
+
+Buying and holding usually does not trigger a tax by itself. But every sale, even if you immediately reinvest, can be a taxable event.
+
+## Gains and losses
+
+The gain is the difference between the sale price and the purchase price, minus directly related expenses: commissions, custody and, depending on the case, other costs.
+
+Simplified example:
+
+| Item | Amount |
+|---|---|
+| Purchase of 10 shares | €1,000 |
+| Purchase commission | €5 |
+| Sale | €1,200 |
+| Sale commission | €5 |
+| Gross gain | €190 |
+
+If the applicable rate were 20%, you would pay €38 and be left with €152 before inflation. The actual rate depends on your taxable income and on the country.
+
+## Losses: not all offset the same way
+
+Losses can offset gains, but with rules and limits. Do not assume that a crypto loss automatically offsets your salary or a gain of another kind.
+
+In addition, some countries have anti-abuse rules: if you sell at a loss and buy back the same security within a short period, the loss may not count the way you expected. Check the rules before placing "tax-only" trades.
+
+<Callout type="warning" title="Don't let tax drive your strategy">
+Selling a good position just to "harvest" a loss, or holding a bad one just to avoid paying tax, usually turns out expensive. First decide on investment grounds; then optimise the tax side with professional help.
+</Callout>
+
+## FIFO and transaction records
+
+With several lots of the same asset, many countries apply **FIFO** (first in, first out): the first purchase is the first one sold. That changes the gain you declare.
+
+Keep, at a minimum:
+
+- Date and time of every purchase and sale.
+- Quantity and price in euros.
+- Commissions and expenses.
+- Exchange rate if you traded in another currency.
+- Origin and destination of transfers.
+- Income from dividends, interest, staking or airdrops.
+
+A trading journal is useful for this and for reviewing your decisions. Don't delete it when the year ends.
+
+## Crypto: the detail that surprises
+
+In Spain, swapping one crypto for another is usually a capital transfer (alteración patrimonial): you sell one and buy another, even if you never see euros. Using crypto to pay for goods or services can also be taxable.
+
+It is not the same:
+
+- **Buying with euros and holding:** normally no tax is due until you sell.
+- **Swapping BTC for ETH:** can produce a gain or a loss.
+- **Receiving staking or mining rewards:** may be income, not a capital gain.
+- **Moving coins between your own wallets:** should not be a sale, but document the origin.
+
+## Funds, ETFs and transfers
+
+In Spain, **investment funds** allow you to transfer money from one fund to another without paying tax on the capital gain at that moment. **Listed ETFs** do not have that transfer regime: selling an ETF realises the gain.
+
+That difference can matter more than a 0.1% fee. Before choosing a product, look at how it is taxed, not just its TER.
+
+## Common mistakes
+
+- Not recording commissions and declaring a larger gain.
+- Forgetting that swapping crypto for crypto can be taxable.
+- Selling at a loss and buying back without knowing the anti-abuse rules.
+- Mixing personal and investment accounts.
+- Waiting until the last day to reconstruct the year from incomplete statements.
+- Comparing products without looking at their tax treatment.
+
+<DatasetChart dataset="spy-1d" height={210} overlays={[{ type: "sma", period: 50 }]} caption="The return on the chart is gross. Your net return depends on costs, taxes and when you sell." />
+
+<Quiz
+  slug="fiscalidad-basica"
+  question="You buy BTC and months later swap it for ETH without going through euros. What usually happens for tax purposes in Spain?"
+  options={[
+    "Nothing: there was no sale in euros",
+    "It can be a capital transfer and generate a gain or loss",
+    "It is only taxable if you exceed €10,000",
+    "It is always taxed as a dividend",
+  ]}
+  correct={1}
+  explanation="Swapping one crypto for another is usually treated as a disposal: you value what you give up and compare it with its cost. You do not need to convert to euros for the taxable event to exist."
+  wrong={[
+    "You do not need to go through euros: the swap can be a taxable event.",
+    "",
+    "There is no general €10,000 threshold for this transaction.",
+    "Dividends are income from shares, not a crypto swap.",
+  ]}
+/>
+
+<Callout type="tip" title="December checklist">
+Before closing the year, review your transactions, commissions, pending losses and income. If in doubt, ask an adviser with your real figures. Peace of mind is also a form of return.
+</Callout>

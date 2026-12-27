@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { GLOSSARY_EN, GLOSSARY_CATEGORIES_EN } from "./en/glosario";
+
 export type GlossaryCategory =
   | "fundamentos"
   | "tecnico"
@@ -93,3 +96,11 @@ export const GLOSSARY_CATEGORIES: {
   { id: "riesgo", label: "Riesgo" },
   { id: "cripto", label: "Cripto" },
 ];
+
+export function getGlossary(locale: Locale = "es") {
+  return locale === "en" ? GLOSSARY_EN : GLOSSARY;
+}
+
+export function getGlossaryCategories(locale: Locale = "es") {
+  return locale === "en" ? GLOSSARY_CATEGORIES_EN : GLOSSARY_CATEGORIES;
+}

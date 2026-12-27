@@ -1,0 +1,68 @@
+---
+title: "Wallets and custody: your keys, your coins"
+module: "m9"
+order: 1
+minutes: 5
+level: "principiante"
+summary: "In crypto, the most important question is not what you buy, but who controls the keys. 'Not your keys, not your coins'."
+objectives:
+  - "Distinguish exchange custody from self-custody"
+  - "Understand what a seed phrase is and how to protect it"
+  - "Recognise counterparty risk"
+dataset: "btc-1d"
+related: ["stablecoins", "estafas-seguridad", "caso-luna"]
+tags: ["crypto", "custody", "wallets"]
+---
+
+When you buy bitcoin on an exchange, you do not have bitcoin in your wallet: you have a promise from the exchange. The bitcoin is in their wallets. You have an account.
+
+<Callout type="danger" title="The phrase that sums it up">
+*Not your keys, not your coins.* If you do not control the private key, you do not control the asset.
+</Callout>
+
+## Two forms of custody
+
+| | Exchange (CEX) | Self-custody |
+|---|---|---|
+| Who controls the keys | The exchange | You |
+| Ease of use | High | Medium |
+| Main risk | Bankruptcy, hack, account freeze | Losing the seed or falling for a scam |
+| Recovery | Depends on the exchange | Depends on your seed |
+
+Neither is "free". The exchange gives you convenience and takes on custody; you take on counterparty risk. <Term term="Custodia">Self-custody</Term> gives you control and demands responsibility.
+
+## The seed phrase
+
+It is a list of 12 or 24 words that lets you recover your wallet. **Never share it, never photograph it and never type it into a chat.** Whoever has it controls the funds.
+
+<Scenario
+  situation="You receive a message from your exchange's 'support': they ask for your seed phrase to verify your wallet."
+  options={[
+    { label: "I give it to them: it is official support", feedback: "No legitimate support team asks for your seed. It is a classic scam.", quality: "bad" },
+    { label: "I do not share it and I report the message", feedback: "Correct. The seed is the key to your funds; nobody legitimate needs it.", quality: "good" },
+    { label: "I give them only 6 of the 12 words", feedback: "Part of the seed cannot recover the wallet, but you are revealing information and normalising the risk.", quality: "bad" },
+  ]}
+/>
+
+<Quiz
+  slug="wallets-custodia"
+  question="On a centralised exchange, who controls the keys to your funds?"
+  options={[
+    "You, because you have the app installed",
+    "The exchange, because it custodies the keys",
+    "The regulator",
+    "Nobody",
+  ]}
+  correct={1}
+  wrong={[
+    "Having the app does not mean controlling the keys; the exchange custodies them.",
+    "",
+    "The regulator supervises, it does not custody your funds.",
+    "Someone controls them: the exchange.",
+  ]}
+  explanation="On an exchange, custody belongs to the exchange. If you want real control, you need a wallet with your own keys."
+/>
+
+<KeyIdea>
+If you cannot explain where your keys are and who controls them, you do not know where your money is.
+</KeyIdea>

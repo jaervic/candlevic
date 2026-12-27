@@ -2,14 +2,19 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import {
-  GLOSSARY,
-  GLOSSARY_CATEGORIES,
+  getGlossary,
+  getGlossaryCategories,
   type GlossaryCategory,
 } from "@/content/glosario";
 import { LearnTabs } from "@/components/learn/learn-tabs";
 
 export default function GlosarioPage() {
+  const locale = useLocale() as "es" | "en";
+  const t = useTranslations("Glossary");
+  const glossary = getGlossary(locale);
+  const categories = getGlossaryCategories(locale);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<GlossaryCategory | "todas">("todas");
 
@@ -25,7 +30,7 @@ export default function GlosarioPage() {
       .replace(/[\u0300-\u036f]/g, "")
       .trim();
 
-    return GLOSSARY.filter((term) => {
+    return glossary.filter((term) => {
       if (category !== "todas" && term.category !== category) return false;
       if (!q) return true;
       const haystack = `${term.term} ${term.definition} ${(term.aliases ?? []).join(" ")}`
@@ -33,18 +38,20 @@ export default function GlosarioPage() {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
       return haystack.includes(q);
-    }).sort((a, b) => a.term.localeCompare(b.term, "es"));
-  }, [query, category]);
+    }).sort((a, b) => a.term.localeCompare(b.term, locale));
+  }, [query, category, glossary, locale]);
 
   return (
     <div className="space-y-5">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Aprender
+          {t("kicker")}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Glosario</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          {GLOSSARY.length} términos explicados sin jerga innecesaria.
+          {t("description", { count: glossary.length })}
         </p>
       </header>
 
@@ -56,9 +63,9 @@ export default function GlosarioPage() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar: soporte, RSI, funding…"
+            placeholder={t("placeholder")}
             className="h-10 w-full bg-transparent text-[13px] text-fg outline-none placeholder:text-faint"
-            aria-label="Buscar en el glosario"
+            aria-label={t("searchLabel")}
           />
         </label>
 
@@ -71,9 +78,9 @@ export default function GlosarioPage() {
                 : "border-line bg-surface text-muted hover:text-fg"
             }`}
           >
-            Todas
+            {t("all")}
           </button>
-          {GLOSSARY_CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}
@@ -92,7 +99,7 @@ export default function GlosarioPage() {
       <div className="overflow-hidden rounded-2xl border border-line bg-surface">
         {results.length === 0 && (
           <p className="px-4 py-6 text-center text-[12px] text-faint">
-            No hay resultados para “{query}”.
+            {t("noResults", { query })}
           </p>
         )}
         {results.map((term, i) => (
@@ -103,7 +110,7 @@ export default function GlosarioPage() {
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-[13.5px] font-semibold">{term.term}</h2>
               <span className="shrink-0 text-[10px] uppercase tracking-wider text-faint">
-                {GLOSSARY_CATEGORIES.find((c) => c.id === term.category)?.label}
+                {categories.find((c) => c.id === term.category)?.label}
               </span>
             </div>
             <p className="mt-1 text-[12.5px] leading-relaxed text-muted">

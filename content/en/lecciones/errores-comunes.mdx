@@ -1,0 +1,65 @@
+---
+title: "The 7 mistakes everyone repeats"
+module: "m7"
+order: 4
+minutes: 5
+level: "principiante"
+summary: "They are not analysis mistakes: they are process mistakes. Recognising them is more profitable than learning another indicator."
+objectives:
+  - "Identify the mistakes that cost the most in your account"
+  - "Understand why leverage and stops are critical"
+  - "Create personal rules to avoid them"
+dataset: "btc-bear-2022"
+related: ["stop-loss", "apalancamiento", "fomo-tilt"]
+tags: ["mistakes", "process", "risk"]
+---
+
+After reading hundreds of journals, the mistakes repeat themselves. Almost none of them have anything to do with not knowing how to draw a line.
+
+## The seven
+
+1. **Risking too much per trade.** 10 % per trade turns a normal streak into a destroyed account.
+2. **Trading without a stop.** It is not bravery: it is letting a loss decide for you.
+3. **Moving the stop so you do not lose.** It turns a controlled loss into an open-ended loss.
+4. **Revenge after a loss.** The market does not know it owes you anything.
+5. **FOMO.** Entering late, without a plan, because "it's moving".
+6. **Overtrading.** More trades do not mean more opportunities; sometimes they mean more costs and more noise.
+7. **Not keeping a journal.** Without a record, you repeat the same mistake with a different excuse.
+
+<DatasetChart dataset="btc-bear-2022" from={150} to={426} height={220} showVolume caption="In a downtrend, every bounce looked like an opportunity. Many were just a pause before the fall continued." />
+
+<Scenario
+  situation="You have had three losses in a row and a setup that is not in your plan appears. What do you do?"
+  options={[
+    { label: "Enter bigger to recover what I lost", feedback: "That is revenge trading with emotional leverage. The probability does not change just because you have lost.", quality: "bad" },
+    { label: "Close the platform and review the plan", feedback: "Correct. After several losses, the best trade is usually no trade.", quality: "good" },
+    { label: "Enter small 'just to rebuild confidence'", feedback: "If it is not in the plan, it is still an emotional trade, even if it is small.", quality: "neutral" },
+  ]}
+/>
+
+<KeyIdea>
+The expensive mistakes are not the ones that make you lose one trade: they are the ones that make you lose your ability to keep trading.
+</KeyIdea>
+
+<Quiz
+  slug="errores-comunes"
+  question="Which of these mistakes destroys an account fastest?"
+  options={[
+    "Not using a stop so you do not close at a loss",
+    "Risking too much per trade",
+    "Making few trades",
+    "Writing down your plan",
+  ]}
+  correct={1}
+  wrong={[
+    "Without a stop, a loss can become a catastrophe, but excessive size accelerates ruin in just a few trades.",
+    "",
+    "Making few trades can be a virtue if they are selective.",
+    "Writing down your plan is a good practice, not a mistake.",
+  ]}
+  explanation="Excessive size turns a normal streak into an irreversible loss. It is the mistake with the greatest mathematical impact."
+/>
+
+<Callout type="warning" title="The chair rule">
+If after a loss you feel an urge to enter, get up from the chair. Urgency is a sign of tilt, not of opportunity.
+</Callout>

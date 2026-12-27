@@ -1,4 +1,7 @@
-import { GLOSSARY } from "@/content/glosario";
+"use client";
+
+import { useLocale } from "next-intl";
+import { getGlossary } from "@/content/glosario";
 
 export function Term({
   term,
@@ -7,8 +10,9 @@ export function Term({
   term: string;
   children?: React.ReactNode;
 }) {
+  const locale = useLocale() as "es" | "en";
   const normalized = term.toLowerCase();
-  const entry = GLOSSARY.find(
+  const entry = getGlossary(locale).find(
     (item) =>
       item.term.toLowerCase() === normalized ||
       (item.aliases ?? []).some((alias) => alias.toLowerCase() === normalized),

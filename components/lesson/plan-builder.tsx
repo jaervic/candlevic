@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ClipboardCopy, Download } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 type Plan = {
   horizonte: string;
@@ -14,52 +15,58 @@ type Plan = {
   reglaExtra: string;
 };
 
-const DEFAULTS: Plan = {
-  horizonte: "Semanas",
-  activos: "BTC/USDT, SPY",
-  riesgo: "1",
-  maxOps: "2",
-  entrada: "Pullback a la media de 50 dentro de una tendencia alcista",
-  stop: "Por debajo del último mínimo relevante",
-  objetivo: "2R",
-  reglaExtra: "No operar durante los 15 minutos posteriores a una noticia macro",
-};
+
 
 const KEY = "candlevic:plan:v1";
 
-function toMarkdown(plan: Plan) {
-  return `# Mi plan de trading
+function toMarkdown(
+  plan: Plan,
+  t: ReturnType<typeof useTranslations<"Plan">>,
+) {
+  return `# ${t("mdTitle")}
 
-- **Horizonte:** ${plan.horizonte}
-- **Activos:** ${plan.activos}
-- **Riesgo por operación:** ${plan.riesgo}%
-- **Máximo de operaciones:** ${plan.maxOps} al día
-- **Entrada:** ${plan.entrada}
-- **Stop:** ${plan.stop}
-- **Objetivo:** ${plan.objetivo}
-- **Regla extra:** ${plan.reglaExtra}
+- **${t("mdHorizonte")}:** ${plan.horizonte}
+- **${t("mdActivos")}:** ${plan.activos}
+- **${t("mdRiesgo")}:** ${plan.riesgo}%
+- **${t("mdMaxOps")}:** ${plan.maxOps} ${t("mdDia")}
+- **${t("mdEntrada")}:** ${plan.entrada}
+- **${t("mdStop")}:** ${plan.stop}
+- **${t("mdObjetivo")}:** ${plan.objetivo}
+- **${t("mdRegla")}:** ${plan.reglaExtra}
 
-## Checklist antes de entrar
-- [ ] Tengo un stop definido y sé cuánto pierdo.
-- [ ] El tamaño respeta mi ${plan.riesgo}% de riesgo.
-- [ ] No estoy operando por FOMO ni por venganza.
-- [ ] La operación encaja con mi plan escrito.
+## ${t("mdChecklist")}
+- [ ] ${t("mdCheck1")}
+- [ ] ${t("mdCheck2", { riesgo: plan.riesgo })}
+- [ ] ${t("mdCheck3")}
+- [ ] ${t("mdCheck4")}
 
-> Regla de oro: si no puedo explicar la operación en una frase, no la hago.
+> ${t("mdGolden")}
 `;
 }
 
 export function PlanBuilder() {
-  const [plan, setPlan] = useState<Plan>(DEFAULTS);
+  const t = useTranslations("Plan");
+  const defaults: Plan = {
+    horizonte: t("optWeeks"),
+    activos: t("defaultAssets"),
+    riesgo: "1",
+    maxOps: "2",
+    entrada: t("defaultEntry"),
+    stop: t("defaultStop"),
+    objetivo: t("defaultTarget"),
+    reglaExtra: t("defaultExtra"),
+  };
+  const [plan, setPlan] = useState<Plan>(defaults);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setPlan({ ...DEFAULTS, ...(JSON.parse(raw) as Plan) });
+      if (raw) setPlan({ ...defaults, ...(JSON.parse(raw) as Plan) });
     } catch {
       /* almacenamiento no disponible */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function update<K extends keyof Plan>(key: K, value: Plan[K]) {
@@ -77,17 +84,17 @@ export function PlanBuilder() {
 
   function copy() {
     navigator.clipboard
-      .writeText(toMarkdown(plan))
+      .writeText(toMarkdown(plan, t))
       .then(() => setSaved(true))
       .catch(() => setSaved(false));
   }
 
   function download() {
-    const blob = new Blob([toMarkdown(plan)], { type: "text/markdown" });
+    const blob = new Blob([toMarkdown(plan, t)], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "mi-plan-de-trading.md";
+    a.download = t("fileName");
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -100,24 +107,24 @@ export function PlanBuilder() {
   }[] = [
     {
       key: "horizonte",
-      label: "Horizonte",
-      options: ["Intradía", "Días", "Semanas", "Meses"],
+      label: t("horizon"),
+      options: [t("optIntraday"), t("optDays"), t("optWeeks"), t("optMonths")],
     },
-    { key: "activos", label: "Activos" },
-    { key: "riesgo", label: "Riesgo por operación (%)", type: "number" },
-    { key: "maxOps", label: "Máximo de operaciones al día", type: "number" },
-    { key: "entrada", label: "Regla de entrada" },
-    { key: "stop", label: "Stop" },
-    { key: "objetivo", label: "Objetivo" },
-    { key: "reglaExtra", label: "Regla extra" },
+    { key: "activos", label: t("assets") },
+    { key: "riesgo", label: t("riskPerTrade"), type: "number" },
+    { key: "maxOps", label: t("maxOps"), type: "number" },
+    { key: "entrada", label: t("entryRule") },
+    { key: "stop", label: t("stop") },
+    { key: "objetivo", label: t("target") },
+    { key: "reglaExtra", label: t("extraRule") },
   ];
 
   return (
     <div className="my-6 rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[13px] font-semibold">Tu plan en una página</p>
+        <p className="text-[13px] font-semibold">{t("title")}</p>
         <span className="text-[10px] text-faint">
-          {saved ? "Guardado en este dispositivo" : "Se guarda solo"}
+          {saved ? t("saved") : t("autoSaved")}
         </span>
       </div>
 
@@ -154,16 +161,19 @@ export function PlanBuilder() {
 
       <div className="mt-3 rounded-xl border border-accent/20 bg-accent/5 p-3 text-[12px] leading-relaxed text-fg/90">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-accent">
-          Resumen
+          {t("summary")}
         </p>
         <p className="mt-1">
-          Opero en <strong>{plan.horizonte.toLowerCase()}</strong> con{" "}
-          <strong>{plan.activos}</strong>. Arriesgo{" "}
-          <strong>{plan.riesgo}%</strong> por operación y hago como máximo{" "}
-          <strong>{plan.maxOps}</strong> al día. Entro cuando{" "}
-          {plan.entrada.toLowerCase()}, pongo el stop{" "}
-          {plan.stop.toLowerCase()} y busco {plan.objetivo}.{" "}
-          {plan.reglaExtra}.
+          {t("summaryText", {
+            horizonte: plan.horizonte.toLowerCase(),
+            activos: plan.activos,
+            riesgo: plan.riesgo,
+            maxOps: plan.maxOps,
+            entrada: plan.entrada.toLowerCase(),
+            stop: plan.stop.toLowerCase(),
+            objetivo: plan.objetivo,
+            reglaExtra: plan.reglaExtra,
+          })}
         </p>
       </div>
 
@@ -173,14 +183,14 @@ export function PlanBuilder() {
           onClick={copy}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 text-[12px] text-muted transition-colors hover:text-fg"
         >
-          <ClipboardCopy className="h-3.5 w-3.5" /> Copiar
+          <ClipboardCopy className="h-3.5 w-3.5" /> {t("copy")}
         </button>
         <button
           type="button"
           onClick={download}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 text-[12px] text-muted transition-colors hover:text-fg"
         >
-          <Download className="h-3.5 w-3.5" /> Descargar .md
+          <Download className="h-3.5 w-3.5" /> {t("download")}
         </button>
       </div>
     </div>

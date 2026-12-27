@@ -16,7 +16,32 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
-  return { alternates: localizedAlternates(locale, "/") };
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const ogImage = locale === "en" ? "/en/opengraph-image" : "/opengraph-image";
+  return {
+    alternates: localizedAlternates(locale, "/"),
+    openGraph: {
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+      type: "website",
+      locale: t("ogLocale"),
+      siteName: "Candlevic",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: t("ogImageAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+      images: [ogImage],
+    },
+  };
 }
 
 export default async function HomePage({

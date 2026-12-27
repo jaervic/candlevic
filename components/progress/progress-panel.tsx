@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
   ArrowRight,
@@ -57,6 +57,7 @@ export function ProgressPanel({
   modules: ProgressModule[];
 }) {
   const t = useTranslations("Progress");
+  const locale = useLocale() as "es" | "en";
   const hydrated = useHydrated();
   const lessons = useProgress((s) => s.lessons);
   const streak = useProgress((s) => s.streak.current);
@@ -313,7 +314,12 @@ export function ProgressPanel({
       </header>
 
       <section className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4">
-        <ProgressRing value={level.progress} size={76} stroke={6}>
+        <ProgressRing
+          value={level.progress}
+          size={76}
+          stroke={6}
+          label={t("levelProgress")}
+        >
           <div className="text-center">
             <p className="num text-[16px] font-semibold leading-none">
               {hydrated ? level.level : 1}
@@ -568,7 +574,7 @@ export function ProgressPanel({
       <p className="text-[10px] text-faint">
         {t("startedAt", {
           date: hydrated
-            ? formatDate(useProgress.getState().startedAt)
+            ? formatDate(useProgress.getState().startedAt, locale)
             : "—",
         })}
       </p>

@@ -1,3 +1,6 @@
+import type { Locale } from "@/i18n/routing";
+import { BOOKS_EN } from "./en/biblioteca";
+
 export type Book = {
   slug: string;
   title: string;
@@ -204,6 +207,10 @@ export const BOOKS: Book[] = [
   },
 ];
 
-export function getBook(slug: string) {
-  return BOOKS.find((b) => b.slug === slug);
+export function getBooks(locale: Locale = "es") {
+  return locale === "en" ? BOOKS_EN : BOOKS;
+}
+
+export function getBook(slug: string, locale: Locale = "es") {
+  return getBooks(locale).find((b) => b.slug === slug);
 }

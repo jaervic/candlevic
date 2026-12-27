@@ -1,0 +1,61 @@
+---
+title: "Identity, comparison and patience"
+module: "m8"
+order: 8
+minutes: 4
+level: "principiante"
+summary: "Trading has an identity component: who you think you are when you win and when you lose. Social media amplifies comparison."
+objectives:
+  - "Understand how identity affects decisions"
+  - "Avoid comparing yourself with results you cannot verify"
+  - "Define exit rules and rules for patience"
+dataset: "btc-1d"
+related: ["proceso-vs-resultado", "expectativas-realistas", "rutina-diario-emocional"]
+tags: ["psychology", "identity", "patience"]
+---
+
+On social media you see the result, not the risk. You see the trade that worked, not the ten that paid for it, nor the account that was lost before.
+
+<Scenario
+  situation="You see someone on social media showing a +300% month. What do you do?"
+  options={[
+    { label: "Try to replicate that return tomorrow", feedback: "You don't know their risk, their size or how many accounts they lost before. Copying the result without the process is gambling.", quality: "bad" },
+    { label: "Ignore other people's results and measure your own process", feedback: "Correct. Your only valid comparison is yourself a year ago: do you decide better, size risk better, repeat fewer mistakes?", quality: "good" },
+    { label: "Change strategy to chase higher returns", feedback: "Changing because of comparison is an emotional decision, not an analysis of your system.", quality: "bad" },
+  ]}
+/>
+
+## Your identity is not your P&L
+
+If you define yourself by the result of your last trade, the market controls your mood. If you define yourself by the process, the result becomes information, not a verdict.
+
+- **You are not a bad trader because of one loss.**
+- **You are not a genius because of a winning streak.**
+- **You are the sum of your repeated decisions.**
+
+<KeyIdea>
+Patience is not waiting without doing anything: it is executing the plan when there is no signal, and not executing it when the signal does not meet the rules.
+</KeyIdea>
+
+<Quiz
+  slug="identidad-paciencia"
+  question="What do you do if you see unrealistic results on social media?"
+  options={[
+    "Try to replicate that return tomorrow",
+    "Ignore other people's results and measure your own process",
+    "Change strategy to chase more",
+    "Stop trading",
+  ]}
+  correct={1}
+  wrong={[
+    "You don't know their risk, their size or how many accounts they lost before.",
+    "",
+    "Changing because of comparison is an emotional decision.",
+    "Stopping because of comparison is not a decision based on your process either.",
+  ]}
+  explanation="The useful comparison is with your own past process. Other people's results, without risk context, are advertising."
+/>
+
+<Callout type="tip" title="The 24-hour rule">
+Before changing strategy because of something you saw on social media, wait 24 hours and write down why your current system is no good. If the reason is "because someone else makes more", that is not a reason.
+</Callout>

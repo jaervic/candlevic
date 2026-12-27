@@ -1,0 +1,66 @@
+---
+title: "MACD and Bollinger: momentum and volatility"
+module: "m5"
+order: 3
+minutes: 5
+level: "intermedio"
+summary: "MACD measures momentum and Bollinger Bands measure volatility. Neither one on its own tells you when to buy or sell."
+objectives:
+  - "Understand what MACD measures and how to read it"
+  - "Interpret Bollinger Bands without relying on automatic rules"
+  - "Avoid isolated signals without context"
+dataset: "btc-1d"
+related: ["medias-moviles", "rsi", "tendencia"]
+tags: ["indicators", "macd", "bollinger"]
+---
+
+## MACD: momentum, not direction
+
+MACD subtracts a fast exponential moving average (12) from a slow one (26). The signal line is a 9-period EMA of that difference. The histogram shows the distance between the two.
+
+<DatasetChart dataset="btc-1d" from={500} to={700} height={280} showMacd caption="BTC daily with MACD. The histogram measures momentum; crossovers arrive late." />
+
+- **MACD crossing above the signal line:** recent momentum is improving.
+- **Rising histogram:** momentum is accelerating.
+- **<Term term="Divergencia">Divergence</Term>:** price makes a new high and MACD does not. It is a clue, not a certainty.
+
+<Callout type="warning" title="MACD does not predict reversals">
+In strong trends, MACD can stay high for a long time. Selling just because the histogram falls is a way of exiting too early.
+</Callout>
+
+## Bollinger: volatility, not direction
+
+The bands are a 20-period moving average with ±2 standard deviations. When volatility falls, the bands narrow; when it rises, they widen.
+
+<DatasetChart dataset="btc-1d" from={500} to={700} height={220} showBollinger caption="BTC daily with Bollinger Bands. A squeeze does not say which way price will break." />
+
+- **Price at the upper band:** does not mean "sell"; it can be strength.
+- **Squeeze:** the market builds up energy, but the direction is not decided.
+- **Band touch in a range:** can be a reference for a reversal; in a trend, it usually fails.
+
+<Quiz
+  slug="macd-bollinger"
+  question="What does MACD measure?"
+  options={[
+    "The volatility of price",
+    "The difference between two exponential moving averages",
+    "The volume traded",
+    "The risk/reward ratio",
+  ]}
+  correct={1}
+  wrong={[
+    "Volatility is measured by, for example, Bollinger Bands or ATR.",
+    "",
+    "Volume is measured with bars or relative volume.",
+    "R:R is a risk management metric, not a chart indicator.",
+  ]}
+  explanation="MACD is the difference between two EMAs, with a signal line. It measures momentum, not direction or volume."
+/>
+
+<KeyIdea>
+Indicators are lenses, not oracles. The same MACD in a trend and in a range tells different stories.
+</KeyIdea>
+
+<Callout type="tip" title="Related strategies">
+With these tools you can study the [moving average crossover](/aprender/estrategias/cruce-de-medias) or the [RSI and Bollinger reversal](/aprender/estrategias/reversion-rsi-bollinger).
+</Callout>

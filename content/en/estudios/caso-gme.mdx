@@ -1,0 +1,63 @@
+---
+title: "GME: the squeeze that broke the logic"
+kind: "caso"
+date: "2021-01-27"
+minutes: 5
+level: "intermedio"
+summary: "A heavily shorted stock, an internet forum and a historic rally. The lesson isn't about GME: it's about FOMO, mechanics and risk."
+tags: ["case study", "stocks", "psychology", "fomo"]
+related: ["fomo-tilt", "errores-comunes", "apalancamiento"]
+---
+
+GameStop was a declining video game retailer. Many funds were betting against it by selling short. In January 2021, a Reddit community coordinated purchases and the price multiplied.
+
+## What a short squeeze is
+
+Selling short is betting that the price will fall. If it rises, the short seller loses and may be forced to buy to close the position. That forced buying pushes the price even higher, forcing more shorts to buy. It's a spiral.
+
+| Date | What happened |
+|---|---|
+| 2020 | GME trades near $4 and many funds are short |
+| January 2021 | The price passes $100 and then $400 |
+| 27–28 January | Several brokers restrict buying; the price falls sharply |
+| Afterwards | Volatility continues, but the peak isn't repeated |
+
+## The three lessons
+
+**1. Mechanics matter.** You didn't understand the squeeze if you didn't know shorts could be forced to buy.
+
+**2. FOMO arrives late.** Anyone who bought at the peak out of fear of missing out took on enormous risk without a plan.
+
+**3. Your broker is also a risk.** If you can't buy or sell when you need to, your plan doesn't exist.
+
+<Callout type="warning" title="The risk of chasing">
+Buying after a vertical rally isn't a strategy: it's a bet that someone will buy even higher. It can work once; it isn't a repeatable process.
+</Callout>
+
+<Scenario
+  situation="GME rises 100% in a day and everyone on social media says it's 'going to 1,000'. What do you do?"
+  options={[
+    { label: "Buy quickly before it keeps rising", feedback: "You're chasing the price out of FOMO. You have no defined entry, stop or size.", quality: "bad" },
+    { label: "Don't trade: I have no plan and I don't understand the risk", feedback: "Correct. If you can't explain the trade and the risk, it isn't an opportunity: it's a bet.", quality: "good" },
+    { label: "Buy with a very tight stop", feedback: "A tight stop on an extremely volatile asset gets hit by noise. It doesn't fix the lack of a plan.", quality: "neutral" },
+  ]}
+/>
+
+<Quiz
+  slug="caso-gme"
+  question="What is a short squeeze?"
+  options={[
+    "A rally driven by forced buying from short sellers",
+    "A fall driven by panic selling",
+    "A special dividend",
+    "A merger between companies",
+  ]}
+  correct={0}
+  wrong={[
+    "",
+    "A fall driven by panic is something else; a squeeze is a rally driven by forced buying.",
+    "A dividend doesn't force shorts to buy.",
+    "A merger doesn't explain the move.",
+  ]}
+  explanation="When the price rises, short sellers may be forced to buy to close their positions. That demand pushes the price higher and feeds the spiral."
+/>

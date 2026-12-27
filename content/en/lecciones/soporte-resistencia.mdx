@@ -1,0 +1,93 @@
+---
+title: "Support and resistance: zones, not magic lines"
+module: "m4"
+order: 2
+minutes: 5
+level: "principiante"
+summary: "Price reacts in zones where buyers or sellers were previously active. Drawing them properly changes your entries and your stops."
+objectives:
+  - "Identify relevant support and resistance levels"
+  - "Understand a level's change of role"
+  - "Use volume to validate a zone"
+dataset: "btc-1d"
+related: ["tendencia", "teoria-dow"]
+tags: ["support", "resistance"]
+---
+
+Support is a zone where demand has stopped declines. Resistance is a zone where supply has stopped rallies. The important word is **zone**: it is not an exact one-pixel line.
+
+<DatasetChart
+  dataset="btc-1d"
+  from={560}
+  to={700}
+  height={260}
+  showVolume
+  priceLines={[61825, 87396]}
+  caption="Daily BTC with two marked zones: support at the lower end and resistance at the upper end."
+/>
+
+## Why they work
+
+They do not work because of magic, but because they concentrate orders:
+
+- Those who bought near support want to defend their position.
+- Those who stayed out want to get in if price returns.
+- Stops pile up just below or above the obvious levels.
+
+That creates real orders in specific zones. The market does not "remember" the level: it remembers the people who have orders there.
+
+<KeyIdea>
+The more times price has reacted at a zone, and the more volume there was, the more relevant it tends to be. But no zone is infallible.
+</KeyIdea>
+
+## The change of role
+
+When resistance breaks with conviction, it often becomes support. And vice versa: broken support can act as resistance.
+
+This happens because those who bought on the breakout defend their entry, and those who stayed out wait for a pullback to the level to get in.
+
+<Callout type="warning" title="Obvious zones are traps too">
+If everyone sees the same support, stops pile up just below it. It is common to see a wick break the level, trigger the stops and then move back up. That is why it pays to leave some room and not place your stop exactly at the level.
+</Callout>
+
+## How to draw them without cluttering the chart
+
+<StepList
+  steps={[
+    { title: "Use higher timeframes", body: "A daily level carries more weight than a 5-minute one. Start on the daily chart." },
+    { title: "Mark zones, not lines", body: "Use the bodies and wicks of several candles to define an area." },
+    { title: "Prioritise 2–3 levels", body: "If you mark 15 lines, none of them means anything. Less is more." },
+    { title: "Confirm with volume", body: "A reaction on high volume has more backing than one with no participation." },
+  ]}
+/>
+
+## Support in a trend vs. in a range
+
+In an uptrend, support is usually the higher lows. In a range, the extremes of the range are the buy and sell zones. Confusing both contexts is a classic mistake.
+
+<Quiz
+  slug="soporte-resistencia"
+  question="Resistance at 50 breaks on volume and price rises to 60. Then it returns to 50 and bounces. What has happened?"
+  options={[
+    "The resistance is still resistance",
+    "The level has changed role and now acts as support",
+    "Volume does not matter",
+    "It is a guaranteed sell signal",
+  ]}
+  correct={1}
+  wrong={[
+    "Once it breaks on volume and holds on the retest, the level changes role.",
+    "",
+    "Volume is key to validating the breakout.",
+    "It is not a guaranteed sell signal; it is a change of role.",
+  ]}
+  explanation="When resistance breaks and price returns to it without losing it, the level usually changes role and acts as support."
+/>
+
+<Callout type="tip" title="Exercise">
+In the lab, turn on the horizontal line tool and mark the level where price bounced most often over the last six months. Then place your stop a little below the zone, not exactly on it.
+</Callout>
+
+<Callout type="tip" title="Related strategies">
+These levels are traded in two ways: [range with support and resistance](/aprender/estrategias/rango-soporte-resistencia) or [Donchian breakout](/aprender/estrategias/ruptura-donchian).
+</Callout>

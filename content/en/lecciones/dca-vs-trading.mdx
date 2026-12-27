@@ -1,0 +1,67 @@
+---
+title: "DCA vs. active trading"
+module: "m2"
+order: 3
+minutes: 4
+level: "principiante"
+summary: "DCA buys a fixed amount at regular intervals. It is not magic, but it eliminates the worst decision: trying to guess the exact moment."
+objectives:
+  - "Understand what DCA is and what it is not"
+  - "Compare DCA with active trading in terms of cost and time"
+  - "Decide when each approach makes sense"
+dataset: "spy-1d"
+related: ["estilos-en-detalle", "costes", "expectativas-realistas"]
+tags: ["dca", "strategy", "long term"]
+---
+
+**<Term term="DCA">DCA</Term>** (Dollar Cost Averaging) means investing a fixed amount at regular intervals, without trying to guess the best moment. You buy more shares when the price falls and fewer when it rises.
+
+<DatasetChart dataset="spy-1d" height={220} overlays={[{ type: "sma", period: 50 }]} caption="SPY: even a diversified index has drawdowns. DCA spreads out your entry timing." />
+
+## What it does and what it does not
+
+**It does:**
+- Reduce the impact of entering on a bad day.
+- Remove the emotional decision of "now or never".
+- Automate the process.
+
+**It does not:**
+- Eliminate market risk.
+- Guarantee returns.
+- Turn a bad asset into a good investment.
+
+## The honest comparison
+
+| | DCA | Active trading |
+|---|---|---|
+| Time | Minimal | High |
+| Costs | Low | Medium/high |
+| Depends on | The asset and the horizon | Your edge and execution |
+| Main risk | Choosing the wrong asset | Overtrading and losing discipline |
+
+<Quiz
+  slug="dca-vs-trading"
+  question="What does DCA do?"
+  options={[
+    "Buy everything at once at the best moment",
+    "Buy a fixed amount at regular intervals",
+    "Sell at the highs",
+    "Use leverage to average down",
+  ]}
+  correct={1}
+  wrong={[
+    "DCA gives up on guessing the best moment; it buys at regular intervals.",
+    "",
+    "DCA does not sell at highs: it buys on a time-based rule.",
+    "DCA does not need leverage; in fact, leverage contradicts it.",
+  ]}
+  explanation="DCA spreads purchases over time with a fixed amount. It reduces timing risk, not asset risk."
+/>
+
+<KeyIdea>
+DCA is a good strategy for investing, not for speculating. If you do not have a measurable edge, competing with active traders is a disadvantage.
+</KeyIdea>
+
+<Callout type="tip" title="Related strategy">
+You have the full guide to [DCA and regular contributions](/aprender/estrategias/dca) with rules, mistakes and a backtest.
+</Callout>

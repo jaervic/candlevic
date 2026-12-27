@@ -1,12 +1,50 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
+import { AccesibilidadEn } from "@/components/legal/en/AccesibilidadEn";
+import { localizedAlternates } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Accesibilidad",
-  description:
-    "Compromiso de accesibilidad de Candlevic: temas, lectura, teclado, movimiento reducido y gráficos con datos alternativos.",
-};
+type Params = { locale: string };
 
-export default function AccesibilidadPage() {
+const meta = {
+  es: {
+    title: "Accesibilidad",
+    description:
+      "Compromiso de accesibilidad de Candlevic: temas, lectura, teclado, movimiento reducido y gráficos con datos alternativos.",
+  },
+  en: {
+    title: "Accessibility",
+    description:
+      "Candlevic's accessibility commitment: themes, reading, keyboard, reduced motion and charts with alternative data.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return {
+    ...meta[locale],
+    alternates: localizedAlternates(locale, "/accesibilidad"),
+  };
+}
+
+export default async function AccesibilidadPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+
+  if (locale === "en") return <AccesibilidadEn />;
+
   return (
     <LegalPage title="Accesibilidad" updated="12 de noviembre de 2026">
       <p>

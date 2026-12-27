@@ -1,0 +1,63 @@
+---
+title: "On-chain without the hype"
+module: "m9"
+order: 4
+minutes: 4
+level: "intermedio"
+summary: "The blockchain is a public ledger. Reading it does not predict price, but it helps you understand where money is moving."
+objectives:
+  - "Get to know the most useful on-chain metrics"
+  - "Tell signal from noise and from self-interested interpretation"
+  - "Avoid magical conclusions from a single data point"
+dataset: "btc-1d"
+related: ["dominancia-btc", "stablecoins", "wallets-custodia"]
+tags: ["crypto", "on-chain", "data"]
+---
+
+<Term term="On-chain">On-chain</Term> means "on the chain": transactions, addresses and flows recorded publicly. It is real information, but it is not a crystal ball.
+
+## Metrics that do say something
+
+| Metric | What it measures | Caution |
+|---|---|---|
+| Active addresses | Network usage | One person can have many |
+| Exchange flows | BTC inflows and outflows | Not always buying/selling |
+| Fees | Demand for block space | Does not measure price |
+| Long-term holder supply | Coins that do not move | Heuristic, not certainty |
+| TVL | Value locked in DeFi | Can double because of price, not usage |
+
+<Callout type="info" title="The difference between data and interpretation">
+BTC moving into an exchange does not automatically mean someone is about to sell. It could be a custody change, an ETF or an internal transaction. The data is real; the story you put on top of it is not.
+</Callout>
+
+<DatasetChart dataset="btc-1d" from={580} to={700} height={200} showVolume caption="On-chain volume and price do not always tell the same story. Interpretation needs context." />
+
+## How to use it without fooling yourself
+
+1. **Combine at least two metrics.** A single one can have several explanations.
+2. **Look at the trend, not the day.** An isolated data point is noise.
+3. **Ask who publishes the data and what they gain from your interpretation.**
+4. **Don't trade on on-chain data alone.** Price and liquidity rule in the short term.
+
+<Quiz
+  slug="on-chain"
+  question="What does Bitcoin dominance measure?"
+  options={[
+    "The percentage of the crypto market represented by Bitcoin",
+    "The number of Bitcoin transactions",
+    "Bitcoin's inflation",
+    "The volume of stablecoins",
+  ]}
+  correct={0}
+  wrong={[
+    "",
+    "Transactions are another on-chain metric.",
+    "Inflation is issuance, not dominance.",
+    "Stablecoin volume does not measure dominance.",
+  ]}
+  explanation="Dominance is Bitcoin's weight in the total crypto market value. It rises when money seeks shelter and falls when money rotates into altcoins."
+/>
+
+<KeyIdea>
+On-chain tells you what happened on the chain. It does not tell you what price will do. Use it as context, not as a signal.
+</KeyIdea>

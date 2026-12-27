@@ -170,3 +170,43 @@ test("el índice de lección atrapa el foco en móvil", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 });
+
+test("las rutas inglesas principales no tienen violaciones graves", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "candlevic:prefs:v1",
+      JSON.stringify({
+        state: {
+          theme: "papel",
+          readingSize: null,
+          readingLeading: 1.75,
+          readingWidth: 66,
+          ambient: "off",
+          motion: "reduced",
+          colorBlind: false,
+        },
+        version: 1,
+      }),
+    );
+  });
+
+  for (const path of [
+    "/en",
+    "/en/aprender/que-es-invertir",
+    "/en/aprender/estrategias/cruce-de-medias",
+    "/en/aprender/glosario",
+    "/en/demo",
+    "/en/progreso",
+    "/en/radar",
+  ]) {
+    await page.goto(path);
+    await page.waitForTimeout(250);
+    const violations = await seriousViolations(page);
+    expect(
+      violations.map((violation) => `${violation.id} (${path})`),
+      `Violaciones en ${path}`,
+    ).toEqual([]);
+  }
+});

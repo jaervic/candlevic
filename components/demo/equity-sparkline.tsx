@@ -1,12 +1,17 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 export function EquitySparkline({
   points,
 }: {
   points: { at: number; value: number }[];
 }) {
+  const t = useTranslations("Tools");
   if (points.length < 2) {
     return (
       <div className="flex h-16 items-center justify-center text-[10px] text-faint">
-        La curva aparecerá después de tu primera operación.
+        {t("emptyCurve")}
       </div>
     );
   }
@@ -38,7 +43,7 @@ export function EquitySparkline({
       viewBox={`0 0 ${width} ${height}`}
       className="h-16 w-full"
       role="img"
-      aria-label={`Curva de equity. Valor actual ${last.toFixed(2)} dólares.`}
+      aria-label={t("equityAria", { value: last.toFixed(2) })}
     >
       <path
         d={path}

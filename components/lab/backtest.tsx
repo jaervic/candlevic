@@ -23,9 +23,9 @@ import {
 import { track } from "@/lib/analytics";
 import {
   cn,
-  formatDate,
-  formatNumber,
-  formatPercent,
+  formatDate as rawFormatDate,
+  formatNumber as rawFormatNumber,
+  formatPercent as rawFormatPercent,
 } from "@/lib/utils";
 
 const COLORS = [
@@ -41,6 +41,10 @@ const COLORS = [
 export function Backtest() {
   const t = useTranslations("Backtest");
   const locale = useLocale() as "es" | "en";
+  const formatNumber = (value: number, digits = 2) =>
+    rawFormatNumber(value, digits, locale);
+  const formatPercent = (value: number, digits = 2) =>
+    rawFormatPercent(value, digits, locale);
   const strategyNames = getStrategyNames(locale);
   const [datasetId, setDatasetId] = useState<DatasetId>("btc-1d");
   const [candles, setCandles] = useState<Candle[]>([]);
@@ -375,7 +379,7 @@ export function Backtest() {
         {results.length > 0 && !loading ? (
           <>
             <div className="mt-3">
-              <EquityChart results={results} label={t("extraEquityLabel")} />
+              <EquityChart results={results} label={t("extraEquityLabel")} locale={locale} />
             </div>
             <div className="mt-2 flex flex-wrap gap-3">
               {results.map((result, index) => (
@@ -614,9 +618,11 @@ export function Backtest() {
 function EquityChart({
   results,
   label,
+  locale,
 }: {
   results: BacktestResult[];
   label: string;
+  locale: "es" | "en";
 }) {
   const width = 600;
   const height = 240;
@@ -668,7 +674,7 @@ function EquityChart({
               fontSize="8"
               fill="var(--color-faint)"
             >
-              {formatNumber(value, 0)}
+              {rawFormatNumber(value, 0, locale)}
             </text>
           </g>
         );
@@ -704,7 +710,7 @@ function EquityChart({
             fontSize="8"
             fill="var(--color-faint)"
           >
-            {formatDate(time * 1000)}
+            {rawFormatDate(time * 1000, locale)}
           </text>
         );
       })}

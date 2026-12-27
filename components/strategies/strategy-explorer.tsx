@@ -3,9 +3,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Filter } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import {
-  STRATEGY_DIFFICULTIES,
-  STRATEGY_FAMILIES,
+  getStrategyDifficulties,
+  getStrategyFamilies,
   type Strategy,
   type StrategyDifficulty,
   type StrategyFamily,
@@ -14,6 +15,10 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function StrategyExplorer({ strategies }: { strategies: Strategy[] }) {
+  const locale = useLocale() as "es" | "en";
+  const t = useTranslations("Strategies");
+  const families = getStrategyFamilies(locale);
+  const difficulties = getStrategyDifficulties(locale);
   const [family, setFamily] = useState<StrategyFamily | "todas">("todas");
   const [difficulty, setDifficulty] = useState<StrategyDifficulty | "todas">(
     "todas",
@@ -35,19 +40,19 @@ export function StrategyExplorer({ strategies }: { strategies: Strategy[] }) {
         <div className="flex items-center gap-2">
           <Filter className="h-3.5 w-3.5 text-muted" />
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-faint">
-            Filtrar
+            {t("filter")}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {STRATEGY_FAMILIES.map((item) => (
+          {families.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setFamily(item.id)}
               aria-pressed={family === item.id}
               className={cn(
-                "min-h-9 shrink-0 min-h-9 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
+                "min-h-9 shrink-0 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
                 family === item.id
                   ? "border-accent/30 bg-accent/10 text-accent"
                   : "border-line bg-surface-2/60 text-muted hover:text-fg",
@@ -59,14 +64,14 @@ export function StrategyExplorer({ strategies }: { strategies: Strategy[] }) {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {STRATEGY_DIFFICULTIES.map((item) => (
+          {difficulties.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setDifficulty(item.id)}
               aria-pressed={difficulty === item.id}
               className={cn(
-                "min-h-9 shrink-0 min-h-9 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
+                "min-h-9 shrink-0 rounded-lg border px-2.5 py-1.5 text-[12px] transition-colors",
                 difficulty === item.id
                   ? "border-info/30 bg-info/10 text-info"
                   : "border-line bg-surface-2/60 text-muted hover:text-fg",
@@ -86,7 +91,7 @@ export function StrategyExplorer({ strategies }: { strategies: Strategy[] }) {
 
       {filtered.length === 0 && (
         <p className="rounded-2xl border border-line bg-surface p-4 text-[12px] text-muted">
-          No hay estrategias con esos filtros. Prueba con otra combinación.
+          {t("noResults")}
         </p>
       )}
 
@@ -96,6 +101,8 @@ export function StrategyExplorer({ strategies }: { strategies: Strategy[] }) {
 }
 
 function StrategyCard({ strategy }: { strategy: Strategy }) {
+  const t = useTranslations("Strategies");
+  const tl = useTranslations("Levels");
   return (
     <Link
       href={`/aprender/estrategias/${strategy.slug}`}
@@ -107,7 +114,7 @@ function StrategyCard({ strategy }: { strategy: Strategy }) {
       />
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge tone="default">{strategy.familyLabel}</Badge>
-        <Badge tone="outline">{strategy.difficulty}</Badge>
+        <Badge tone="outline">{tl(strategy.difficulty)}</Badge>
         <span className="ml-auto text-[10px] text-faint">
           {strategy.horizon}
         </span>
@@ -121,16 +128,18 @@ function StrategyCard({ strategy }: { strategy: Strategy }) {
         {strategy.context[0]}
       </p>
       <span className="mt-2 inline-flex items-center gap-1 text-[12px] text-accent">
-        Ver ficha <ArrowRight className="h-3 w-3" />
+        {t("viewCard")} <ArrowRight className="h-3 w-3" />
       </span>
     </Link>
   );
 }
 
 function ComparisonTable({ strategies }: { strategies: Strategy[] }) {
+  const t = useTranslations("Strategies");
+  const tl = useTranslations("Levels");
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold">Comparativa rápida</h2>
+      <h2 className="mb-2 text-sm font-semibold">{t("compareTitle")}</h2>
 
       <div className="space-y-2 md:hidden">
         {strategies.map((strategy) => (
@@ -150,7 +159,7 @@ function ComparisonTable({ strategies }: { strategies: Strategy[] }) {
                 <span className="truncate">{strategy.name}</span>
               </Link>
               <span className="ml-auto rounded-md border border-line px-1.5 py-0.5 text-[10px] text-muted">
-                R:B {strategy.risk.rr}
+                {t("rbShort", { value: strategy.risk.rr })}
               </span>
             </div>
             <p className="mt-1 text-[10.5px] text-muted">
@@ -176,13 +185,13 @@ function ComparisonTable({ strategies }: { strategies: Strategy[] }) {
                 scope="col"
                 className="sticky left-0 z-10 bg-surface px-3 py-2 font-medium"
               >
-                Estrategia
+                {t("colStrategy")}
               </th>
-              <th scope="col" className="px-3 py-2 font-medium">Familia</th>
-              <th scope="col" className="px-3 py-2 font-medium">Horizonte</th>
-              <th scope="col" className="px-3 py-2 font-medium">Dificultad</th>
-              <th scope="col" className="px-3 py-2 font-medium">R:B orientativo</th>
-              <th scope="col" className="px-3 py-2 font-medium">Cuándo</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("colFamily")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("colHorizon")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("colDifficulty")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("colRR")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("colWhen")}</th>
             </tr>
           </thead>
           <tbody>
@@ -202,7 +211,7 @@ function ComparisonTable({ strategies }: { strategies: Strategy[] }) {
                 </td>
                 <td className="px-3 py-2 text-muted">{strategy.familyLabel}</td>
                 <td className="px-3 py-2 text-muted">{strategy.horizon}</td>
-                <td className="px-3 py-2 text-muted">{strategy.difficulty}</td>
+                <td className="px-3 py-2 text-muted">{tl(strategy.difficulty)}</td>
                 <td className="num px-3 py-2 text-muted">{strategy.risk.rr}</td>
                 <td className="max-w-[220px] px-3 py-2 text-faint">
                   <span className="line-clamp-1">{strategy.context[0]}</span>

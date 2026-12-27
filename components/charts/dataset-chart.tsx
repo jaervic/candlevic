@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Loader2, Table2 } from "lucide-react";
 import { loadDataset, type DatasetId } from "@/lib/datasets";
 import type { Candle } from "@/lib/indicators";
@@ -41,6 +42,8 @@ export function DatasetChart({
   className,
   caption,
 }: DatasetChartProps) {
+  const t = useTranslations("Tools");
+  const locale = useLocale();
   const [candles, setCandles] = useState<Candle[] | null>(null);
   const [showData, setShowData] = useState(false);
   const [meta, setMeta] = useState<{
@@ -102,21 +105,31 @@ export function DatasetChart({
       />
       <figcaption className="border-t border-line/70 px-3 py-1.5">
         <div className="flex items-center justify-between gap-2 text-[10px] text-faint">
-          <span>{caption ?? "Datos históricos reales"}</span>
+          <span>{caption ?? t("chartDefaultCaption")}</span>
           <span className="shrink-0">
             {meta?.symbol} · {meta?.interval} · {meta?.source}
           </span>
         </div>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-faint">
           <span>
-            Últimas {slice.length} velas · Máx{" "}
-            {formatPrice(Math.max(...slice.map((candle) => candle.high)))} · Mín{" "}
-            {formatPrice(Math.min(...slice.map((candle) => candle.low)))} ·{" "}
-            {formatPercent(
-              ((slice[slice.length - 1].close - slice[0].close) /
-                slice[0].close) *
-                100,
-            )}
+            {t("chartSummary", {
+              count: slice.length,
+              max: formatPrice(
+                Math.max(...slice.map((candle) => candle.high)),
+                locale,
+              ),
+              min: formatPrice(
+                Math.min(...slice.map((candle) => candle.low)),
+                locale,
+              ),
+              change: formatPercent(
+                ((slice[slice.length - 1].close - slice[0].close) /
+                  slice[0].close) *
+                  100,
+                2,
+                locale,
+              ),
+            })}
           </span>
           <button
             type="button"
@@ -125,7 +138,7 @@ export function DatasetChart({
             className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[10px] text-muted transition-colors hover:text-fg"
           >
             <Table2 className="h-3 w-3" />
-            {showData ? "Ocultar datos" : "Ver datos"}
+            {showData ? t("hideData") : t("viewData")}
           </button>
         </div>
       </figcaption>

@@ -1,0 +1,66 @@
+---
+title: "Patterns: H&S, triangles and flags"
+module: "m4"
+order: 4
+minutes: 5
+level: "intermedio"
+summary: "Patterns are ways of organising structure, not guarantees. Without context and volume, they are just drawings."
+objectives:
+  - "Recognise head and shoulders, triangles and flags"
+  - "Understand what confirms a breakout"
+  - "Avoid trading patterns without context"
+dataset: "btc-1d"
+related: ["tendencia", "soporte-resistencia", "volumen"]
+tags: ["patterns", "structure", "breakouts"]
+---
+
+A pattern is a repeated form of behaviour. It does not predict the future: it describes a tension between buyers and sellers. Context decides whether that tension resolves or not.
+
+## Head and shoulders
+
+<PatternChart type="hch" caption="Three peaks with the middle one highest. The neckline is the reference; the breakout needs volume." />
+
+It suggests exhaustion of an uptrend. The confirmation is not the drawing: it is the break of the neckline with volume and a close beyond the level.
+
+## Triangle
+
+<PatternChart type="triangle" caption="Lower highs and higher lows: the price compresses volatility until it breaks out." />
+
+It indicates compression, not direction. It can break either up or down. Wait for the breakout and the close; do not anticipate them.
+
+## Flag
+
+<PatternChart type="flag" caption="A strong impulse (flagpole) and a sideways pause (flag). The break of the flag continues the impulse." />
+
+It is usually a pause within a trend. If the flag breaks in the opposite direction, the pattern fails and the stop must be respected.
+
+<Callout type="warning" title="The fakeout">
+A breakout without volume and without a close beyond the level is suspicious. Many patterns look perfect right before they fail: that is the <Term term="Fakeout">fakeout</Term>.
+</Callout>
+
+<Quiz
+  slug="patrones"
+  question="What best confirms a breakout?"
+  options={[
+    "A green candle",
+    "Volume and a close beyond the level",
+    "A high RSI",
+    "A social media post",
+  ]}
+  correct={1}
+  wrong={[
+    "A single candle confirms nothing; the close and participation do.",
+    "",
+    "RSI can be high in a healthy trend or in exhaustion.",
+    "News does not replace structure or volume.",
+  ]}
+  explanation="A breakout is confirmed by a close beyond the level and volume above average. Without that, it may be a fakeout."
+/>
+
+<KeyIdea>
+Patterns are not prophecies: they are probability maps. The stop is still mandatory.
+</KeyIdea>
+
+<Callout type="tip" title="Related strategy">
+Apply these patterns in [pattern breakout with volume](/aprender/estrategias/ruptura-patron-volumen).
+</Callout>

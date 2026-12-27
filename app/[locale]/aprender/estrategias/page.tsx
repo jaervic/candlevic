@@ -1,29 +1,52 @@
+import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, ShieldAlert, Sparkles } from "lucide-react";
-import { STRATEGIES } from "@/content/estrategias";
+import { getStrategies } from "@/content/estrategias";
 import { StrategyExplorer } from "@/components/strategies/strategy-explorer";
 import { LearnTabs } from "@/components/learn/learn-tabs";
+import { localizedAlternates } from "@/lib/seo";
+import { routing, type Locale } from "@/i18n/routing";
 
-export const metadata = {
-  title: "Estrategias de trading",
-  description:
-    "Ocho marcos de decisión con reglas, contexto, errores y backtest: tendencia, ruptura, reversión, rango, DCA y carry.",
-  alternates: { canonical: "/aprender/estrategias" },
-};
+type Params = { locale: string };
 
-export default function EstrategiasPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Strategies" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: localizedAlternates(locale, "/aprender/estrategias"),
+  };
+}
+
+export default async function EstrategiasPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return null;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Strategies" });
+  const strategies = getStrategies(locale as Locale);
   return (
     <div className="space-y-5">
       <header>
         <p className="text-[10px] uppercase tracking-[0.16em] text-accent">
-          Aprender
+          {t("kicker")}
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-          Estrategias
+          {t("title")}
         </h1>
         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-          Ocho marcos de decisión con reglas, contexto y fallos conocidos. No son
-          señales: son formas de ordenar una idea y comprobarla.
+          {t("description")}
         </p>
       </header>
 
@@ -32,15 +55,12 @@ export default function EstrategiasPage() {
       <div className="flex items-start gap-2 rounded-xl border border-accent/20 bg-accent/5 p-3">
         <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
         <p className="text-[12px] leading-relaxed text-muted">
-          <span className="font-medium text-fg">
-            Marcos de decisión, no señales.
-          </span>{" "}
-          Cada ficha explica cuándo funciona y cuándo falla. Úsala para estudiar,
-          hacer backtest y practicar en el simulador, no para copiar.
+          <span className="font-medium text-fg">{t("noteTitle")}</span>{" "}
+          {t("noteBody")}
         </p>
       </div>
 
-      <StrategyExplorer strategies={STRATEGIES} />
+      <StrategyExplorer strategies={strategies} />
 
       <Link
         href="/test"
@@ -51,13 +71,13 @@ export default function EstrategiasPage() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[10px] uppercase tracking-wider text-info">
-            Si no sabes por dónde empezar
+            {t("ctaKicker")}
           </span>
           <span className="block text-[14px] font-medium">
-            ¿Qué estrategia encaja contigo?
+            {t("ctaTitle")}
           </span>
           <span className="block text-[12px] text-muted">
-            Test de perfil con plan de 30 días
+            {t("ctaBody")}
           </span>
         </span>
         <ArrowRight className="h-4 w-4 shrink-0 text-info" />

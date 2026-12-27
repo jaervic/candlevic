@@ -1,0 +1,60 @@
+---
+title: "The COVID crash: panic, liquidity and a rebound nobody expected"
+kind: "caso"
+date: "2020-03-12"
+minutes: 4
+level: "principiante"
+summary: "In one month, Bitcoin fell more than 50% and the S&P 500 had its fastest crash in history. Then everything rebounded."
+tags: ["case study", "crypto", "volatility", "liquidity"]
+related: ["expectativas-realistas", "stop-loss"]
+---
+
+In February 2020, Bitcoin was trading near $10,300. On 12 March, in the middle of global pandemic panic, it closed at $4,800. The next day it hit a low of $3,782.
+
+<DatasetChart
+  dataset="btc-covid"
+  from={40}
+  to={100}
+  height={260}
+  showVolume
+  markers={[
+    { index: 71, text: "12 Mar", color: "#ff5c6c", position: "aboveBar", shape: "arrowDown" },
+    { index: 72, text: "low", color: "#2fd47c", position: "belowBar", shape: "arrowUp" },
+  ]}
+  caption="Daily BTC, February–April 2020. The fall was vertical and the rebound just as fast."
+/>
+
+## What really happened
+
+It wasn't just fear. It was **liquidity**. In a crisis, funds sell what they can, not what they want, to cover margin calls and redemptions. Bitcoin, which trades 24/7 and has a relatively small market, was one of the first assets sold to raise cash.
+
+The result: 40% drops in a day, stops getting gapped through and exchanges struggling with execution.
+
+<Callout type="info" title="Key fact">
+The S&P 500 took roughly a month to fall 30%. Bitcoin did something similar in two days. The speed of the crypto market amplifies everything.
+</Callout>
+
+## The three lessons
+
+**1. Liquidity disappears right when you need it.** In a panic, the spread widens and market orders fill far below the price you saw.
+
+**2. A stop protects you, but it isn't infinite.** A gap can jump over it. That's why position size matters as much as the stop.
+
+**3. The rebound doesn't validate the crash.** Anyone who sold at the low out of panic lost twice: on the fall and on the recovery.
+
+<Quiz
+  slug="caso-covid"
+  question="Why didn't many traders' stops protect them during the March 2020 crash?"
+  options={[
+    "Because stops don't work in crypto",
+    "Because the price gapped down and liquidity dried up, filling far below the level",
+    "Because exchanges shut down",
+    "Because the government cancelled them",
+  ]}
+  correct={1}
+  explanation="A stop becomes a market order when triggered. With gaps and thin liquidity, the execution price can be far below the stop level."
+/>
+
+<Callout type="tip" title="Exercise">
+In the lab, open the crash dataset and measure the distance between the previous close and the 12 March low. That gap is the risk your stop doesn't cover.
+</Callout>

@@ -1,0 +1,66 @@
+---
+title: "Routine and emotional journal"
+module: "m8"
+order: 7
+minutes: 4
+level: "principiante"
+summary: "Discipline is not willpower: it is design. A simple routine reduces the decisions you make in the heat of the moment."
+objectives:
+  - "Design a routine before and after trading"
+  - "Record your emotional state without judging yourself"
+  - "Detect when you are not in a fit state to trade"
+dataset: "spy-1d"
+related: ["diario-de-trading", "fomo-tilt", "identidad-paciencia"]
+tags: ["psychology", "routine", "journal"]
+---
+
+You do not need more motivation. You need fewer improvised decisions. A routine exists so that your emotional state is not the one choosing for you.
+
+## Before trading
+
+| Step | Question |
+|---|---|
+| Context | What is the trend and what are today's levels? |
+| Plan | Which setups are allowed today? |
+| Risk | How much can I lose and how many trades at most? |
+| State | Have I slept? Am I angry, anxious or euphoric? |
+| Limits | At what time do I close the platform? |
+
+## After trading
+
+- Review the day's trades and write down **one** lesson.
+- Record the emotion before and after.
+- Do not open the chart to "make back" a loss.
+- Close the session with a concrete action for tomorrow.
+
+<Scenario
+  situation="You have slept four hours, you are coming from an argument and you open the platform. There is a signal that looks clear. What do you do?"
+  options={[
+    { label: "Trade: the signal is clear and I do not want to miss it", feedback: "Your state does not change the signal, but it changes how you execute it. When you are sleepy and tense, the stop moves and position size balloons.", quality: "bad" },
+    { label: "Do not trade today and review the plan tomorrow", feedback: "Correct. The market opens tomorrow; your capital and your judgement do not recover as quickly.", quality: "good" },
+    { label: "Trade with half the position size", feedback: "Reducing size helps, but if the problem is your emotional state, the decision is still to trade on impulse.", quality: "neutral" },
+  ]}
+/>
+
+<Quiz
+  slug="rutina-diario-emocional"
+  question="What should you do before trading?"
+  options={[
+    "Look at the price and trade if there is a signal",
+    "Review the plan, your emotional state and your maximum risk",
+    "Open social media to see what the market is doing",
+    "Double the size if you made money yesterday",
+  ]}
+  correct={1}
+  wrong={[
+    "Looking at the price without context is starting from the end.",
+    "",
+    "Social media adds noise and comparison, not preparation.",
+    "Making money yesterday does not change your risk today.",
+  ]}
+  explanation="The pre-trade routine aligns context, plan, risk and emotional state. If one is missing, the odds of improvising increase."
+/>
+
+<Callout type="info" title="The data nobody measures">
+For two weeks, rate your sleep and stress level from 1 to 5 before trading. Cross-reference that data with your results. A pattern almost always appears.
+</Callout>

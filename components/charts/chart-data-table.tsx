@@ -1,11 +1,15 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+
 import type { Candle } from "@/lib/indicators";
 import { formatNumber, formatPrice } from "@/lib/utils";
 
-function formatTime(time: number, interval?: string) {
+function formatTime(time: number, interval?: string, locale = "es") {
   const date = new Date(time * 1000);
   const intraday = interval ? /[mh]/.test(interval) : false;
   return new Intl.DateTimeFormat(
-    "es-ES",
+    locale === "en" ? "en-US" : "es-ES",
     intraday
       ? {
           day: "2-digit",
@@ -26,6 +30,8 @@ export function ChartDataTable({
   interval?: string;
   rows?: number;
 }) {
+  const t = useTranslations("Tools");
+  const locale = useLocale();
   const slice = candles.slice(-rows);
 
   return (
@@ -33,12 +39,11 @@ export function ChartDataTable({
       className="overflow-x-auto border-t border-line/70 bg-surface"
       tabIndex={0}
       role="region"
-      aria-label="Datos del gráfico"
+      aria-label={t("chartDataLabel")}
     >
       <table className="w-full text-left text-[10px]">
         <caption className="sr-only">
-          Últimas {slice.length} velas con apertura, máximo, mínimo, cierre y
-          volumen
+          {t("chartTableCaption", { count: slice.length })}
         </caption>
         <thead>
           <tr className="text-faint">
@@ -46,22 +51,22 @@ export function ChartDataTable({
               scope="col"
               className="sticky left-0 z-10 bg-surface px-2 py-1.5 font-medium"
             >
-              Fecha
+              {t("chartDate")}
             </th>
             <th scope="col" className="px-2 py-1.5 text-right font-medium">
-              Apertura
+              {t("chartOpen")}
             </th>
             <th scope="col" className="px-2 py-1.5 text-right font-medium">
-              Máximo
+              {t("chartHigh")}
             </th>
             <th scope="col" className="px-2 py-1.5 text-right font-medium">
-              Mínimo
+              {t("chartLow")}
             </th>
             <th scope="col" className="px-2 py-1.5 text-right font-medium">
-              Cierre
+              {t("chartClose")}
             </th>
             <th scope="col" className="px-2 py-1.5 text-right font-medium">
-              Volumen
+              {t("chartVolume")}
             </th>
           </tr>
         </thead>
@@ -69,22 +74,22 @@ export function ChartDataTable({
           {slice.map((candle) => (
             <tr key={candle.time} className="border-t border-line/50">
               <td className="num sticky left-0 z-10 bg-surface px-2 py-1 text-muted">
-                {formatTime(candle.time, interval)}
+                {formatTime(candle.time, interval, locale)}
               </td>
               <td className="num px-2 py-1 text-right text-fg/90">
-                {formatPrice(candle.open)}
+                {formatPrice(candle.open, locale)}
               </td>
               <td className="num px-2 py-1 text-right text-fg/90">
-                {formatPrice(candle.high)}
+                {formatPrice(candle.high, locale)}
               </td>
               <td className="num px-2 py-1 text-right text-fg/90">
-                {formatPrice(candle.low)}
+                {formatPrice(candle.low, locale)}
               </td>
               <td className="num px-2 py-1 text-right text-fg/90">
-                {formatPrice(candle.close)}
+                {formatPrice(candle.close, locale)}
               </td>
               <td className="num px-2 py-1 text-right text-faint">
-                {formatNumber(candle.volume, 0)}
+                {formatNumber(candle.volume, 0, locale)}
               </td>
             </tr>
           ))}

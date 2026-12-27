@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { AlertTriangle, Info, Lightbulb, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -49,15 +52,16 @@ export function Callout({
 
 export function KeyIdea({
   children,
-  label = "Idea clave",
+  label,
 }: {
   children: ReactNode;
   label?: string;
 }) {
+  const t = useTranslations("Tools");
   return (
     <div className="my-5 rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/12 to-transparent p-4">
       <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-        {label}
+        {label ?? t("keyIdea")}
       </p>
       <div className="text-[14.5px] font-medium leading-relaxed text-fg">
         {children}
